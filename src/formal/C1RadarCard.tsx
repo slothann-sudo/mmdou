@@ -21,10 +21,10 @@ function TargetIcon({ kind }: { kind: ScanTargetKind }) {
   return <><path d="M0-10 9 7H-9Z" /><path d="M-4 8h8M0-5v7" /></>
 }
 
-export function C1RadarCard({ trial, directPresentation, guidedPresentation, intro, elapsed, capturedIds, detectedIds, wrongCount, feedback, paused, onTargetClick, onIntroComplete }: {
+export function C1RadarCard({ trial, directPresentation, guidedPresentation, intro, elapsed, capturedIds, detectedIds, wrongCount, feedback, paused, interactionLocked = false, onTargetClick, onIntroComplete }: {
   trial: ScanTrial; elapsed: number; capturedIds: string[]; detectedIds: string[]; feedback: { targetId: string; atSeconds: number } | null
   intro: boolean; directPresentation: boolean; guidedPresentation: boolean; wrongCount: number
-  paused: boolean; onTargetClick: (targetId: string) => void; onIntroComplete: () => void
+  paused: boolean; interactionLocked?: boolean; onTargetClick: (targetId: string) => void; onIntroComplete: () => void
 }) {
   const introLightRef = useRef<HTMLDivElement>(null)
   const completeRef = useRef(onIntroComplete)
@@ -63,7 +63,7 @@ export function C1RadarCard({ trial, directPresentation, guidedPresentation, int
         const historical = params.targetRetention && detected.has(target.id) && !within
         const captured = capturedIds.includes(target.id)
         const flashing = feedback?.targetId === target.id && elapsed - feedback.atSeconds < .45
-        return <g key={target.id} className={'c1-scan-target ' + target.kind + (within ? ' in-range' : ' out-range') + (historical ? ' detected-history' : '') + (captured ? ' captured' : '') + (flashing ? ' feedback' : '')} transform={`translate(${target.x} ${target.y})`} role="button" tabIndex={eligible && !captured && !paused && !intro ? 0 : -1} aria-label={`${target.kind === 'vehicle' ? '车辆' : target.kind === 'facility' ? '固定设施' : '干扰目标'}${within ? '，位于扫描范围内' : historical ? '，已侦察记录' : params.targetRetention ? '，尚未扫描' : '，位于扫描范围外'}${captured ? '，已捕获' : ''}`} aria-disabled={!eligible || captured || paused || intro} onPointerDown={event => { if (!paused && !intro && (event.pointerType !== 'mouse' || event.button === 0)) onTargetClick(target.id) }} onKeyDown={event => { if (!paused && !intro && eligible && !captured && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onTargetClick(target.id) } }}>
+        return <g key={target.id} className={'c1-scan-target ' + target.kind + (within ? ' in-range' : ' out-range') + (historical ? ' detected-history' : '') + (captured ? ' captured' : '') + (flashing ? ' feedback' : '')} transform={`translate(${target.x} ${target.y})`} role="button" tabIndex={eligible && !captured && !paused && !intro && !interactionLocked ? 0 : -1} aria-label={`${target.kind === 'vehicle' ? '车辆' : target.kind === 'facility' ? '固定设施' : '干扰目标'}${within ? '，位于扫描范围内' : historical ? '，已侦察记录' : params.targetRetention ? '，尚未扫描' : '，位于扫描范围外'}${captured ? '，已捕获' : ''}`} aria-disabled={!eligible || captured || paused || intro || interactionLocked} onPointerDown={event => { if (!paused && !intro && !interactionLocked && (event.pointerType !== 'mouse' || event.button === 0)) onTargetClick(target.id) }} onKeyDown={event => { if (!paused && !intro && !interactionLocked && eligible && !captured && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onTargetClick(target.id) } }}>
           <circle className="c1-target-hit" r="14" />
           <g className="c1-target-shape"><TargetIcon kind={target.kind} /></g>
           {flashing && <circle className="c1-capture-flash" r="14" />}

@@ -20,12 +20,12 @@ export function captureN3Context(targets: MotTargetState[], width: number, heigh
   }
 }
 
-export function appendN3Frame(context: N3Context, targets: MotTargetState[], width: number, height: number, finished = false) {
+export function appendN3Frame(context: N3Context, targets: MotTargetState[], width: number, height: number, finished = false, preservePixelCoordinates = false) {
   const positions = new Map(targets.map(target => [target.id, target]))
   for (const trace of context.targets) {
     const target = positions.get(trace.id)
     if (!target) continue
-    const point = { x: target.x * context.width / width, y: target.y * context.height / height }
+    const point = preservePixelCoordinates ? { x: target.x, y: target.y } : { x: target.x * context.width / width, y: target.y * context.height / height }
     trace.path.push(point)
     if (finished) trace.end = point
   }

@@ -20,6 +20,14 @@ export function n0TriggerAt(seed: number) {
   return N0_TIMING.subTaskEarliestSeconds + fraction * (N0_TIMING.subTaskLatestSeconds - N0_TIMING.subTaskEarliestSeconds)
 }
 
+// Preserve the seeded random trigger and leave room for the full scan and return cue inside the 30-second MOT.
+export function n0RadarTriggerAt(seed: number, scanSeconds: number, returnSeconds: number) {
+  const latest = Math.min(N0_TIMING.subTaskLatestSeconds, N0_TIMING.trackingSeconds - scanSeconds - returnSeconds)
+  if (latest < N0_TIMING.subTaskEarliestSeconds) throw new Error('Scan and return cue do not fit in MOT tracking')
+  return N0_TIMING.subTaskEarliestSeconds + (n0TriggerAt(seed) - N0_TIMING.subTaskEarliestSeconds)
+    * (latest - N0_TIMING.subTaskEarliestSeconds) / (N0_TIMING.subTaskLatestSeconds - N0_TIMING.subTaskEarliestSeconds)
+}
+
 export type N0SubTaskResult = {
   taskId: string
   answer: 'A' | 'B' | 'C' | null

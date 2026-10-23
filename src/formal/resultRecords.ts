@@ -71,12 +71,13 @@ export function statsForRecord(record: FormalRecord): FormalStats {
 
 export function resultCondition(record: FormalRecord) {
   if (!record.stage) return [record.intervention, record.modality, record.support].filter(Boolean).join(' · ') || '未标明'
-  if (record.stage === 'two') return record.conditionId || [record.support || '', record.intervention || ''].filter(Boolean).join(' · ') || '未标明'
+  if (record.stage === 'two' || record.stage === 'two-plan-b') return record.conditionId || [record.support || '', record.intervention || ''].filter(Boolean).join(' · ') || '未标明'
+  if (record.stage === 'plan-b') return record.conditionId || '未标明'
   return record.support || record.intervention || record.modality || '未标明'
 }
 
 export function resultKey(record: FormalRecord) {
-  return [record.participantId.trim(), record.stage || 'legacy', resultCondition(record)].join('\u001f')
+  return [record.participantId.trim(), record.stage || 'legacy', resultCondition(record), record.stage === 'one' ? record.experimentOneData ? 'radar-v2' : 'legacy' : record.stage === 'plan-b' || record.stage === 'two-plan-b' ? record.trialId : ''].join('\u001f')
 }
 
 export function upsertFormalRecord(records: FormalRecord[], incoming: FormalRecord) {
