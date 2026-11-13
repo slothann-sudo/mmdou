@@ -21,10 +21,10 @@ function TargetIcon({ kind }: { kind: ScanTargetKind }) {
   return <><path d="M0-10 9 7H-9Z" /><path d="M-4 8h8M0-5v7" /></>
 }
 
-export function C1RadarCard({ trial, directPresentation, guidedPresentation, intro, elapsed, capturedIds, detectedIds, wrongCount, feedback, paused, interactionLocked = false, onTargetClick, onIntroComplete }: {
+export function C1RadarCard({ trial, directPresentation, guidedPresentation, intro, elapsed, capturedIds, detectedIds, wrongCount, feedback, paused, interactionLocked = false, revealVehiclesOnScan = false, onTargetClick, onIntroComplete }: {
   trial: ScanTrial; elapsed: number; capturedIds: string[]; detectedIds: string[]; feedback: { targetId: string; atSeconds: number } | null
   intro: boolean; directPresentation: boolean; guidedPresentation: boolean; wrongCount: number
-  paused: boolean; interactionLocked?: boolean; onTargetClick: (targetId: string) => void; onIntroComplete: () => void
+  paused: boolean; interactionLocked?: boolean; revealVehiclesOnScan?: boolean; onTargetClick: (targetId: string) => void; onIntroComplete: () => void
 }) {
   const introLightRef = useRef<HTMLDivElement>(null)
   const completeRef = useRef(onIntroComplete)
@@ -59,6 +59,7 @@ export function C1RadarCard({ trial, directPresentation, guidedPresentation, int
       <line className="c1-scan-glint" x1={origin.x} y1={origin.y} x2={polar(origin.x, origin.y, -params.halfAngleDegrees + (elapsed * 90) % (params.halfAngleDegrees * 2), params.radius).x} y2={polar(origin.x, origin.y, -params.halfAngleDegrees + (elapsed * 90) % (params.halfAngleDegrees * 2), params.radius).y} />
       {trial.targets.map(target => {
         const within = isInScan(trial, target, elapsed)
+        if (revealVehiclesOnScan && target.kind === 'vehicle' && !within && !detected.has(target.id)) return null
         const eligible = isScanTargetEligible(trial, target, elapsed, detected)
         const historical = params.targetRetention && detected.has(target.id) && !within
         const captured = capturedIds.includes(target.id)

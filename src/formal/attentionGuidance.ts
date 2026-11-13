@@ -18,6 +18,6 @@ export function playCrossModalArrivalCue(context: AudioContext | null) {
   else void context.resume().then(sound).catch(() => {})
 }
 
-export function usesCrossModalGuidance(stage: 'one' | 'plan-b' | 'two' | 'two-plan-b', intervention: string) {
+export function usesCrossModalGuidance(stage: 'one' | 'plan-b' | 'two' | 'two-plan-b' | 'attention-load', intervention: string) {
   return stage === 'one' || stage === 'plan-b' || intervention === 'S1'
 }

@@ -11,10 +11,637 @@ import { N2_TRACE_HIGHLIGHT_MS, n2TraceById } from '../src/formal/n2Trace.ts'
 import { latestUniqueRecords, resultKey, statsForRecord, upsertFormalRecord } from '../src/formal/resultRecords.ts'
 import { currentSessionRecords, hasUnexportedRecords } from '../src/formal/sessionResults.ts'
 import { C1_SCAN_DEFAULTS, c1TriggerAt, classifyScanClick, createC1ScanTrial, isInScan, isScanTargetEligible, scanOrigin, scanResult } from '../src/formal/c1RadarTrial.ts'
+import { ATTENTION_LOAD_LOW, attentionLoadLowSelectionAt, attentionLoadLowTriggerAt } from '../src/formal/attentionLoadLowTrial.ts'
+import { advanceStabilityTo, advanceStabilityTrial, createStabilityTrial, pauseStabilityClock, pressStabilityKey, resumeStabilityClock, setStabilityCorridorWidth, stabilityCorridorPositionPercent, stabilityPositionLabel, stabilityReading, stabilityResult, stabilityTimeDisplay, startStabilityDisturbance, UAV_STABILITY_HIGH, UAV_STABILITY_LOW, UAV_STABILITY_MEDIUM, UAV_STABILITY_STABLE_INTERVAL } from '../src/formal/uavStabilityTrial.ts'
+import { attentionLoadCondition, attentionLoadRunProfile } from '../src/formal/attentionLoadExperiment.ts'
+import { advanceGuardedMot, classifyGuardConfirmation, enteringGuardTarget, isGuardConfirmationActive, isGuardTargetClickable, isInGuardZone, nearestClickableGuardTarget, placeOutsideGuardZones, removeConfirmedGuardTargets, scheduleGuardMotionOpportunity, scoreGuardMotSelection, LOW_LOAD_GUARD_ZONES } from '../src/formal/attentionLoadGuardZones.ts'
 import { appendRollingMotionHistory, createRollingMotionHistory, createSpatialRegionAnchor, isPlanBN1S2TrailVisible, isPlanBN2S1ReturnMarkerReady, planBN1S2TrailOpacity, PLAN_B_N1_S2_HIDDEN_SECONDS, PLAN_B_N1_S2_HISTORY_SECONDS, PLAN_B_N1_S2_TRAIL, PLAN_B_N1_S2_VISIBLE_SECONDS, PLAN_B_N3_S1_REACTIVATION_MS, PLAN_B_PRE_HISTORY_SECONDS, PLAN_B_PRE_TRAIL_DISPLAY_SECONDS, planBCombination, planBCondition, planBConditions, planBConfigurations, snapshotPlanBN1S2Trail, snapshotPreTransferTrail, toggleFixedSpatialAnchor, usesPlanBIntermittentPreTrail, usesPlanBLiveReturnTrail } from '../src/formal/planB.ts'
 import { configureExperimentTwoPlanB, defaultExperimentTwoPlanBSelection, initializeExperimentTwoPlanBTrial, matchedA1B1StimulusSeed } from '../src/formal/experimentTwoPlanB.ts'
 import { EXPERIMENT_TWO_PLAN_B_LOW_MOT, EXPERIMENT_TWO_PLAN_B_LOW_MOT_SPEED, experimentTwoPlanBLowMotParams } from '../src/formal/experimentTwoPlanB.ts'
 import { A1_SITUATION_PARAMS, advanceSituation, confirmSituationTarget, createSituationTrial, situationMetrics, situationReading, situationTargetStatus } from '../src/formal/situationMonitoring.ts'
+
+function completeResponsiveStabilityTrial(trial) {
+  startStabilityDisturbance(trial, 1000)
+  let lastPressSeconds = -10
+  for (let frame = 1; frame <= 1200; frame++) {
+    const atMs = 1000 + frame * 1000 / 60
+    advanceStabilityTrial(trial, 1 / 60, atMs)
+    const event = trial.boundaryEvents.at(-1)
+    if (trial.phase === 'disturbance' && stabilityReading(trial).state !== 'SAFE' && event?.returnedGreenAtMs === null &&
+      atMs - event.leftGreenAtMs >= 650 && trial.elapsedSeconds - lastPressSeconds > .55) {
+      pressStabilityKey(trial, event.correctKey, atMs)
+      lastPressSeconds = trial.elapsedSeconds
+    }
+  }
+  return stabilityResult(trial)
+}
+
+test('UAV countdown and elapsed progress share the task clock through pauses and delayed frames', () => {
+  for (const load of ['low', 'high']) {
+    const trial = createStabilityTrial(17, load)
+    startStabilityDisturbance(trial, 1000)
+    assert.deepEqual(stabilityTimeDisplay(trial), { remainingSeconds: 20, remainingLabel: '20.0', progressPercent: 0 })
+    advanceStabilityTo(trial, 6000)
+    assert.equal(trial.elapsedSeconds, 5)
+    assert.equal(stabilityTimeDisplay(trial).remainingLabel, '15.0')
+    assert.equal(stabilityTimeDisplay(trial).progressPercent, 25)
+    pauseStabilityClock(trial, 6000)
+    advanceStabilityTo(trial, 9000)
+    assert.equal(trial.elapsedSeconds, 5)
+    resumeStabilityClock(trial, 9000)
+    advanceStabilityTo(trial, 14000)
+    assert.ok(Math.abs(trial.elapsedSeconds - 10) < 1e-6)
+    assert.equal(stabilityTimeDisplay(trial).remainingLabel, '10.0')
+    assert.ok(Math.abs(stabilityTimeDisplay(trial).progressPercent - 50) < 1e-6)
+    pressStabilityKey(trial, 'A', 14000)
+    assert.equal(stabilityTimeDisplay(trial).remainingLabel, '10.0')
+    advanceStabilityTo(trial, 23951)
+    assert.equal(stabilityTimeDisplay(trial).remainingLabel, '0.1')
+    advanceStabilityTo(trial, 24000)
+    assert.equal(trial.phase, 'recovered')
+    assert.equal(stabilityTimeDisplay(trial).remainingLabel, '0.0')
+    assert.equal(stabilityTimeDisplay(trial).progressPercent, 100)
+    assert.equal(stabilityResult(trial).durationSeconds, UAV_STABILITY_LOW.disturbanceDurationSeconds)
+    advanceStabilityTo(trial, 26000)
+    assert.equal(trial.elapsedSeconds, UAV_STABILITY_LOW.disturbanceDurationSeconds)
+  }
+})
+
+test('B-L uses a 20-second low-load UAV takeover while retaining its MOT timing', () => {
+  assert.equal(UAV_STABILITY_LOW.disturbanceDurationSeconds, 20)
+  assert.equal(UAV_STABILITY_LOW.disturbanceDurationSeconds + UAV_STABILITY_LOW.automaticRecoverySeconds, 20)
+  assert.ok(UAV_STABILITY_LOW.safeHalfWidth < UAV_STABILITY_LOW.mildHalfWidth && UAV_STABILITY_LOW.mildHalfWidth < UAV_STABILITY_LOW.corridorHalfWidth)
+  assert.equal(attentionLoadLowSelectionAt(29.5), 32.5)
+  for (const seed of [1201, 1202, 1203]) {
+    assert.equal(LOW_LOAD_GUARD_ZONES.length, 3)
+    assert.equal(ATTENTION_LOAD_LOW.motSpeedMultiplier, .59)
+    assert.equal(n0MotParams(seed).total, 10)
+    assert.equal(n0MotParams(seed).targets, 4)
+    assert.ok(attentionLoadLowTriggerAt(seed) >= 8 && attentionLoadLowTriggerAt(seed) <= 11)
+    assert.ok(attentionLoadLowTriggerAt(seed) + UAV_STABILITY_LOW.disturbanceDurationSeconds < ATTENTION_LOAD_LOW.trackingSeconds)
+  }
+})
+
+test('S1-L1 pairs the B-L low-load task with participant-controlled identity marks', () => {
+  assert.equal(attentionLoadCondition('S1-L1')?.load, attentionLoadCondition('B-L')?.load)
+  assert.equal(attentionLoadCondition('S1-L1')?.strategy, '状态锚定')
+  const baseline = createStabilityTrial(17, 'low')
+  const supported = createStabilityTrial(17, 'low')
+  assert.deepEqual(supported.driftWindows, baseline.driftWindows)
+  const params = n0MotParams(17)
+  params.speed *= ATTENTION_LOAD_LOW.motSpeedMultiplier
+  assert.equal(params.total, 10)
+  assert.equal(params.targets, 4)
+  let marks = [0, 1, 2, 3]
+  assert.equal(toggleN1Marker(marks, 4, params.targets), marks)
+  marks = toggleN1Marker(marks, 1, params.targets)
+  assert.deepEqual(toggleN1Marker(marks, 4, params.targets), [0, 2, 3, 4])
+})
+
+test('S1-L2 keeps S1-L1 main-task parameters and B-M medium-load flight parameters', () => {
+  const supported = attentionLoadRunProfile('S1-L2')
+  const lowState = attentionLoadRunProfile('S1-L1')
+  const mediumBaseline = attentionLoadRunProfile('B-M')
+  assert.equal(supported?.stateAnchor, lowState?.stateAnchor)
+  assert.equal(supported?.stabilityLoad, mediumBaseline?.stabilityLoad)
+  assert.equal(supported?.stabilityLoad, 'medium')
+  assert.equal(mediumBaseline?.stateAnchor, false)
+  assert.equal(attentionLoadRunProfile('S2-L1')?.stabilityLoad, 'low')
+  for (const seed of [11, 47, 103]) {
+    const supportedFlight = createStabilityTrial(seed, supported.stabilityLoad)
+    const baselineFlight = createStabilityTrial(seed, mediumBaseline.stabilityLoad)
+    assert.deepEqual(supportedFlight.driftWindows, baselineFlight.driftWindows)
+    assert.deepEqual(supportedFlight.stableCooldownSeconds, baselineFlight.stableCooldownSeconds)
+    assert.equal(supportedFlight.loadLevel, 'medium')
+  }
+})
+
+test('S2-L1 uses B-L flight parameters and preserves real ID-linked paths for final tracing', () => {
+  const supported = attentionLoadRunProfile('S2-L1')
+  const baseline = attentionLoadRunProfile('B-L')
+  assert.equal(supported.processAnchor, true)
+  assert.equal(supported.stateAnchor, false)
+  assert.equal(supported.stabilityLoad, baseline.stabilityLoad)
+  const seed = 71
+  assert.deepEqual(createStabilityTrial(seed, supported.stabilityLoad).driftWindows, createStabilityTrial(seed, baseline.stabilityLoad).driftWindows)
+  const params = n0MotParams(seed)
+  params.speed *= ATTENTION_LOAD_LOW.motSpeedMultiplier
+  const engine = createMotEngine(params, 660, 470)
+  const history = captureN3Context(engine.targets, 660, 470)
+  for (let frame = 1; frame <= 180; frame++) {
+    advanceMot(engine, params, 660, 470, 1 / 60)
+    appendN3Frame(history, engine.targets, 660, 470, false, true)
+  }
+  assert.equal(history.targets.length, 10)
+  assert.deepEqual(history.targets.map(trace => trace.id).sort((a, b) => a - b), engine.targets.map(target => target.id).sort((a, b) => a - b))
+  assert.ok(history.targets.every(trace => trace.path.length > 1))
+  const selectedId = history.targets[3].id
+  const traced = n2TraceById(history, engine.targets, selectedId)
+  assert.deepEqual(traced.start, { x: history.targets[3].x, y: history.targets[3].y })
+  assert.deepEqual(traced.current, { x: engine.targets.find(target => target.id === selectedId).x, y: engine.targets.find(target => target.id === selectedId).y })
+})
+
+test('S2-L2 and S2-L3 share S2-L1 process anchoring with their matching baseline UAV loads', () => {
+  const lowProcess = attentionLoadRunProfile('S2-L1')
+  for (const [conditionId, baselineId, load] of [['S2-L2', 'B-M', 'medium'], ['S2-L3', 'B-H', 'high']]) {
+    const supported = attentionLoadRunProfile(conditionId)
+    const baseline = attentionLoadRunProfile(baselineId)
+    assert.equal(supported.processAnchor, lowProcess.processAnchor)
+    assert.equal(supported.stateAnchor, false)
+    assert.equal(supported.stabilityLoad, baseline.stabilityLoad)
+    assert.equal(supported.stabilityLoad, load)
+    for (const seed of [11, 47, 103]) {
+      const supportedFlight = createStabilityTrial(seed, supported.stabilityLoad)
+      const baselineFlight = createStabilityTrial(seed, baseline.stabilityLoad)
+      assert.deepEqual(supportedFlight.driftWindows, baselineFlight.driftWindows)
+      assert.deepEqual(supportedFlight.stableCooldownSeconds, baselineFlight.stableCooldownSeconds)
+    }
+  }
+})
+
+test('S1-L3 shares S1 state anchoring and B-H high-load UAV drift including direction bias', () => {
+  const supported = attentionLoadRunProfile('S1-L3')
+  const lowState = attentionLoadRunProfile('S1-L1')
+  const highBaseline = attentionLoadRunProfile('B-H')
+  assert.equal(supported?.stateAnchor, lowState?.stateAnchor)
+  assert.equal(supported?.stabilityLoad, highBaseline?.stabilityLoad)
+  assert.equal(supported?.stabilityLoad, 'high')
+  assert.equal(highBaseline?.stateAnchor, false)
+  for (const seed of [11, 47, 103]) {
+    const supportedFlight = createStabilityTrial(seed, supported.stabilityLoad)
+    const baselineFlight = createStabilityTrial(seed, highBaseline.stabilityLoad)
+    assert.deepEqual(supportedFlight.driftWindows, baselineFlight.driftWindows)
+    assert.deepEqual(supportedFlight.stableCooldownSeconds, baselineFlight.stableCooldownSeconds)
+    assert.equal(supportedFlight.driftWindows.length, 5)
+  }
+})
+
+test('B-L flight status follows the same safe, mild, high, and boundary distances as the corridor', () => {
+  assert.ok(UAV_STABILITY_LOW.safeHalfWidth < UAV_STABILITY_LOW.mildHalfWidth)
+  assert.ok(UAV_STABILITY_LOW.mildHalfWidth < UAV_STABILITY_LOW.dangerHalfWidth)
+  assert.ok(UAV_STABILITY_LOW.dangerHalfWidth < UAV_STABILITY_LOW.corridorHalfWidth)
+  const trial = createStabilityTrial(1)
+  trial.phase = 'disturbance'
+  for (const [deviation, label] of [[0, '航线稳定'], [.4, '轻微偏移'], [-.58, '需要修正'], [.7, '危险边界'], [1.1, '偏移过大']]) {
+    trial.deviation = deviation
+    assert.equal(stabilityPositionLabel(trial), label)
+  }
+  assert.equal(stabilityCorridorPositionPercent(0), 50)
+  assert.equal(stabilityCorridorPositionPercent(-.7), 15)
+  assert.equal(stabilityCorridorPositionPercent(.7), 85)
+})
+
+test('all reference loads classify the visible UAV body, not only its center', () => {
+  for (const load of ['low', 'medium', 'high']) {
+    const trial = createStabilityTrial(3, load)
+    trial.deviation = .12
+    assert.equal(stabilityReading(trial).state, 'SAFE')
+    trial.deviation = .14
+    let reading = stabilityReading(trial)
+    assert.equal(reading.state, 'WARNING')
+    assert.ok(reading.uavCenterX < UAV_STABILITY_LOW.safeHalfWidth)
+    assert.ok(reading.uavRight > UAV_STABILITY_LOW.safeHalfWidth)
+    trial.deviation = -.14
+    reading = stabilityReading(trial)
+    assert.equal(reading.state, 'WARNING')
+    assert.ok(reading.uavLeft < -UAV_STABILITY_LOW.safeHalfWidth)
+    trial.deviation = .65
+    assert.equal(stabilityReading(trial).state, 'WARNING')
+    trial.deviation = .66
+    reading = stabilityReading(trial)
+    assert.equal(reading.state, 'DANGER')
+    assert.ok(reading.uavCenterX < UAV_STABILITY_LOW.dangerHalfWidth)
+    assert.ok(reading.uavRight > UAV_STABILITY_LOW.dangerHalfWidth)
+    trial.deviation = .12
+    setStabilityCorridorWidth(trial, 200, 900)
+    assert.equal(stabilityReading(trial).state, 'WARNING', 'the same visible body spans more of a narrower corridor')
+  }
+})
+
+test('body-edge departures share timestamps, correction direction, safe time, and danger time', () => {
+  const trial = createStabilityTrial(3)
+  trial.driftWindows = []
+  startStabilityDisturbance(trial, 1000)
+  trial.deviation = .14; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1100)
+  assert.equal(trial.boundaryEvents.length, 1)
+  assert.equal(trial.boundaryEvents[0].leftGreenAtMs, 1100)
+  assert.equal(trial.boundaryEvents[0].correctKey, 'A')
+  assert.equal(trial.positions.at(-1).currentState, 'WARNING')
+  assert.ok(trial.positions.at(-1).uavCenterX < UAV_STABILITY_LOW.safeHalfWidth)
+  pressStabilityKey(trial, 'D', 1200)
+  assert.equal(trial.boundaryEvents[0].firstCorrectKeyAtMs, null)
+  pressStabilityKey(trial, 'A', 1300)
+  assert.equal(trial.boundaryEvents[0].reactionTimeSeconds, .2)
+  trial.deviation = .66; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1400)
+  assert.equal(trial.positions.at(-1).currentState, 'DANGER')
+  trial.deviation = .14; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1500)
+  assert.equal(trial.boundaryEvents.length, 1, 'orange/red changes remain one departure')
+  trial.deviation = .12; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1600)
+  assert.equal(trial.positions.at(-1).currentState, 'SAFE')
+  assert.equal(trial.boundaryEvents[0].returnedGreenAtMs, 1600)
+  trial.deviation = -.14; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1700)
+  const result = stabilityResult(trial)
+  assert.equal(result.safeDepartureEventCount, 2)
+  assert.equal(result.boundaryEvents[1].correctKey, 'D')
+  assert.equal(result.boundaryEvents[1].missedResponse, true)
+  assert.equal(result.unansweredBoundaryEventCount, 1)
+  assert.equal(result.averageCorrectionRTSeconds, .2)
+  assert.ok(result.greenDurationSeconds > 0)
+  assert.ok(result.redDurationSeconds > 0)
+  assert.ok(result.warningDurationSeconds > 0)
+  assert.ok(Math.abs(result.deviationDurationSeconds - result.warningDurationSeconds - result.dangerDurationSeconds) < 1e-8)
+  assert.ok(Math.abs(result.greenDurationSeconds + result.deviationDurationSeconds - result.taskDurationSeconds) < 1e-8)
+  assert.ok(Math.abs(result.safeLaneRate + result.deviationRate - 100) < 1e-8)
+  assert.ok(Math.abs(result.safeLaneRate - result.greenDurationSeconds / result.durationSeconds * 100) < 1e-8)
+  assert.ok(Math.abs(result.dangerZoneRate - result.redDurationSeconds / result.durationSeconds * 100) < 1e-8)
+})
+
+test('deviation time includes the final still-deviating interval through task end', () => {
+  const trial = createStabilityTrial(1)
+  trial.driftWindows = []
+  startStabilityDisturbance(trial, 1000)
+  for (let frame = 1; frame <= 400; frame++) {
+    trial.deviation = .42
+    trial.velocity = 0
+    advanceStabilityTrial(trial, .05, 1000 + frame * 50)
+  }
+  const result = stabilityResult(trial)
+  assert.equal(trial.phase, 'recovered')
+  assert.equal(result.boundaryEvents.length, 1)
+  assert.equal(result.boundaryEvents[0].returnedGreenAtMs, null)
+  assert.ok(Math.abs(result.taskDurationSeconds - 20) < 1e-8)
+  assert.ok(Math.abs(result.deviationDurationSeconds - 20) < 1e-8)
+  assert.ok(Math.abs(result.deviationRate - 100) < 1e-8)
+})
+
+test('B-L stability control drifts smoothly, accepts A/D, and records a complete disturbance', () => {
+  const trial = createStabilityTrial(1)
+  assert.equal(trial.phase, 'automatic')
+  assert.equal(pressStabilityKey(trial, 'A', 900), false)
+  trial.phase = 'disturbance'; trial.startedAtMs = 1000
+  for (let frame = 1; frame <= 1200; frame++) {
+    if (frame === 90) assert.equal(pressStabilityKey(trial, 'A', 2500), true)
+    if (frame === 240) assert.equal(pressStabilityKey(trial, 'D', 5000), true)
+    advanceStabilityTrial(trial, 1 / 60, 1000 + frame * 1000 / 60)
+  }
+  const result = stabilityResult(trial)
+  assert.equal(trial.phase, 'recovered')
+  assert.equal(result.totalPressCount, 2)
+  assert.ok(Math.abs(result.firstCorrectionReactionMs - 89 / 60 * 1000) < .001)
+  assert.equal(result.aPressCount, 1)
+  assert.equal(result.dPressCount, 1)
+  assert.ok(result.corridorTimeRatio >= 0 && result.corridorTimeRatio <= 1)
+  assert.ok(result.safeTimeRatio >= 0 && result.safeTimeRatio <= 1)
+  assert.ok(result.maximumDeviation >= result.meanAbsoluteDeviation)
+  assert.equal(pressStabilityKey(trial, 'D', 22000), false)
+  for (let frame = 0; frame < 120; frame++) advanceStabilityTrial(trial, 1 / 60, 22000 + frame)
+  assert.ok(Math.abs(trial.deviation) < .001)
+})
+
+test('B-L result counts complete green departures, red time, and first correct correction only', () => {
+  const trial = createStabilityTrial(7)
+  trial.driftWindows = []
+  startStabilityDisturbance(trial, 1000)
+  advanceStabilityTrial(trial, .1, 1100)
+  trial.deviation = .42; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1200)
+  trial.deviation = .9; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1300)
+  trial.deviation = .6; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1400)
+  pressStabilityKey(trial, 'D', 1450)
+  pressStabilityKey(trial, 'A', 1500)
+  trial.deviation = .1; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1600)
+  trial.deviation = -.4; trial.velocity = 0; advanceStabilityTrial(trial, .1, 1700)
+  const result = stabilityResult(trial)
+  assert.equal(result.boundaryEventCount, 2)
+  assert.equal(result.unansweredBoundaryEventCount, 1)
+  assert.equal(result.boundaryEvents[0].correctKey, 'A')
+  assert.equal(result.boundaryEvents[0].reactionTimeSeconds, .3)
+  assert.equal(result.boundaryEvents[0].returnedGreenAtMs, 1600)
+  assert.equal(result.boundaryEvents[1].correctKey, 'D')
+  assert.equal(result.boundaryEvents[1].reactionTimeSeconds, null)
+  assert.equal(result.averageCorrectionRTSeconds, .3)
+  assert.ok(Math.abs(result.safeLaneRate - 100 / 3) < .001)
+  assert.ok(Math.abs(result.dangerZoneRate - 100 / 6) < .001)
+  assert.equal(result.totalPressCount, 2)
+  assert.ok(result.averageDeviation > 0)
+  assert.deepEqual(result.zoneTransitions.map(item => `${item.from}->${item.to}`), ['green->orange', 'orange->red', 'red->orange', 'orange->red', 'red->orange', 'orange->green', 'green->orange'])
+  trial.phase = 'recovered'
+  assert.equal(pressStabilityKey(trial, 'D', 1800), false)
+  advanceStabilityTrial(trial, 1, 2800)
+  assert.equal(stabilityResult(trial).durationSeconds, result.durationSeconds)
+  assert.equal(stabilityResult(trial).totalPressCount, 2)
+})
+
+test('B-L waits before one gentle drift and remains in bounds without input', () => {
+  const trial = createStabilityTrial(1)
+  trial.phase = 'disturbance'; trial.startedAtMs = 1000
+  assert.equal(trial.driftWindows.length, 1)
+  assert.ok(trial.driftWindows[0].startSeconds > 2)
+  let previous = trial.deviation
+  for (let frame = 1; frame <= 1200; frame++) {
+    advanceStabilityTrial(trial, 1 / 60, 1000 + frame * 1000 / 60)
+    assert.ok(Math.abs(trial.deviation - previous) < .01)
+    previous = trial.deviation
+    if (trial.elapsedSeconds >= 5 && trial.elapsedSeconds < 5.02) {
+      assert.equal(trial.phase, 'disturbance')
+      assert.ok(trial.maximumDeviation > UAV_STABILITY_LOW.safeHalfWidth)
+    }
+  }
+  const result = stabilityResult(trial)
+  assert.equal(result.boundaryCrossings, 0)
+  assert.equal(result.outOfBoundsSeconds, 0)
+  assert.ok(result.maximumDeviation > UAV_STABILITY_LOW.safeHalfWidth)
+  assert.ok(result.maximumDeviation < UAV_STABILITY_LOW.corridorHalfWidth)
+  assert.equal(trial.phase, 'recovered')
+  assert.equal(result.endedAtMs, 21000)
+})
+
+test('B-L seeded disturbances remain low load across different trial seeds', () => {
+  const starts = new Set()
+  let secondEpisodes = 0
+  let dangerEpisodes = 0
+  for (let seed = 1; seed <= 100; seed++) {
+    const trial = createStabilityTrial(seed)
+    starts.add(trial.driftWindows[0].startSeconds.toFixed(2))
+    assert.ok(trial.driftWindows.length === 1 || trial.driftWindows.length === 2)
+    assert.ok(trial.driftWindows[0].startSeconds >= 2.2)
+    if (trial.driftWindows.length === 2) {
+      secondEpisodes++
+      assert.ok(trial.driftWindows[1].startSeconds - trial.driftWindows[0].endSeconds > 4)
+      assert.ok(trial.driftWindows[1].strength < trial.driftWindows[0].strength)
+    }
+    trial.phase = 'disturbance'; trial.startedAtMs = 1000
+    for (let frame = 1; frame <= 1200; frame++) {
+      advanceStabilityTrial(trial, 1 / 60, 1000 + frame * 1000 / 60)
+      if (frame === 120) assert.equal(trial.deviation, 0, 'initial stable period should remain quiet')
+    }
+    assert.ok(trial.maximumDeviation > UAV_STABILITY_LOW.mildHalfWidth)
+    assert.ok(trial.maximumDeviation < UAV_STABILITY_LOW.corridorHalfWidth)
+    if (trial.maximumDeviation >= UAV_STABILITY_LOW.dangerHalfWidth) dangerEpisodes++
+    assert.equal(trial.phase, 'recovered')
+  }
+  assert.ok(starts.size > 20)
+  assert.ok(secondEpisodes > 10 && secondEpisodes < 40)
+  assert.ok(dangerEpisodes > 0 && dangerEpisodes < 50)
+})
+
+test('B-M reuses B-L control physics with more separated disturbances and the same 20-second window', () => {
+  assert.equal(attentionLoadCondition('B-M')?.name, '无支持 × 中负荷')
+  assert.equal(UAV_STABILITY_LOW.disturbanceDurationSeconds, 20)
+  assert.ok(UAV_STABILITY_STABLE_INTERVAL.lowSeconds[0] > UAV_STABILITY_STABLE_INTERVAL.mediumSeconds[1])
+  assert.ok(UAV_STABILITY_MEDIUM.secondStartSeconds[0] > UAV_STABILITY_MEDIUM.firstStartSeconds[1] + UAV_STABILITY_MEDIUM.driftDurationSeconds[1])
+  assert.ok(UAV_STABILITY_MEDIUM.thirdStartSeconds[0] > UAV_STABILITY_MEDIUM.secondStartSeconds[1] + UAV_STABILITY_MEDIUM.driftDurationSeconds[1])
+  let lowEvents = 0
+  let mediumEvents = 0
+  let mediumDangerRate = 0
+  const mediumDirections = new Set()
+  const lowCooldowns = new Set()
+  const mediumCooldowns = new Set()
+  for (let seed = 1; seed <= 100; seed++) {
+    const low = createStabilityTrial(seed)
+    const medium = createStabilityTrial(seed, 'medium')
+    assert.equal(low.loadLevel, 'low')
+    assert.equal(medium.loadLevel, 'medium')
+    assert.ok(low.stableCooldownSeconds[0] >= UAV_STABILITY_STABLE_INTERVAL.lowSeconds[0] && low.stableCooldownSeconds[0] < UAV_STABILITY_STABLE_INTERVAL.lowSeconds[1])
+    assert.ok(medium.stableCooldownSeconds[0] >= UAV_STABILITY_STABLE_INTERVAL.mediumSeconds[0] && medium.stableCooldownSeconds[0] < UAV_STABILITY_STABLE_INTERVAL.mediumSeconds[1])
+    lowCooldowns.add(low.stableCooldownSeconds[0].toFixed(2))
+    mediumCooldowns.add(medium.stableCooldownSeconds[0].toFixed(2))
+    assert.ok(low.driftWindows.length <= 2)
+    assert.equal(medium.driftWindows.length, 3)
+    assert.ok(medium.driftWindows[2].endSeconds < 20)
+    mediumDirections.add(medium.driftWindows.map(window => window.direction).join(','))
+    const lowResult = completeResponsiveStabilityTrial(low)
+    const mediumResult = completeResponsiveStabilityTrial(medium)
+    assert.equal(lowResult.durationSeconds, 20)
+    assert.equal(mediumResult.durationSeconds, 20)
+    for (const trial of [low, medium]) {
+      for (let index = 1; index < trial.boundaryEvents.length; index++) {
+        const previous = trial.boundaryEvents[index - 1]
+        assert.ok(previous.returnedGreenAtMs !== null)
+        assert.ok(trial.boundaryEvents[index].leftGreenAtMs - previous.returnedGreenAtMs >= trial.stableCooldownSeconds[index - 1] * 1000 - 20)
+      }
+    }
+    lowEvents += stabilityResult(low).boundaryEventCount
+    mediumEvents += stabilityResult(medium).boundaryEventCount
+    mediumDangerRate += stabilityResult(medium).dangerZoneRate
+  }
+  assert.ok(mediumDirections.size > 2)
+  assert.ok(lowCooldowns.size > 20 && mediumCooldowns.size > 20)
+  assert.ok(mediumEvents > lowEvents)
+  assert.ok(mediumDangerRate / 100 < 25)
+})
+
+test('B-H adds a third reference option and raises departure frequency without changing controls or duration', () => {
+  assert.equal(attentionLoadCondition('B-H')?.name, '无支持 × 高负荷')
+  assert.equal(attentionLoadCondition('B-H')?.baseline, true)
+  assert.ok(UAV_STABILITY_HIGH.fifthStartSeconds[1] + UAV_STABILITY_HIGH.driftDurationSeconds[1] < UAV_STABILITY_LOW.disturbanceDurationSeconds)
+  let lowEvents = 0
+  let mediumEvents = 0
+  let highEvents = 0
+  let highRedRate = 0
+  const highDirections = new Set()
+  for (let seed = 1; seed <= 100; seed++) {
+    for (const load of ['low', 'medium', 'high']) {
+      const trial = createStabilityTrial(seed, load)
+      if (load === 'high') {
+        assert.equal(trial.driftWindows.length, 5)
+        for (let index = 1; index < trial.driftWindows.length; index++) assert.ok(trial.driftWindows[index].startSeconds > trial.driftWindows[index - 1].endSeconds)
+      }
+      const result = completeResponsiveStabilityTrial(trial)
+      assert.equal(result.durationSeconds, 20)
+      if (load === 'low') lowEvents += result.boundaryEventCount
+      if (load === 'medium') mediumEvents += result.boundaryEventCount
+      if (load === 'high') {
+        highEvents += result.boundaryEventCount
+        highRedRate += result.dangerZoneRate
+        highDirections.add(trial.driftWindows.map(window => window.direction).join(','))
+      }
+    }
+  }
+  assert.ok(lowEvents < mediumEvents && mediumEvents < highEvents)
+  assert.ok(highDirections.size > 4)
+  assert.ok(highRedRate / 100 < 20)
+
+  const medium = createStabilityTrial(11, 'medium')
+  const high = createStabilityTrial(11, 'high')
+  for (const trial of [medium, high]) {
+    startStabilityDisturbance(trial, 1000)
+    trial.deviation = .5
+    trial.velocity = 0
+    assert.equal(pressStabilityKey(trial, 'A', 1200), true)
+  }
+  assert.equal(high.deviation, medium.deviation)
+  assert.equal(high.velocity, medium.velocity)
+})
+
+test('B-H drift directions favor switching without becoming fixed alternation or long repeated runs', () => {
+  let switches = 0
+  let repeats = 0
+  for (let seed = 1; seed <= 1000; seed++) {
+    const directions = createStabilityTrial(seed, 'high').driftWindows.map(window => window.direction)
+    assert.equal(directions.length, 5)
+    for (let index = 1; index < directions.length; index++) {
+      if (directions[index] === directions[index - 1]) repeats++
+      else switches++
+      if (index >= 2) assert.ok(directions[index] !== directions[index - 1] || directions[index - 1] !== directions[index - 2])
+    }
+  }
+  assert.ok(switches / (switches + repeats) > .7)
+  assert.ok(repeats > 0, 'occasional same-direction events remain possible')
+})
+
+test('B-L A/D presses start visible movement in the selected direction without teleporting', () => {
+  const trial = createStabilityTrial(1)
+  trial.phase = 'disturbance'; trial.startedAtMs = 1000; trial.deviation = .4; trial.velocity = .28
+  pressStabilityKey(trial, 'A', 1500)
+  assert.ok(trial.deviation <= .32 && trial.deviation >= .29)
+  const beforeLeft = trial.deviation
+  advanceStabilityTrial(trial, 1 / 60, 1517)
+  assert.ok(trial.deviation < beforeLeft)
+  assert.ok(beforeLeft - trial.deviation < .01)
+  pressStabilityKey(trial, 'D', 1600)
+  assert.ok(trial.deviation > beforeLeft + .08)
+  const beforeRight = trial.deviation
+  advanceStabilityTrial(trial, 1 / 60, 1617)
+  assert.ok(trial.deviation > beforeRight)
+  assert.ok(trial.deviation - beforeRight < .01)
+})
+
+test('B-L records an out-of-bounds episode without prematurely ending manual control', () => {
+  const trial = createStabilityTrial(1)
+  trial.phase = 'disturbance'; trial.startedAtMs = 1000; trial.deviation = .99; trial.velocity = .25
+  for (let frame = 0; frame < 30; frame++) advanceStabilityTrial(trial, 1 / 60, 1000 + frame * 1000 / 60)
+  assert.ok(trial.outside)
+  assert.equal(trial.phase, 'disturbance')
+  pressStabilityKey(trial, 'A', 1500)
+  for (let frame = 30; frame < 1200; frame++) advanceStabilityTrial(trial, 1 / 60, 1000 + frame * 1000 / 60)
+  const result = stabilityResult(trial)
+  assert.ok(result.boundaryCrossings >= 1)
+  assert.ok(result.outOfBoundsSeconds > 0)
+  assert.equal(result.aPressCount, 1)
+  assert.equal(trial.phase, 'recovered')
+})
+
+test('B-L hit detection accepts visible guard overlap and chooses the nearest eligible ball', () => {
+  const width = 800, height = 500, zone = LOW_LOAD_GUARD_ZONES[0]
+  const edgeX = (zone.x + zone.radiusX) * width
+  const nearEdge = { id: 1, x: edgeX + 7, y: zone.y * height, isTarget: false }
+  const deeper = { id: 2, x: edgeX - 6, y: zone.y * height, isTarget: true }
+  const outside = { id: 3, x: edgeX + 45, y: zone.y * height, isTarget: true }
+  assert.equal(isInGuardZone(nearEdge, width, height), false)
+  assert.equal(isGuardTargetClickable(nearEdge, width, height, 10, ATTENTION_LOAD_LOW.zoneHitPaddingPx), true)
+  assert.equal(isGuardTargetClickable(outside, width, height, 10, ATTENTION_LOAD_LOW.zoneHitPaddingPx), false)
+  assert.equal(nearestClickableGuardTarget([deeper, nearEdge, outside], edgeX + 5, zone.y * height, width, height, 10, ATTENTION_LOAD_LOW.ballHitPaddingPx, ATTENTION_LOAD_LOW.zoneHitPaddingPx), 1)
+  assert.equal(nearestClickableGuardTarget([deeper, nearEdge, outside], 0, 0, width, height, 10, ATTENTION_LOAD_LOW.ballHitPaddingPx, ATTENTION_LOAD_LOW.zoneHitPaddingPx), null)
+})
+
+test('B-L guard zones use actual positions and keep target identity separate from distractors', () => {
+  const zone = LOW_LOAD_GUARD_ZONES[0]
+  const inside = { id: 3, x: zone.x * 800, y: zone.y * 500, isTarget: true }
+  const distractor = { id: 7, x: zone.x * 800, y: zone.y * 500, isTarget: false }
+  assert.equal(isInGuardZone(inside, 800, 500), true)
+  assert.equal(isInGuardZone({ x: 0, y: 0 }, 800, 500), false)
+  assert.equal(enteringGuardTarget([distractor, inside], new Set(), 800, 500), inside.id)
+  assert.equal(enteringGuardTarget([inside], new Set([inside.id]), 800, 500), null)
+  assert.equal(classifyGuardConfirmation(false, true, false), 'invalid')
+  assert.equal(classifyGuardConfirmation(true, false, false), 'wrong')
+  assert.equal(classifyGuardConfirmation(true, true, false), 'correct')
+  assert.equal(classifyGuardConfirmation(true, true, true), 'invalid')
+})
+
+test('B-L guard confirmation follows MOT tracking rather than the UAV clock', () => {
+  assert.equal(isGuardConfirmationActive('tracking', false), true)
+  assert.equal(isGuardConfirmationActive('highlight', false), false)
+  assert.equal(isGuardConfirmationActive('selection', false), false)
+  assert.equal(isGuardConfirmationActive('tracking', true), false)
+})
+
+test('B-L starts all ten balls outside every guard zone while preserving four target IDs', () => {
+  for (const [width, height] of [[660, 470], [880, 690]]) {
+    for (let seed = 1; seed <= 100; seed++) {
+      const params = n0MotParams(seed)
+      params.speed *= ATTENTION_LOAD_LOW.motSpeedMultiplier
+      const engine = createMotEngine(params, width, height)
+      const targetIds = engine.targets.filter(target => target.isTarget).map(target => target.id)
+      placeOutsideGuardZones(engine, width, height, params.diameter, ATTENTION_LOAD_LOW.initialZoneMarginPx)
+      assert.equal(engine.targets.length, 10)
+      assert.deepEqual(engine.targets.filter(target => target.isTarget).map(target => target.id), targetIds)
+      assert.equal(targetIds.length, 4)
+      assert.ok(engine.targets.every(target => !isInGuardZone(target, width, height, LOW_LOAD_GUARD_ZONES, ATTENTION_LOAD_LOW.initialZoneMarginPx)))
+      for (let frame = 0; frame < 6; frame++) advanceMot(engine, params, width, height, 1 / 60)
+      assert.ok(engine.targets.every(target => !isInGuardZone(target, width, height)))
+    }
+  }
+})
+
+test('B-L confirmed target can leave the scene while final accuracy still uses the original four IDs', () => {
+  const params = n0MotParams(481)
+  const engine = createMotEngine(params, 660, 470)
+  const original = engine.targets.map(target => ({ ...target }))
+  const targetIds = original.filter(target => target.isTarget).map(target => target.id)
+  removeConfirmedGuardTargets(engine, [targetIds[0]])
+  const score = scoreGuardMotSelection(original, targetIds.slice(0, 2), targetIds.slice(2))
+  assert.equal(engine.targets.length, 9)
+  assert.equal(engine.targets.filter(target => target.isTarget).length, 3)
+  assert.deepEqual(score, { total: 4, correct: 4, wrong: 0, missed: 0 })
+  assert.deepEqual(scoreGuardMotSelection(original, targetIds, []), { total: 4, correct: 4, wrong: 0, missed: 0 })
+  assert.equal(scoreGuardMotSelection(original, targetIds.slice(0, 2), targetIds.slice(0, 2)).correct, 2)
+})
+
+test('B-L schedules at most one naturally moving target opportunity during UAV while distractors remain free', () => {
+  const width = 660, height = 470, dt = 1 / 60
+  const chosenTargets = new Set(), chosenZones = new Set()
+  for (let seed = 1; seed <= 300; seed++) {
+    const params = n0MotParams(seed)
+    params.speed *= ATTENTION_LOAD_LOW.motSpeedMultiplier
+    params.movement = '连续随机运动'
+    const engine = createMotEngine(params, width, height)
+    placeOutsideGuardZones(engine, width, height, params.diameter, ATTENTION_LOAD_LOW.initialZoneMarginPx)
+    const triggerAt = attentionLoadLowTriggerAt(seed)
+    let opportunity = null, enteredAt = null, entryEpisodes = 0, previouslyInside = false
+    for (let frame = 0; frame < 38 * 60; frame++) {
+      const seconds = frame * dt
+      if (!opportunity && seconds >= triggerAt) opportunity = scheduleGuardMotionOpportunity(engine.targets, seed, width, height, seconds)
+      advanceGuardedMot(engine, params, width, height, dt, seconds, opportunity, ATTENTION_LOAD_LOW.zoneHitPaddingPx)
+      const inside = engine.targets.filter(target => target.isTarget && isGuardTargetClickable(target, width, height, params.diameter / 2, ATTENTION_LOAD_LOW.zoneHitPaddingPx))
+      assert.ok(inside.every(target => target.id === opportunity?.targetId), `unexpected target in zone for seed ${seed}`)
+      if (inside.length && !previouslyInside) entryEpisodes++
+      previouslyInside = inside.length > 0
+      if (inside.length && enteredAt === null) enteredAt = seconds
+    }
+    assert.ok(enteredAt !== null && enteredAt >= triggerAt && enteredAt <= triggerAt + UAV_STABILITY_LOW.disturbanceDurationSeconds + UAV_STABILITY_LOW.automaticRecoverySeconds, `planned opportunity missed for seed ${seed}`)
+    assert.equal(entryEpisodes, 1, `repeated target entry for seed ${seed}`)
+    assert.equal(opportunity.ended, true)
+    chosenTargets.add(opportunity.targetId); chosenZones.add(opportunity.zoneId)
+  }
+  assert.ok(chosenTargets.size > 1)
+  assert.ok(chosenZones.size > 1)
+})
+
+test('B-L opportunity remains reachable in a larger MOT field', () => {
+  const width = 880, height = 690, dt = 1 / 60
+  for (let seed = 1; seed <= 100; seed++) {
+    const params = n0MotParams(seed)
+    params.speed *= ATTENTION_LOAD_LOW.motSpeedMultiplier
+    params.movement = '连续随机运动'
+    const engine = createMotEngine(params, width, height)
+    placeOutsideGuardZones(engine, width, height, params.diameter, ATTENTION_LOAD_LOW.initialZoneMarginPx)
+    const triggerAt = attentionLoadLowTriggerAt(seed)
+    let opportunity = null, enteredAt = null
+    for (let frame = 0; frame < 35 * 60; frame++) {
+      const seconds = frame * dt
+      if (!opportunity && seconds >= triggerAt) opportunity = scheduleGuardMotionOpportunity(engine.targets, seed, width, height, seconds)
+      advanceGuardedMot(engine, params, width, height, dt, seconds, opportunity, ATTENTION_LOAD_LOW.zoneHitPaddingPx)
+      if (opportunity?.entered && enteredAt === null) enteredAt = seconds
+    }
+    assert.ok(enteredAt !== null && enteredAt <= triggerAt + UAV_STABILITY_LOW.disturbanceDurationSeconds + UAV_STABILITY_LOW.automaticRecoverySeconds, `large-field opportunity missed for seed ${seed}`)
+  }
+})
+
+test('B-L result keys preserve separate trials under the same condition', () => {
+  const base = { participantId: 'BL-test', stage: 'attention-load', conditionId: 'B-L', trialId: '001' }
+  assert.notEqual(resultKey(base), resultKey({ ...base, trialId: '002' }))
+  assert.notEqual(resultKey(base), resultKey({ ...base, conditionId: 'B-M' }))
+})
 
 test('PB-A1-B1-C1 situation task has four changing targets and two seeded, unpredictable anomalies', () => {
   const first = createSituationTrial(2401)
