@@ -30252,6 +30252,139 @@ function DualAnchorOverview({ selectedId, onSelect, onEnter, entryError }) {
   ] });
 }
 
+// src/pretest/dualAnchorPretestContent.ts
+var dualAnchorPretestContent = {
+  title: "\u9884\u5B9E\u9A8C",
+  study: "\u591A\u4EFB\u52A1\u5E76\u884C\u60C5\u5883\u4E0B\u53CC\u951A\u70B9\u8BA4\u77E5\u652F\u6301\u7B56\u7565\u5BF9\u4EFB\u52A1\u7EE9\u6548\u7684\u5F71\u54CD\u7814\u7A76",
+  subtitle: "\u901A\u8FC7\u9884\u5B9E\u9A8C\u68C0\u9A8C\u5B9E\u9A8C\u4EFB\u52A1\u7684\u53EF\u7406\u89E3\u6027\u3001\u64CD\u4F5C\u6D41\u7A0B\u7684\u5408\u7406\u6027\u3001\u8BA4\u77E5\u652F\u6301\u7B56\u7565\u7684\u53EF\u64CD\u4F5C\u6027\u4EE5\u53CA\u5B9E\u9A8C\u7CFB\u7EDF\u8FD0\u884C\u7684\u7A33\u5B9A\u6027\uFF0C\u4E3A\u540E\u7EED\u6B63\u5F0F\u5B9E\u9A8C\u63D0\u4F9B\u4F9D\u636E\u3002",
+  purposes: [
+    { title: "\u4EFB\u52A1\u53EF\u7406\u89E3\u6027", description: "\u68C0\u67E5\u88AB\u8BD5\u80FD\u5426\u7406\u89E3 MOT \u4E3B\u4EFB\u52A1\u548C UAV \u6B21\u4EFB\u52A1\u7684\u8981\u6C42\u4E0E\u64CD\u4F5C\u89C4\u5219\u3002" },
+    { title: "\u4EFB\u52A1\u64CD\u4F5C\u719F\u6089\u5EA6", description: "\u68C0\u67E5\u88AB\u8BD5\u80FD\u5426\u72EC\u7ACB\u5B8C\u6210\u4E3B\u4EFB\u52A1\u3001\u6B21\u4EFB\u52A1\u53CA\u53CC\u4EFB\u52A1\u5E76\u884C\u64CD\u4F5C\u3002" },
+    { title: "\u8BA4\u77E5\u652F\u6301\u7B56\u7565\u53EF\u64CD\u4F5C\u6027", description: "\u68C0\u67E5\u76EE\u6807\u951A\u70B9\u3001\u4E8B\u4EF6\u951A\u70B9\u53CA\u53CC\u951A\u70B9\u8054\u5408\u652F\u6301\u80FD\u5426\u88AB\u6B63\u786E\u7406\u89E3\u548C\u4F7F\u7528\u3002" },
+    { title: "\u5B9E\u9A8C\u6D41\u7A0B\u5408\u7406\u6027", description: "\u68C0\u67E5\u5404\u719F\u6089\u9636\u6BB5\u4E0E\u6B63\u5F0F\u9884\u5B9E\u9A8C\u6D4B\u8BD5\u4E4B\u95F4\u7684\u8854\u63A5\u3002" },
+    { title: "\u5B9E\u9A8C\u7CFB\u7EDF\u7A33\u5B9A\u6027", description: "\u68C0\u67E5\u4EFB\u52A1\u8FD0\u884C\u3001\u4EA4\u4E92\u54CD\u5E94\u3001\u5B9E\u9A8C\u8BA1\u65F6\u4E0E\u6570\u636E\u8BB0\u5F55\u3002" }
+  ],
+  participants: [
+    { label: "\u9884\u5B9E\u9A8C\u88AB\u8BD5\u6570\u91CF", value: null },
+    { label: "\u88AB\u8BD5\u57FA\u672C\u60C5\u51B5", value: null },
+    { label: "\u88AB\u8BD5\u62DB\u52DF\u65B9\u5F0F", value: null },
+    { label: "\u88AB\u8BD5\u53C2\u4E0E\u6761\u4EF6", value: null },
+    { label: "\u76F8\u5173\u4EFB\u52A1\u7ECF\u9A8C", value: null }
+  ],
+  environment: [
+    { label: "\u5B9E\u9A8C\u8BA1\u7B97\u673A\u53CA\u663E\u793A\u8BBE\u5907", value: null },
+    { label: "\u5B9E\u9A8C\u8F93\u5165\u8BBE\u5907", value: null },
+    { label: "\u5B9E\u9A8C\u8FD0\u884C\u8F6F\u4EF6\u53CA\u7248\u672C", value: null },
+    { label: "\u5B9E\u9A8C\u573A\u5730", value: null },
+    { label: "\u5B9E\u9A8C\u73AF\u5883\u6761\u4EF6", value: null }
+  ],
+  stages: [
+    {
+      number: "X.3.1",
+      title: "\u4E3B\u4EFB\u52A1\u719F\u6089",
+      description: "\u719F\u6089 MOT \u5C0F\u7403\u8FD0\u52A8\u3001\u91CD\u70B9\u76EE\u6807\u8FFD\u8E2A\u53CA\u8B66\u6212\u533A\u89C4\u5219\uFF0C\u72EC\u7ACB\u5B8C\u6210\u4E3B\u4EFB\u52A1\u7EC3\u4E60\u3002",
+      actions: ["\u89C2\u5BDF\u76EE\u6807\u8FD0\u52A8\u4E0E\u4EA4\u53C9", "\u7EC3\u4E60\u76EE\u6807\u8BC6\u522B\u4E0E\u8B66\u6212\u533A\u70B9\u51FB"]
+    },
+    {
+      number: "X.3.2",
+      title: "\u6B21\u4EFB\u52A1\u719F\u6089",
+      description: "\u719F\u6089 UAV \u822A\u7EBF\u504F\u79FB\u3001\u5B89\u5168\u822A\u9053\u4E0E\u98CE\u9669\u533A\u57DF\uFF0C\u7EC3\u4E60\u4F7F\u7528 A / D \u952E\u4FEE\u6B63\u3002",
+      actions: ["\u8FA8\u8BA4\u822A\u9053\u989C\u8272\u4E0E\u504F\u79FB\u72B6\u6001", "\u7EC3\u4E60 A / D \u5DE6\u53F3\u4FEE\u6B63"]
+    },
+    {
+      number: "X.3.3",
+      title: "\u53CC\u4EFB\u52A1\u719F\u6089",
+      description: "\u540C\u65F6\u6267\u884C MOT \u4E0E UAV\uFF0C\u9002\u5E94\u5E76\u884C\u64CD\u4F5C\u4E2D\u7684\u6CE8\u610F\u5206\u914D\u548C\u4EFB\u52A1\u5207\u6362\u3002",
+      actions: ["\u6301\u7EED\u8FFD\u8E2A MOT \u76EE\u6807", "\u5728 UAV \u504F\u822A\u65F6\u5B8C\u6210\u4FEE\u6B63"]
+    },
+    {
+      number: "X.3.4",
+      title: "\u7B56\u7565\u63D0\u793A\u5B66\u4E60",
+      description: "\u4E86\u89E3\u5404\u8BA4\u77E5\u652F\u6301\u7B56\u7565\u7684\u542B\u4E49\u548C\u4F7F\u7528\u65B9\u5F0F\uFF0C\u4E3A\u5B8C\u6574\u6D4B\u8BD5\u505A\u597D\u51C6\u5907\u3002",
+      actions: ["\u65E0\u652F\u6301\uFF1A\u4E0D\u63D0\u4F9B\u989D\u5916\u8BA4\u77E5\u652F\u6301", "\u76EE\u6807\u951A\u70B9\uFF1A\u4E3B\u52A8\u6807\u8BB0\u76EE\u6807\u5E76\u4FDD\u6301\u89C6\u89C9\u5F3A\u5316", "\u4E8B\u4EF6\u951A\u70B9\uFF1A\u8B66\u6212\u533A\u8FB9\u754C\u95EA\u70C1\u63D0\u793A\u5173\u952E\u4E8B\u4EF6", "\u53CC\u951A\u70B9\u8054\u5408\u652F\u6301\uFF1A\u7ED3\u5408\u76EE\u6807\u4E0E\u4E8B\u4EF6\u951A\u70B9"]
+    },
+    {
+      number: "X.3.5",
+      title: "\u6B63\u5F0F\u9884\u5B9E\u9A8C\u6D4B\u8BD5",
+      description: "\u6309\u9884\u5B9E\u9A8C\u5B89\u6392\u5F00\u5C55\u5B8C\u6574\u6D4B\u8BD5\uFF0C\u8BB0\u5F55\u6D41\u7A0B\u3001\u4EFB\u52A1\u53C2\u6570\u3001\u754C\u9762\u4E0E\u6570\u636E\u65B9\u9762\u7684\u95EE\u9898\u3002",
+      actions: ["\u68C0\u67E5\u53CC\u4EFB\u52A1\u4E0E\u652F\u6301\u7B56\u7565\u5448\u73B0", "\u68C0\u67E5 UAV \u8D1F\u8377\u53CA\u4EFB\u52A1\u65F6\u957F", "\u68C0\u67E5\u5B8C\u6210\u6D41\u7A0B\u3001\u6570\u636E\u7EDF\u8BA1\u4E0E\u5BFC\u51FA"]
+    }
+  ]
+};
+
+// src/pretest/DualAnchorPretestPage.tsx
+var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+function InformationList({ fields }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dl", { className: "dual-pretest-information-list", children: fields.map((field2) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dt", { children: field2.label }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dd", { className: field2.value ? "" : "is-pending", children: field2.value || "\u5F85\u8865\u5145" })
+  ] }, field2.label)) });
+}
+function DualAnchorPretestPage() {
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("main", { className: "page dual-pretest-page", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { className: "dual-pretest-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "PRE-EXPERIMENT / DUAL ANCHOR" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: dualAnchorPretestContent.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dual-pretest-study", children: dualAnchorPretestContent.study }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dual-pretest-subtitle", children: dualAnchorPretestContent.subtitle })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Link, { className: "back-link", to: "/", children: "\u2190 \u8FD4\u56DE\u9996\u9875" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dual-pretest-overview", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "block dual-pretest-panel", "aria-labelledby": "dual-pretest-purpose-heading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "block-heading", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "PURPOSE / 01" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { id: "dual-pretest-purpose-heading", children: "X.1 \u9884\u5B9E\u9A8C\u76EE\u7684" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dual-pretest-panel-intro", children: "\u901A\u8FC7\u4EFB\u52A1\u7406\u89E3\u3001\u64CD\u4F5C\u4F53\u9A8C\u4E0E\u7CFB\u7EDF\u8FD0\u884C\u68C0\u67E5\uFF0C\u4E3A\u6B63\u5F0F\u5B9E\u9A8C\u63D0\u4F9B\u8C03\u6574\u4F9D\u636E\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ol", { className: "dual-pretest-purpose-list", children: dualAnchorPretestContent.purposes.map((purpose, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("li", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: String(index + 1).padStart(2, "0") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: purpose.title }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: purpose.description })
+          ] })
+        ] }, purpose.title)) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "block dual-pretest-panel", "aria-labelledby": "dual-pretest-context-heading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "block-heading", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "CONTEXT / 02" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { id: "dual-pretest-context-heading", children: "X.2 \u9884\u5B9E\u9A8C\u5BF9\u8C61\u4E0E\u5B9E\u9A8C\u73AF\u5883" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dual-pretest-panel-intro", children: "\u5177\u4F53\u88AB\u8BD5\u4E0E\u8BBE\u5907\u4FE1\u606F\u5C06\u5728\u7814\u7A76\u65B9\u6848\u786E\u5B9A\u540E\u8865\u5145\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dual-pretest-context-grid", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { "aria-labelledby": "dual-pretest-participants-heading", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { id: "dual-pretest-participants-heading", children: "\u9884\u5B9E\u9A8C\u5BF9\u8C61" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(InformationList, { fields: dualAnchorPretestContent.participants })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { "aria-labelledby": "dual-pretest-environment-heading", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { id: "dual-pretest-environment-heading", children: "\u5B9E\u9A8C\u8BBE\u5907\u4E0E\u73AF\u5883" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(InformationList, { fields: dualAnchorPretestContent.environment })
+          ] })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "block dual-pretest-flow", "aria-labelledby": "dual-pretest-flow-heading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "block-heading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "PROCEDURE / 03" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { id: "dual-pretest-flow-heading", children: "X.3 \u9884\u5B9E\u9A8C\u4EFB\u52A1\u4E0E\u6D41\u7A0B" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "\u4ECE\u5355\u4EFB\u52A1\u719F\u6089\u5230\u5B8C\u6574\u9884\u5B9E\u9A8C\u6D4B\u8BD5" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ol", { className: "dual-pretest-timeline", children: dualAnchorPretestContent.stages.map((stage, index) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "dual-pretest-stage", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dual-pretest-stage-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dual-pretest-step", children: String(index + 1).padStart(2, "0") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: stage.number })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: stage.title }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: stage.description }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("ul", { children: stage.actions.map((action) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("li", { children: action }, action)) })
+      ] }) }, stage.number)) })
+    ] })
+  ] });
+}
+
 // src/formal/dualAnchorResults.ts
 var field = (key, label, type, unit, definition, source, missing = "\u4E0D\u9002\u7528\u6216\u539F\u59CB\u8BB0\u5F55\u7F3A\u5931\u65F6\u7559\u7A7A") => ({ key, label, type, unit, definition, source, missing });
 var identityFields = [
@@ -30550,7 +30683,7 @@ function createDualAnchorCsvZip(data2) {
 }
 
 // src/main.tsx
-var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
 var supports = experimentOneConditions;
 function newParticipantSession() {
   return {
@@ -30831,88 +30964,88 @@ function exportSingleRecord(record) {
   exportRecords([record], `${safe(record.participantId)}_${record.stage || "legacy"}_${safe(resultCondition(record))}${record.stage === "two-plan-b" ? `_${safe(record.trialId)}` : ""}.csv`);
 }
 function ResultMetric({ label, value }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dt", { children: label }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("dd", { children: value })
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("dt", { children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("dd", { children: value })
   ] });
 }
 function ResultRecord({ record, markExported }) {
-  if (record.stage === "dual-anchor") return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(DualAnchorResultRecord, { record, markExported });
+  if (record.stage === "dual-anchor") return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(DualAnchorResultRecord, { record, markExported });
   const stats = statsForRecord(record);
   const value = (item) => item === null ? "\u2014" : item;
   const flight = record.attentionLoadData?.uavStability;
   const continuityMot = record.continuityRevisitMot ?? record.dualAnchorMot;
   const final = continuityMot?.finalIdentification;
   const guard = continuityMot?.guardRecognition;
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "result-record", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "result-record-head", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "result-record-identity", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("strong", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("article", { className: "result-record", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "result-record-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "result-record-identity", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("strong", { children: [
           "\u88AB\u8BD5 ",
           record.participantId
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: stageLabel(record) }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: resultCondition(record) }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: supportType(record) })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: stageLabel(record) }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: resultCondition(record) }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: supportType(record) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "button button-secondary", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "button button-secondary", onClick: () => {
         exportSingleRecord(record);
         markExported([record]);
       }, children: "\u5BFC\u51FA CSV" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "result-record-stats", children: [
-      record.stage === "continuity-revisit" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "continuity-main-results", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "\u4E3B\u4EFB\u52A1\u8868\u73B0" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "continuity-main-module", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { children: "\u6700\u7EC8\u76EE\u6807\u6307\u8BA4\u7EE9\u6548" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dl", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5269\u4F59\u76EE\u6807\u6570", value: final ? `${final.remainingTargetCount} \u4E2A` : "\u2014" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u76EE\u6807\u6307\u8BA4\u6B63\u786E\u7387", value: final ? final.identificationAccuracy === null ? "\u2014\uFF08\u65E0\u5269\u4F59\u76EE\u6807\uFF09" : `${final.identificationAccuracy.toFixed(1)}%` : "\u2014" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6B63\u786E\u6307\u8BA4\u6570", value: final ? `${final.correctIdentificationCount} \u4E2A` : "\u2014" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u9519\u8BEF\u6307\u8BA4\u6570", value: final ? `${final.incorrectIdentificationCount} \u4E2A` : "\u2014" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6307\u8BA4\u7528\u65F6", value: final?.identificationSeconds === null || final?.identificationSeconds === void 0 ? "\u2014" : `${final.identificationSeconds.toFixed(2)} s` })
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "result-record-stats", children: [
+      record.stage === "continuity-revisit" ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "continuity-main-results", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: "\u4E3B\u4EFB\u52A1\u8868\u73B0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "continuity-main-module", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h4", { children: "\u6700\u7EC8\u76EE\u6807\u6307\u8BA4\u7EE9\u6548" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("dl", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5269\u4F59\u76EE\u6807\u6570", value: final ? `${final.remainingTargetCount} \u4E2A` : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u76EE\u6807\u6307\u8BA4\u6B63\u786E\u7387", value: final ? final.identificationAccuracy === null ? "\u2014\uFF08\u65E0\u5269\u4F59\u76EE\u6807\uFF09" : `${final.identificationAccuracy.toFixed(1)}%` : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6B63\u786E\u6307\u8BA4\u6570", value: final ? `${final.correctIdentificationCount} \u4E2A` : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u9519\u8BEF\u6307\u8BA4\u6570", value: final ? `${final.incorrectIdentificationCount} \u4E2A` : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6307\u8BA4\u7528\u65F6", value: final?.identificationSeconds === null || final?.identificationSeconds === void 0 ? "\u2014" : `${final.identificationSeconds.toFixed(2)} s` })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "continuity-main-module", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { children: "\u8B66\u6212\u533A\u76EE\u6807\u8BC6\u522B\u7EE9\u6548" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dl", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u8B66\u6212\u76EE\u6807\u8BC6\u522B\u6B63\u786E\u7387", value: guard ? guard.recognitionAccuracy === null ? "\u2014\uFF08\u65E0\u6709\u6548\u4E8B\u4EF6\uFF09" : `${guard.recognitionAccuracy.toFixed(1)}%` : "\u2014" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6B63\u786E\u70B9\u51FB\u6B21\u6570", value: guard ? `${guard.correctClickCount} \u6B21` : "\u2014" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6F0F\u68C0\u6B21\u6570", value: guard ? `${guard.missedCount} \u6B21` : "\u2014" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u8BEF\u70B9\u6B21\u6570", value: guard ? `${guard.wrongClickCount} \u6B21` : "\u2014" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5E73\u5747\u6B63\u786E\u54CD\u5E94\u65F6\u95F4", value: guard ? guard.averageCorrectResponseSeconds === null ? "\u2014\uFF08\u65E0\u6B63\u786E\u54CD\u5E94\uFF09" : `${guard.averageCorrectResponseSeconds.toFixed(2)} s` : "\u2014" })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "continuity-main-module", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h4", { children: "\u8B66\u6212\u533A\u76EE\u6807\u8BC6\u522B\u7EE9\u6548" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("dl", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u8B66\u6212\u76EE\u6807\u8BC6\u522B\u6B63\u786E\u7387", value: guard ? guard.recognitionAccuracy === null ? "\u2014\uFF08\u65E0\u6709\u6548\u4E8B\u4EF6\uFF09" : `${guard.recognitionAccuracy.toFixed(1)}%` : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6B63\u786E\u70B9\u51FB\u6B21\u6570", value: guard ? `${guard.correctClickCount} \u6B21` : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6F0F\u68C0\u6B21\u6570", value: guard ? `${guard.missedCount} \u6B21` : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u8BEF\u70B9\u6B21\u6570", value: guard ? `${guard.wrongClickCount} \u6B21` : "\u2014" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5E73\u5747\u6B63\u786E\u54CD\u5E94\u65F6\u95F4", value: guard ? guard.averageCorrectResponseSeconds === null ? "\u2014\uFF08\u65E0\u6B63\u786E\u54CD\u5E94\uFF09" : `${guard.averageCorrectResponseSeconds.toFixed(2)} s` : "\u2014" })
           ] })
         ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "\u4E3B\u4EFB\u52A1" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dl", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6B63\u786E\u7387", value: formatRate(stats.mainAccuracy) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6B63\u786E", value: value(stats.mainCorrect) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u9519\u8BEF", value: value(stats.mainWrong) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6F0F\u9009", value: value(stats.mainMissed) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u9009\u62E9\u7528\u65F6", value: formatSeconds(stats.selectionSeconds) })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: "\u4E3B\u4EFB\u52A1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("dl", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6B63\u786E\u7387", value: formatRate(stats.mainAccuracy) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6B63\u786E", value: value(stats.mainCorrect) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u9519\u8BEF", value: value(stats.mainWrong) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6F0F\u9009", value: value(stats.mainMissed) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u9009\u62E9\u7528\u65F6", value: formatSeconds(stats.selectionSeconds) })
         ] })
       ] }),
-      flight ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "UAV \u822A\u7EBF\u7A33\u5B9A\u63A7\u5236\u8868\u73B0" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dl", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5B89\u5168\u822A\u9053\u4FDD\u6301\u7387", value: flight.safeLaneRate === null ? "\u2014" : `${flight.safeLaneRate.toFixed(1)}%` }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5E73\u5747\u6A2A\u5411\u504F\u79FB\u91CF", value: flight.averageDeviation === null ? "\u2014" : flight.averageDeviation.toFixed(2) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u504F\u822A\u65F6\u95F4\u5360\u6BD4", value: flight.deviationRate === null ? "\u2014" : `${flight.deviationRate.toFixed(1)}%` }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5E73\u5747\u4FEE\u6B63\u53CD\u5E94\u65F6", value: formatSeconds(flight.averageCorrectionRTSeconds) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5B89\u5168\u533A\u504F\u79BB\u4E8B\u4EF6\u6B21\u6570", value: flight.safeDepartureEventCount }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "A / D \u6309\u952E\u603B\u6B21\u6570", value: flight.totalPressCount })
+      flight ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: "UAV \u822A\u7EBF\u7A33\u5B9A\u63A7\u5236\u8868\u73B0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("dl", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5B89\u5168\u822A\u9053\u4FDD\u6301\u7387", value: flight.safeLaneRate === null ? "\u2014" : `${flight.safeLaneRate.toFixed(1)}%` }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5E73\u5747\u6A2A\u5411\u504F\u79FB\u91CF", value: flight.averageDeviation === null ? "\u2014" : flight.averageDeviation.toFixed(2) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u504F\u822A\u65F6\u95F4\u5360\u6BD4", value: flight.deviationRate === null ? "\u2014" : `${flight.deviationRate.toFixed(1)}%` }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5E73\u5747\u4FEE\u6B63\u53CD\u5E94\u65F6", value: formatSeconds(flight.averageCorrectionRTSeconds) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5B89\u5168\u533A\u504F\u79BB\u4E8B\u4EF6\u6B21\u6570", value: flight.safeDepartureEventCount }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "A / D \u6309\u952E\u603B\u6B21\u6570", value: flight.totalPressCount })
         ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "\u6B21\u4EFB\u52A1" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dl", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u89E6\u53D1", value: value(stats.subTriggered) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6B63\u786E", value: value(stats.subCorrect) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u9519\u8BEF", value: value(stats.subWrong) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6F0F\u9009", value: value(stats.subMissed) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6B63\u786E\u7387", value: formatRate(stats.subAccuracy) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6F0F\u9009\u7387", value: formatRate(stats.subMissRate) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5E73\u5747\u53CD\u5E94\u65F6\u95F4", value: formatSeconds(stats.subAverageResponseSeconds) })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: "\u6B21\u4EFB\u52A1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("dl", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u89E6\u53D1", value: value(stats.subTriggered) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6B63\u786E", value: value(stats.subCorrect) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u9519\u8BEF", value: value(stats.subWrong) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6F0F\u9009", value: value(stats.subMissed) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6B63\u786E\u7387", value: formatRate(stats.subAccuracy) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6F0F\u9009\u7387", value: formatRate(stats.subMissRate) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5E73\u5747\u53CD\u5E94\u65F6\u95F4", value: formatSeconds(stats.subAverageResponseSeconds) })
         ] })
       ] })
     ] })
@@ -30924,75 +31057,75 @@ function DualAnchorResultRecord({ record, markExported }) {
   const count = (key, unit = "\u6B21") => number(key) === null ? "\u2014" : `${number(key)} ${unit}`;
   const decimal = (key, digits, unit = "") => number(key) === null ? "\u2014" : `${number(key).toFixed(digits)}${unit}`;
   const mark = record.dualAnchorData?.targetMarking;
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "result-record", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "result-record-head", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "result-record-identity", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("strong", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("article", { className: "result-record", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "result-record-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "result-record-identity", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("strong", { children: [
           "\u88AB\u8BD5 ",
           record.participantId
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: stageLabel(record) }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: resultCondition(record) }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: supportType(record) })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: stageLabel(record) }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: resultCondition(record) }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: supportType(record) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "button button-secondary", onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "button button-secondary", onClick: () => {
         const data2 = dualAnchorExportData([record]);
         downloadBytes(`${record.participantId}_${record.conditionId}_${record.trialId}_\u53CC\u951A\u70B9\u6570\u636E.zip`, createDualAnchorCsvZip(data2), "application/zip");
         markExported([record]);
       }, children: "\u5BFC\u51FA CSV \u6570\u636E\u5305" })
     ] }),
-    mark && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "dual-g02-mark-result", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "\u76EE\u6807\u6807\u8BB0\u8868\u73B0" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+    mark && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "dual-g02-mark-result", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: "\u76EE\u6807\u6807\u8BB0\u8868\u73B0" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { children: [
         "\u6700\u7EC8\u6807\u8BB0 ",
         count("target_mark_count", "/4")
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { children: [
         "\u6B63\u786E ",
         number("target_mark_correct_count")
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { children: [
         "\u9519\u8BEF ",
         number("target_mark_incorrect_count")
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { children: [
         "\u6807\u8BB0\u6B63\u786E\u7387 ",
         decimal("target_mark_accuracy_pct", 1, "%")
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "result-record-stats", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "continuity-main-results", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "\u4E3B\u4EFB\u52A1\u8868\u73B0" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "continuity-main-module", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { children: "\u6700\u7EC8\u76EE\u6807\u6307\u8BA4\u7EE9\u6548" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dl", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5269\u4F59\u76EE\u6807\u6570", value: count("remaining_target_count", "\u4E2A") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u76EE\u6807\u6307\u8BA4\u6B63\u786E\u7387", value: decimal("final_identification_accuracy_pct", 1, "%") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6B63\u786E\u6307\u8BA4\u6570", value: count("final_correct_identification_count", "\u4E2A") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u9519\u8BEF\u6307\u8BA4\u6570", value: count("final_incorrect_identification_count", "\u4E2A") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6307\u8BA4\u7528\u65F6", value: decimal("final_identification_duration_s", 2, " s") })
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "result-record-stats", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "continuity-main-results", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: "\u4E3B\u4EFB\u52A1\u8868\u73B0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "continuity-main-module", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h4", { children: "\u6700\u7EC8\u76EE\u6807\u6307\u8BA4\u7EE9\u6548" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("dl", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5269\u4F59\u76EE\u6807\u6570", value: count("remaining_target_count", "\u4E2A") }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u76EE\u6807\u6307\u8BA4\u6B63\u786E\u7387", value: decimal("final_identification_accuracy_pct", 1, "%") }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6B63\u786E\u6307\u8BA4\u6570", value: count("final_correct_identification_count", "\u4E2A") }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u9519\u8BEF\u6307\u8BA4\u6570", value: count("final_incorrect_identification_count", "\u4E2A") }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6307\u8BA4\u7528\u65F6", value: decimal("final_identification_duration_s", 2, " s") })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "continuity-main-module", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h4", { children: "\u8B66\u6212\u533A\u76EE\u6807\u8BC6\u522B\u7EE9\u6548" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dl", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u8B66\u6212\u76EE\u6807\u8BC6\u522B\u6B63\u786E\u7387", value: decimal("warning_target_accuracy_pct", 1, "%") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6B63\u786E\u70B9\u51FB\u6B21\u6570", value: count("warning_correct_click_count") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u6F0F\u68C0\u6B21\u6570", value: count("warning_miss_count") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u8BEF\u70B9\u6B21\u6570", value: count("warning_false_click_count") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5E73\u5747\u6B63\u786E\u54CD\u5E94\u65F6\u95F4", value: decimal("warning_mean_correct_response_time_s", 2, " s") })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "continuity-main-module", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h4", { children: "\u8B66\u6212\u533A\u76EE\u6807\u8BC6\u522B\u7EE9\u6548" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("dl", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u8B66\u6212\u76EE\u6807\u8BC6\u522B\u6B63\u786E\u7387", value: decimal("warning_target_accuracy_pct", 1, "%") }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6B63\u786E\u70B9\u51FB\u6B21\u6570", value: count("warning_correct_click_count") }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u6F0F\u68C0\u6B21\u6570", value: count("warning_miss_count") }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u8BEF\u70B9\u6B21\u6570", value: count("warning_false_click_count") }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5E73\u5747\u6B63\u786E\u54CD\u5E94\u65F6\u95F4", value: decimal("warning_mean_correct_response_time_s", 2, " s") })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "UAV \u822A\u7EBF\u7A33\u5B9A\u63A7\u5236\u8868\u73B0" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("dl", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5B89\u5168\u822A\u9053\u4FDD\u6301\u7387", value: decimal("uav_safe_corridor_rate_pct", 1, "%") }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5E73\u5747\u6A2A\u5411\u504F\u79FB\u91CF", value: decimal("uav_mean_lateral_deviation", 2) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u504F\u822A\u65F6\u95F4\u5360\u6BD4", value: decimal("uav_deviation_time_ratio_pct", 1, "%") }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5E73\u5747\u4FEE\u6B63\u53CD\u5E94\u65F6", value: decimal("uav_mean_correction_reaction_time_s", 1, " s") }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "\u5B89\u5168\u533A\u504F\u79BB\u4E8B\u4EF6\u6B21\u6570", value: number("uav_safe_zone_exit_count") ?? "\u2014" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultMetric, { label: "A / D \u6309\u952E\u603B\u6B21\u6570", value: number("uav_ad_keypress_count") ?? "\u2014" })
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { children: "UAV \u822A\u7EBF\u7A33\u5B9A\u63A7\u5236\u8868\u73B0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("dl", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5B89\u5168\u822A\u9053\u4FDD\u6301\u7387", value: decimal("uav_safe_corridor_rate_pct", 1, "%") }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5E73\u5747\u6A2A\u5411\u504F\u79FB\u91CF", value: decimal("uav_mean_lateral_deviation", 2) }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u504F\u822A\u65F6\u95F4\u5360\u6BD4", value: decimal("uav_deviation_time_ratio_pct", 1, "%") }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5E73\u5747\u4FEE\u6B63\u53CD\u5E94\u65F6", value: decimal("uav_mean_correction_reaction_time_s", 1, " s") }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "\u5B89\u5168\u533A\u504F\u79BB\u4E8B\u4EF6\u6B21\u6570", value: number("uav_safe_zone_exit_count") ?? "\u2014" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultMetric, { label: "A / D \u6309\u952E\u603B\u6B21\u6570", value: number("uav_ad_keypress_count") ?? "\u2014" })
         ] })
       ] })
     ] })
@@ -31115,180 +31248,200 @@ function Home({ state, setState, markExported }) {
     setState((previous) => ({ ...previous, activeFormal: { participantId, stage: "one", conditions: { support: previous.conditions.support, intervention: "" }, status: "\u5F85\u5F00\u59CB" } }));
     navigate("/formal/run");
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("main", { className: "page home-page", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("header", { className: "title-area", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: "\u6709\u4EBA\u8F66\u2014\u591A\u65E0\u4EBA\u673A\u534F\u540C\u524D\u51FA\u4FA6\u5BDF" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "\u6CE8\u610F\u529B\u5206\u914D\u5B9E\u9A8C \xB7 \u539F\u578B" })
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("main", { className: "page home-page", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("header", { className: "title-area", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { children: "\u6709\u4EBA\u8F66\u2014\u591A\u65E0\u4EBA\u673A\u534F\u540C\u524D\u51FA\u4FA6\u5BDF" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "\u6CE8\u610F\u529B\u5206\u914D\u5B9E\u9A8C \xB7 \u539F\u578B" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "block participant-block", "aria-labelledby": "participant-heading", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "block-heading", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "01 / PARTICIPANT" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { id: "participant-heading", children: "\u88AB\u8BD5\u7F16\u53F7" })
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("nav", { className: "experiment-module-entries", "aria-label": "\u5B9E\u9A8C\u6A21\u5757", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(Link, { className: "experiment-module-entry", to: "/pretest/dual-anchor", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "section-number", children: "PRE-EXPERIMENT / 01" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "\u9884\u5B9E\u9A8C" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "\u67E5\u770B\u53CC\u951A\u70B9\u7814\u7A76\u7684\u9884\u5B9E\u9A8C\u76EE\u7684\u3001\u5BF9\u8C61\u4E0E\u73AF\u5883\uFF0C\u4EE5\u53CA\u4E94\u9636\u6BB5\u4EFB\u52A1\u6D41\u7A0B\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "experiment-module-entry-action", children: [
+          "\u67E5\u770B\u9884\u5B9E\u9A8C\u5B89\u6392 ",
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(Link, { className: "experiment-module-entry", to: "/#dual-anchor", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "section-number", children: "FORMAL EXPERIMENT / 02" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "\u6B63\u5F0F\u5B9E\u9A8C" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "\u9009\u62E9\u53CC\u951A\u70B9\u7814\u7A76\u7684 G01\u2014G08 \u6761\u4EF6\uFF0C\u8FDB\u5165\u6B63\u5F0F\u8BD5\u6B21\u4E0E\u7ED3\u679C\u8BB0\u5F55\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "experiment-module-entry-action", children: [
+          "\u524D\u5F80\u6761\u4EF6\u9009\u62E9 ",
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+        ] })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "block participant-block", "aria-labelledby": "participant-heading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "block-heading", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "section-number", children: "01 / PARTICIPANT" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { id: "participant-heading", children: "\u88AB\u8BD5\u7F16\u53F7" })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { className: "participant-field", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "sr-only", children: "\u88AB\u8BD5\u7F16\u53F7" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: state.participantId, onChange: (event) => {
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "participant-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "sr-only", children: "\u88AB\u8BD5\u7F16\u53F7" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { value: state.participantId, onChange: (event) => {
           setState((previous) => ({ ...previous, participantId: event.target.value }));
           setValidation("");
         }, placeholder: "P001", autoComplete: "off", disabled: participantLocked })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { id: "formal", className: "block formal-block", "aria-labelledby": "formal-heading", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "block-heading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "02 / FORMAL EXPERIMENT" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { id: "formal-heading", children: "\u6B63\u5F0F\u5B9E\u9A8C" })
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { id: "formal", className: "block formal-block", "aria-labelledby": "formal-heading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "block-heading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "section-number", children: "02 / FORMAL EXPERIMENT" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { id: "formal-heading", children: "\u6B63\u5F0F\u5B9E\u9A8C" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "\u9009\u62E9\u5B9E\u9A8C\u6761\u4EF6" })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "\u9009\u62E9\u5B9E\u9A8C\u6761\u4EF6" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "formal-stage-stack", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "formal-stage-card" + (selectedStage === "one" ? " active" : ""), "aria-labelledby": "experiment-one-heading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "formal-stage-heading", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "stage-index", children: "\u5B9E\u9A8C\u4E00 / PLAN A" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { id: "experiment-one-heading", children: "\u5B9E\u9A8C\u4E00 Plan A\uFF5C\u4E3B\u4EFB\u52A1\u6CE8\u610F\u7EF4\u6301\u4E0E\u518D\u5206\u914D\u652F\u6301" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "\u5728\u6301\u7EED\u4E3B\u4EFB\u52A1\u4E0E\u7A81\u53D1\u6B21\u4EFB\u52A1\u5E76\u884C\u60C5\u5883\u4E0B\uFF0C\u6BD4\u8F83\u4E0D\u540C\u9636\u6BB5\u7684\u4E3B\u4EFB\u52A1\u652F\u6301\u7B56\u7565\u3002" })
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "formal-stage-stack", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("article", { className: "formal-stage-card" + (selectedStage === "one" ? " active" : ""), "aria-labelledby": "experiment-one-heading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "formal-stage-heading", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "stage-index", children: "\u5B9E\u9A8C\u4E00 / PLAN A" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { id: "experiment-one-heading", children: "\u5B9E\u9A8C\u4E00 Plan A\uFF5C\u4E3B\u4EFB\u52A1\u6CE8\u610F\u7EF4\u6301\u4E0E\u518D\u5206\u914D\u652F\u6301" }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "\u5728\u6301\u7EED\u4E3B\u4EFB\u52A1\u4E0E\u7A81\u53D1\u6B21\u4EFB\u52A1\u5E76\u884C\u60C5\u5883\u4E0B\uFF0C\u6BD4\u8F83\u4E0D\u540C\u9636\u6BB5\u7684\u4E3B\u4EFB\u52A1\u652F\u6301\u7B56\u7565\u3002" })
             ] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "stage-condition", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "condition-label", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "\u4E3B\u4EFB\u52A1\u6CE8\u610F\u518D\u5206\u914D\u652F\u6301" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: "\u9009\u62E9\u4E00\u9879\u652F\u6301\u6761\u4EF6" })
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "stage-condition", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "condition-label", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "\u4E3B\u4EFB\u52A1\u6CE8\u610F\u518D\u5206\u914D\u652F\u6301" }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: "\u9009\u62E9\u4E00\u9879\u652F\u6301\u6761\u4EF6" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "option-group support-group experiment-one-support", role: "group", "aria-label": "\u4E3B\u4EFB\u52A1\u6CE8\u610F\u518D\u5206\u914D\u652F\u6301", children: supports.map((value) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "option" + (state.conditions.support === value.id ? " selected" : ""), "aria-pressed": state.conditions.support === value.id, onClick: () => selectSupport(value.id), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: value.id }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "option-group support-group experiment-one-support", role: "group", "aria-label": "\u4E3B\u4EFB\u52A1\u6CE8\u610F\u518D\u5206\u914D\u652F\u6301", children: supports.map((value) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "option" + (state.conditions.support === value.id ? " selected" : ""), "aria-pressed": state.conditions.support === value.id, onClick: () => selectSupport(value.id), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: value.id }),
               " ",
               value.name,
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: value.detail })
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: value.detail })
             ] }, value.id)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "stage-description", children: "\u56FA\u5B9A\u6B21\u4EFB\u52A1\u5448\u73B0\u6761\u4EF6\uFF0C\u5BF9\u6BD4\u4E0D\u540C\u4E3B\u4EFB\u52A1\u652F\u6301\u9636\u6BB5\u53CA\u7B56\u7565\uFF0C\u7B5B\u9009\u66F4\u6709\u5229\u4E8E\u4E3B\u4EFB\u52A1\u6CE8\u610F\u7EF4\u6301\u4E0E\u7EE9\u6548\u4FDD\u6301\u7684\u652F\u6301\u65B9\u5F0F\u3002" }),
-          validation && validationStage === "one" && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "validation", role: "alert", children: validation }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "stage-footer", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { className: "button button-primary large", onClick: startFormal, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "stage-description", children: "\u56FA\u5B9A\u6B21\u4EFB\u52A1\u5448\u73B0\u6761\u4EF6\uFF0C\u5BF9\u6BD4\u4E0D\u540C\u4E3B\u4EFB\u52A1\u652F\u6301\u9636\u6BB5\u53CA\u7B56\u7565\uFF0C\u7B5B\u9009\u66F4\u6709\u5229\u4E8E\u4E3B\u4EFB\u52A1\u6CE8\u610F\u7EF4\u6301\u4E0E\u7EE9\u6548\u4FDD\u6301\u7684\u652F\u6301\u65B9\u5F0F\u3002" }),
+          validation && validationStage === "one" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "validation", role: "alert", children: validation }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "stage-footer", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { className: "button button-primary large", onClick: startFormal, children: [
             "\u5F00\u59CB\u5B9E\u9A8C\u4E00 Plan A ",
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
           ] }) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("article", { className: "formal-stage-card plan-b-entry" + (selectedStage === "plan-b" ? " active" : ""), "aria-labelledby": "plan-b-entry-heading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "formal-stage-heading", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "stage-index", children: "\u5B9E\u9A8C\u4E00 / PLAN B" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { id: "plan-b-entry-heading", children: "\u5B9E\u9A8C\u4E00 Plan B" }) })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("article", { className: "formal-stage-card plan-b-entry" + (selectedStage === "plan-b" ? " active" : ""), "aria-labelledby": "plan-b-entry-heading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "formal-stage-heading", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "stage-index", children: "\u5B9E\u9A8C\u4E00 / PLAN B" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { id: "plan-b-entry-heading", children: "\u5B9E\u9A8C\u4E00 Plan B" }) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "stage-condition", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "condition-label", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "\u81EA\u53D8\u91CF\u4E00\uFF1A\u6CE8\u610F\u652F\u6301\u9636\u6BB5" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "option-group plan-b-variable-options", role: "group", "aria-label": "\u6CE8\u610F\u652F\u6301\u9636\u6BB5", children: [["N1", "\u8FC1\u79FB\u524D"], ["N2", "\u56DE\u5F52\u671F"], ["N3", "\u8FC1\u79FB\u524D\uFF0B\u56DE\u5F52\u671F"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "option" + (state.planBSelectedStage === id ? " selected" : ""), "aria-pressed": state.planBSelectedStage === id, onClick: () => selectPlanBStage(id), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: id }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "stage-condition", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "condition-label", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "\u81EA\u53D8\u91CF\u4E00\uFF1A\u6CE8\u610F\u652F\u6301\u9636\u6BB5" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "option-group plan-b-variable-options", role: "group", "aria-label": "\u6CE8\u610F\u652F\u6301\u9636\u6BB5", children: [["N1", "\u8FC1\u79FB\u524D"], ["N2", "\u56DE\u5F52\u671F"], ["N3", "\u8FC1\u79FB\u524D\uFF0B\u56DE\u5F52\u671F"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "option" + (state.planBSelectedStage === id ? " selected" : ""), "aria-pressed": state.planBSelectedStage === id, onClick: () => selectPlanBStage(id), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: id }),
               " ",
               label
             ] }, id)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "stage-condition", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "condition-label", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "\u81EA\u53D8\u91CF\u4E8C\uFF1A\u951A\u70B9\u7B56\u7565" }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "option-group plan-b-variable-options", role: "group", "aria-label": "\u951A\u70B9\u7B56\u7565", children: [["S1", "\u72B6\u6001\u951A\u70B9"], ["S2", "\u8FC7\u7A0B\u951A\u70B9"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "option" + (state.planBSelectedAnchor === id ? " selected" : ""), "aria-pressed": state.planBSelectedAnchor === id, onClick: () => selectPlanBAnchor(id), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: id }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "stage-condition", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "condition-label", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "\u81EA\u53D8\u91CF\u4E8C\uFF1A\u951A\u70B9\u7B56\u7565" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "option-group plan-b-variable-options", role: "group", "aria-label": "\u951A\u70B9\u7B56\u7565", children: [["S1", "\u72B6\u6001\u951A\u70B9"], ["S2", "\u8FC7\u7A0B\u951A\u70B9"]].map(([id, label]) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "option" + (state.planBSelectedAnchor === id ? " selected" : ""), "aria-pressed": state.planBSelectedAnchor === id, onClick: () => selectPlanBAnchor(id), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: id }),
               " ",
               label
             ] }, id)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "experiment-two-current", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "\u5F53\u524D\u914D\u7F6E\uFF1A" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: planBCurrent ? `${planBCurrent.stage} \xD7 ${planBCurrent.anchorStrategy}\uFF5C${planBCurrent.name}` : "\u8BF7\u9009\u62E9\u4E24\u4E2A\u53D8\u91CF" })
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { className: "experiment-two-current", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "\u5F53\u524D\u914D\u7F6E\uFF1A" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: planBCurrent ? `${planBCurrent.stage} \xD7 ${planBCurrent.anchorStrategy}\uFF5C${planBCurrent.name}` : "\u8BF7\u9009\u62E9\u4E24\u4E2A\u53D8\u91CF" })
           ] }),
-          planBCurrent?.implemented === false && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "plan-b-gap", role: "status", children: planBCurrent.implementationNote }),
-          validation && validationStage === "plan-b" && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "validation", role: "alert", children: validation }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "stage-footer", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "button button-primary large", onClick: () => startPlanB(planBCurrent?.id || ""), children: [
+          planBCurrent?.implemented === false && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "plan-b-gap", role: "status", children: planBCurrent.implementationNote }),
+          validation && validationStage === "plan-b" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "validation", role: "alert", children: validation }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "stage-footer", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "button button-primary large", onClick: () => startPlanB(planBCurrent?.id || ""), children: [
             "\u8FDB\u5165\u5F53\u524D\u914D\u7F6E\u6D4B\u8BD5 ",
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "plan-b-reference-choices", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: "\u72EC\u7ACB\u53C2\u7167\u6761\u4EF6" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "option", onClick: () => startPlanB("no_support_reference"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "plan-b-reference-choices", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: "\u72EC\u7ACB\u53C2\u7167\u6761\u4EF6" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "option", onClick: () => startPlanB("no_support_reference"), children: [
                 "N0 \u65E0\u652F\u6301\u57FA\u7EBF ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "option", onClick: () => startPlanB("state_process_reference"), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "option", onClick: () => startPlanB("state_process_reference"), children: [
                 "\u72B6\u6001\uFF0B\u8FC7\u7A0B\u7EC4\u5408\u53C2\u7167 ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "option", onClick: () => startPlanB("spatial_process_reference"), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "option", onClick: () => startPlanB("spatial_process_reference"), children: [
                 "\u7A7A\u95F4\u4F4D\u7F6E\uFF0B\u8FC7\u7A0B\u951A\u70B9\u7EC4\u5408\u53C2\u7167 ",
-                /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: "\u2197" })
               ] })
             ] })
           ] })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "condition-summary", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "\u5F53\u524D\u5B9E\u9A8C\uFF1A" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: selectedStage === "plan-b" ? `\u5B9E\u9A8C\u4E00 Plan B\uFF5C${planBCurrent?.id ?? ""} ${planBCurrent?.name ?? ""}` : conditionText(selectedStage, state.conditions) })
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "condition-summary", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "\u5F53\u524D\u5B9E\u9A8C\uFF1A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: selectedStage === "plan-b" ? `\u5B9E\u9A8C\u4E00 Plan B\uFF5C${planBCurrent?.id ?? ""} ${planBCurrent?.name ?? ""}` : conditionText(selectedStage, state.conditions) })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { id: "attention-load", className: "block formal-block attention-load-block", "aria-labelledby": "attention-load-heading", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "block-heading", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "NEW EXPERIMENT / FORMAL" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { id: "attention-load-heading", children: "\u5B9E\u9A8C\uFF1A\u4E0D\u540C\u6B21\u4EFB\u52A1\u8D1F\u8377\u6C34\u5E73\u4E0B\u6CE8\u610F\u652F\u6301\u7B56\u7565\u5BF9\u4E3B\u6B21\u4EFB\u52A1\u52A8\u6001\u6CE8\u610F\u5206\u914D\u7684\u5F71\u54CD" })
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { id: "attention-load", className: "block formal-block attention-load-block", "aria-labelledby": "attention-load-heading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "block-heading", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "section-number", children: "NEW EXPERIMENT / FORMAL" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { id: "attention-load-heading", children: "\u5B9E\u9A8C\uFF1A\u4E0D\u540C\u6B21\u4EFB\u52A1\u8D1F\u8377\u6C34\u5E73\u4E0B\u6CE8\u610F\u652F\u6301\u7B56\u7565\u5BF9\u4E3B\u6B21\u4EFB\u52A1\u52A8\u6001\u6CE8\u610F\u5206\u914D\u7684\u5F71\u54CD" })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "attention-load-intro", children: "\u5728\u6301\u7EED\u4E3B\u4EFB\u52A1\u4E0E\u65E0\u4EBA\u673A\u6B21\u4EFB\u52A1\u5E76\u884C\u6761\u4EF6\u4E0B\uFF0C\u901A\u8FC7\u6539\u53D8\u6B21\u4EFB\u52A1\u8D1F\u8377\u6C34\u5E73\uFF0C\u6BD4\u8F83\u4E0D\u540C\u6CE8\u610F\u652F\u6301\u7B56\u7565\u5BF9\u4E3B\u6B21\u4EFB\u52A1\u52A8\u6001\u6CE8\u610F\u5206\u914D\u7684\u5F71\u54CD\u3002" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "attention-load-current", role: "status", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "\u5F53\u524D\u5B9E\u9A8C\u6761\u4EF6\uFF1A" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: state.attentionLoadConditionId ? `${state.attentionLoadConditionId}\uFF5C${attentionLoadCondition(state.attentionLoadConditionId)?.name}` : "\u8BF7\u9009\u62E9\u4E00\u4E2A\u5B8C\u6574\u6761\u4EF6" })
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "attention-load-intro", children: "\u5728\u6301\u7EED\u4E3B\u4EFB\u52A1\u4E0E\u65E0\u4EBA\u673A\u6B21\u4EFB\u52A1\u5E76\u884C\u6761\u4EF6\u4E0B\uFF0C\u901A\u8FC7\u6539\u53D8\u6B21\u4EFB\u52A1\u8D1F\u8377\u6C34\u5E73\uFF0C\u6BD4\u8F83\u4E0D\u540C\u6CE8\u610F\u652F\u6301\u7B56\u7565\u5BF9\u4E3B\u6B21\u4EFB\u52A1\u52A8\u6001\u6CE8\u610F\u5206\u914D\u7684\u5F71\u54CD\u3002" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "attention-load-current", role: "status", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "\u5F53\u524D\u5B9E\u9A8C\u6761\u4EF6\uFF1A" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: state.attentionLoadConditionId ? `${state.attentionLoadConditionId}\uFF5C${attentionLoadCondition(state.attentionLoadConditionId)?.name}` : "\u8BF7\u9009\u62E9\u4E00\u4E2A\u5B8C\u6574\u6761\u4EF6" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "attention-load-section-title", children: "\u53CC\u4EFB\u52A1\u5B9E\u9A8C\u6761\u4EF6" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "attention-load-matrix", role: "group", "aria-label": "\u53CC\u4EFB\u52A1\u5B9E\u9A8C\u6761\u4EF6", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "attention-load-axis", children: "\u6CE8\u610F\u652F\u6301\u7B56\u7565" }),
-        ["\u4F4E\u8D1F\u8377", "\u4E2D\u8D1F\u8377", "\u9AD8\u8D1F\u8377"].map((load) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "attention-load-column", children: load }, load)),
-        ["\u72B6\u6001\u951A\u5B9A", "\u8FC7\u7A0B\u951A\u5B9A"].map((strategy) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_react6.default.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { className: "attention-load-row", children: strategy }),
-          attentionLoadConditions.filter((condition) => condition.strategy === strategy).map((condition) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "attention-load-condition" + (state.attentionLoadConditionId === condition.id ? " selected" : ""), "aria-pressed": state.attentionLoadConditionId === condition.id, onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { className: "attention-load-section-title", children: "\u53CC\u4EFB\u52A1\u5B9E\u9A8C\u6761\u4EF6" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "attention-load-matrix", role: "group", "aria-label": "\u53CC\u4EFB\u52A1\u5B9E\u9A8C\u6761\u4EF6", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "attention-load-axis", children: "\u6CE8\u610F\u652F\u6301\u7B56\u7565" }),
+        ["\u4F4E\u8D1F\u8377", "\u4E2D\u8D1F\u8377", "\u9AD8\u8D1F\u8377"].map((load) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "attention-load-column", children: load }, load)),
+        ["\u72B6\u6001\u951A\u5B9A", "\u8FC7\u7A0B\u951A\u5B9A"].map((strategy) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_react6.default.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { className: "attention-load-row", children: strategy }),
+          attentionLoadConditions.filter((condition) => condition.strategy === strategy).map((condition) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "attention-load-condition" + (state.attentionLoadConditionId === condition.id ? " selected" : ""), "aria-pressed": state.attentionLoadConditionId === condition.id, onClick: () => {
             setState((previous) => ({ ...previous, attentionLoadConditionId: condition.id }));
             setAttentionLoadValidation("");
           }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: condition.id }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: condition.name })
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: condition.id }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: condition.name })
           ] }, condition.id))
         ] }, strategy))
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "attention-load-reference", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "attention-load-section-title", children: "\u65E0\u652F\u6301\u53C2\u7167\u6761\u4EF6" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "attention-load-reference-choices", role: "group", "aria-label": "\u65E0\u652F\u6301\u53C2\u7167\u6761\u4EF6", children: attentionLoadConditions.filter((condition) => condition.baseline).map((condition) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "attention-load-condition" + (state.attentionLoadConditionId === condition.id ? " selected" : ""), "aria-pressed": state.attentionLoadConditionId === condition.id, onClick: () => {
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "attention-load-reference", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { className: "attention-load-section-title", children: "\u65E0\u652F\u6301\u53C2\u7167\u6761\u4EF6" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "attention-load-reference-choices", role: "group", "aria-label": "\u65E0\u652F\u6301\u53C2\u7167\u6761\u4EF6", children: attentionLoadConditions.filter((condition) => condition.baseline).map((condition) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "attention-load-condition" + (state.attentionLoadConditionId === condition.id ? " selected" : ""), "aria-pressed": state.attentionLoadConditionId === condition.id, onClick: () => {
           setState((previous) => ({ ...previous, attentionLoadConditionId: condition.id }));
           setAttentionLoadValidation("");
         }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("strong", { children: condition.id }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: condition.name })
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { children: condition.id }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: condition.name })
         ] }, condition.id)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "attention-load-notes", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "\u6B21\u4EFB\u52A1\u6301\u7EED\u65F6\u95F4\u4FDD\u6301\u4E00\u81F4\uFF0C\u5177\u4F53\u8D1F\u8377\u53C2\u6570\u540E\u7EED\u6821\u51C6\u3002" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "\u6CE8\u610F\u652F\u6301\u7B56\u7565\u5728\u65E0\u4EBA\u673A\u6B21\u4EFB\u52A1\u51FA\u73B0\u65F6\u5F00\u59CB\u4F5C\u7528\u3002" })
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "attention-load-notes", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "\u6B21\u4EFB\u52A1\u6301\u7EED\u65F6\u95F4\u4FDD\u6301\u4E00\u81F4\uFF0C\u5177\u4F53\u8D1F\u8377\u53C2\u6570\u540E\u7EED\u6821\u51C6\u3002" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "\u6CE8\u610F\u652F\u6301\u7B56\u7565\u5728\u65E0\u4EBA\u673A\u6B21\u4EFB\u52A1\u51FA\u73B0\u65F6\u5F00\u59CB\u4F5C\u7528\u3002" })
       ] }),
-      attentionLoadValidation && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "validation", role: "alert", children: attentionLoadValidation }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "stage-footer", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "button button-primary large", disabled: !state.attentionLoadConditionId, onClick: startAttentionLoad, children: [
+      attentionLoadValidation && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "validation", role: "alert", children: attentionLoadValidation }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "stage-footer", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "button button-primary large", disabled: !state.attentionLoadConditionId, onClick: startAttentionLoad, children: [
         "\u5F00\u59CB\u5B9E\u9A8C ",
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { "aria-hidden": "true", children: "\u2192" })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: "\u2192" })
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ContinuityRevisitOverview, { selectedId: state.continuityRevisitConditionId, onSelect: (id) => {
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ContinuityRevisitOverview, { selectedId: state.continuityRevisitConditionId, onSelect: (id) => {
       setState((previous) => ({ ...previous, continuityRevisitConditionId: id }));
       setContinuityRevisitValidation("");
     }, onEnter: startContinuityRevisit, entryError: continuityRevisitValidation }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(DualAnchorOverview, { selectedId: state.dualAnchorConditionId, onSelect: (id) => {
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(DualAnchorOverview, { selectedId: state.dualAnchorConditionId, onSelect: (id) => {
       setState((previous) => ({ ...previous, dualAnchorConditionId: id }));
       setDualAnchorValidation("");
     }, onEnter: startDualAnchor, entryError: dualAnchorValidation }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { id: "results", className: "block results-block", "aria-labelledby": "results-heading", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "block-heading result-list-heading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "03 / FORMAL RESULTS" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h2", { id: "results-heading", children: "\u6B63\u5F0F\u5B9E\u9A8C\u7ED3\u679C" })
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { id: "results", className: "block results-block", "aria-labelledby": "results-heading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "block-heading result-list-heading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "section-number", children: "03 / FORMAL RESULTS" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h2", { id: "results-heading", children: "\u6B63\u5F0F\u5B9E\u9A8C\u7ED3\u679C" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "button button-secondary", disabled: !records.length, onClick: () => {
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "button button-secondary", disabled: !records.length, onClick: () => {
           exportRecords(records, `participant_${participantId.replace(/[^\p{L}\p{N}_-]/gu, "_")}_results.csv`);
           markExported(records);
         }, children: "\u5BFC\u51FA\u5168\u90E8\u8BB0\u5F55" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "result-session-note", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { className: "result-session-note", children: [
         "\u5F53\u524D\u88AB\u8BD5\uFF1A",
         participantId || "\u672A\u586B\u5199",
         " \xB7 Plan A \u5DF2\u5B8C\u6210 ",
@@ -31296,56 +31449,57 @@ function Home({ state, setState, markExported }) {
         " \u9879 \xB7 Plan B \u5DF2\u5B8C\u6210 ",
         records.filter((record) => record.stage === "plan-b").length,
         " \u9879",
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("br", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("br", {}),
         "\u5F53\u524D\u7ED3\u679C\u4EC5\u5728\u672C\u6B21\u9875\u9762\u4F1A\u8BDD\u4E2D\u4FDD\u7559\uFF0C\u8BF7\u5728\u5237\u65B0\u6216\u5173\u95ED\u9875\u9762\u524D\u5BFC\u51FA\u6570\u636E\u3002"
       ] }),
-      dualRecords.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dual-anchor-export-actions", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "button button-secondary", onClick: () => exportDualAnchor("xlsx"), children: "\u5BFC\u51FA\u53CC\u951A\u70B9 Excel" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "button button-secondary", onClick: () => exportDualAnchor("csv"), children: "\u5BFC\u51FA\u53CC\u951A\u70B9 CSV" })
+      dualRecords.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dual-anchor-export-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "button button-secondary", onClick: () => exportDualAnchor("xlsx"), children: "\u5BFC\u51FA\u53CC\u951A\u70B9 Excel" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "button button-secondary", onClick: () => exportDualAnchor("csv"), children: "\u5BFC\u51FA\u53CC\u951A\u70B9 CSV" })
       ] }),
-      dualExportError && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { role: "alert", children: dualExportError }),
-      records.length ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "result-record-list", children: records.map((record) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(ResultRecord, { record, markExported }, resultKey(record))) }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "no-data", children: "\u5F53\u524D\u88AB\u8BD5\u6682\u65E0\u5B9E\u9A8C\u8BB0\u5F55" })
+      dualExportError && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { role: "alert", children: dualExportError }),
+      records.length ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "result-record-list", children: records.map((record) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ResultRecord, { record, markExported }, resultKey(record))) }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "no-data", children: "\u5F53\u524D\u88AB\u8BD5\u6682\u65E0\u5B9E\u9A8C\u8BB0\u5F55" })
     ] })
   ] });
 }
 function FormalRunPage({ state, setState, markExported }) {
   const session = state.activeFormal;
-  if (!session) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("main", { className: "page module-page", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "module-header", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "FORMAL EXPERIMENT" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: "\u6B63\u5F0F\u5B9E\u9A8C" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: "\u8BF7\u5148\u5728\u9996\u9875\u586B\u5199\u88AB\u8BD5\u7F16\u53F7\u5E76\u914D\u7F6E\u5B9E\u9A8C\u6761\u4EF6\u3002" })
+  if (!session) return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("main", { className: "page module-page", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "module-header", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "section-number", children: "FORMAL EXPERIMENT" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { children: "\u6B63\u5F0F\u5B9E\u9A8C" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "\u8BF7\u5148\u5728\u9996\u9875\u586B\u5199\u88AB\u8BD5\u7F16\u53F7\u5E76\u914D\u7F6E\u5B9E\u9A8C\u6761\u4EF6\u3002" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Link, { className: "back-link", to: "/", children: "\u2190 \u8FD4\u56DE\u9996\u9875" })
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Link, { className: "back-link", to: "/", children: "\u2190 \u8FD4\u56DE\u9996\u9875" })
   ] }) });
-  if (session.stage === "one" && (session.conditions.support === "N0" || session.conditions.support === "N1" || session.conditions.support === "N2" || session.conditions.support === "N3")) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(N0FormalRunPage, { state, setState, markExported, session });
-  if (session.stage === "attention-load" && attentionLoadCondition(session.conditions.conditionId)) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(N0FormalRunPage, { state, setState, markExported, session });
-  if (session.stage === "continuity-revisit" && continuityRevisitRunProfile(session.conditions.conditionId)) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(N0FormalRunPage, { state, setState, markExported, session });
-  if (session.stage === "dual-anchor" && dualAnchorCondition(session.conditions.conditionId)) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(N0FormalRunPage, { state, setState, markExported, session });
-  if (session.stage === "plan-b" && planBCondition(session.conditions.conditionId)?.implemented === false) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("main", { className: "page module-page", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "module-header", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "section-number", children: "FORMAL EXPERIMENT / PLAN B" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h1", { children: "\u914D\u7F6E\u6682\u4E0D\u80FD\u542F\u52A8" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { children: planBCondition(session.conditions.conditionId)?.implementationNote })
+  if (session.stage === "one" && (session.conditions.support === "N0" || session.conditions.support === "N1" || session.conditions.support === "N2" || session.conditions.support === "N3")) return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(N0FormalRunPage, { state, setState, markExported, session });
+  if (session.stage === "attention-load" && attentionLoadCondition(session.conditions.conditionId)) return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(N0FormalRunPage, { state, setState, markExported, session });
+  if (session.stage === "continuity-revisit" && continuityRevisitRunProfile(session.conditions.conditionId)) return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(N0FormalRunPage, { state, setState, markExported, session });
+  if (session.stage === "dual-anchor" && dualAnchorCondition(session.conditions.conditionId)) return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(N0FormalRunPage, { state, setState, markExported, session });
+  if (session.stage === "plan-b" && planBCondition(session.conditions.conditionId)?.implemented === false) return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("main", { className: "page module-page", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "module-header", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "section-number", children: "FORMAL EXPERIMENT / PLAN B" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { children: "\u914D\u7F6E\u6682\u4E0D\u80FD\u542F\u52A8" }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: planBCondition(session.conditions.conditionId)?.implementationNote })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Link, { className: "back-link", to: "/#formal", children: "\u2190 \u8FD4\u56DE\u6761\u4EF6\u9009\u62E9" })
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Link, { className: "back-link", to: "/#formal", children: "\u2190 \u8FD4\u56DE\u6761\u4EF6\u9009\u62E9" })
   ] }) });
-  if (session.stage === "plan-b" && planBCondition(session.conditions.conditionId)) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(N0FormalRunPage, { state, setState, markExported, session });
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Navigate, { to: "/", replace: true });
+  if (session.stage === "plan-b" && planBCondition(session.conditions.conditionId)) return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(N0FormalRunPage, { state, setState, markExported, session });
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Navigate, { to: "/", replace: true });
 }
 function App() {
   const platform = usePlatform();
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(Routes, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Home, { ...platform }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/formal/plan-b", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Navigate, { to: "/#formal", replace: true }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/formal/attention-support-load/run", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FormalRunPage, { ...platform }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/formal/continuity-revisit/run", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FormalRunPage, { ...platform }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/formal/dual-anchor/run", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FormalRunPage, { ...platform }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "/formal/run", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(FormalRunPage, { ...platform }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Navigate, { to: "/", replace: true }) })
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(Routes, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Route, { path: "/", element: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Home, { ...platform }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Route, { path: "/pretest/dual-anchor", element: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(DualAnchorPretestPage, {}) }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Route, { path: "/formal/plan-b", element: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Navigate, { to: "/#formal", replace: true }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Route, { path: "/formal/attention-support-load/run", element: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(FormalRunPage, { ...platform }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Route, { path: "/formal/continuity-revisit/run", element: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(FormalRunPage, { ...platform }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Route, { path: "/formal/dual-anchor/run", element: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(FormalRunPage, { ...platform }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Route, { path: "/formal/run", element: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(FormalRunPage, { ...platform }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Navigate, { to: "/", replace: true }) })
   ] });
 }
-(0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_react6.default.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(App, {}) }) }));
+(0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_react6.default.StrictMode, { children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(App, {}) }) }));
 /*! Bundled license information:
 
 react/cjs/react.development.js:

@@ -13,6 +13,7 @@ import { attentionLoadCondition, attentionLoadConditions, type AttentionLoadCond
 import { ContinuityRevisitOverview } from './formal/ContinuityRevisitOverview'
 import { continuityRevisitCondition, continuityRevisitRunProfile, type ContinuityRevisitConditionId } from './formal/continuityRevisitExperiment'
 import { DualAnchorOverview } from './formal/DualAnchorOverview'
+import { DualAnchorPretestPage } from './pretest/DualAnchorPretestPage'
 import { dualAnchorCondition, DUAL_ANCHOR_EXPERIMENT_ID, type DualAnchorConditionId } from './formal/dualAnchorExperiment'
 import { dualAnchorExportData, dualAnchorTrialResult } from './formal/dualAnchorResults'
 import { createDualAnchorCsvZip, createDualAnchorXlsx } from './formal/dualAnchorWorkbook'
@@ -441,6 +442,11 @@ function Home({ state, setState, markExported }: Platform) {
   return <main className="page home-page">
     <header className="title-area"><h1>有人车—多无人机协同前出侦察</h1><p>注意力分配实验 · 原型</p></header>
 
+    <nav className="experiment-module-entries" aria-label="实验模块">
+      <Link className="experiment-module-entry" to="/pretest/dual-anchor"><span className="section-number">PRE-EXPERIMENT / 01</span><strong>预实验</strong><p>查看双锚点研究的预实验目的、对象与环境，以及五阶段任务流程。</p><span className="experiment-module-entry-action">查看预实验安排 <span aria-hidden="true">↗</span></span></Link>
+      <Link className="experiment-module-entry" to="/#dual-anchor"><span className="section-number">FORMAL EXPERIMENT / 02</span><strong>正式实验</strong><p>选择双锚点研究的 G01—G08 条件，进入正式试次与结果记录。</p><span className="experiment-module-entry-action">前往条件选择 <span aria-hidden="true">↗</span></span></Link>
+    </nav>
+
     <section className="block participant-block" aria-labelledby="participant-heading"><div className="block-heading"><div><span className="section-number">01 / PARTICIPANT</span><h2 id="participant-heading">被试编号</h2></div></div><label className="participant-field"><span className="sr-only">被试编号</span><input value={state.participantId} onChange={event => { setState(previous => ({ ...previous, participantId: event.target.value })); setValidation('') }} placeholder="P001" autoComplete="off" disabled={participantLocked} /></label></section>
 
     <section id="formal" className="block formal-block" aria-labelledby="formal-heading"><div className="block-heading"><div><span className="section-number">02 / FORMAL EXPERIMENT</span><h2 id="formal-heading">正式实验</h2></div><p>选择实验条件</p></div>
@@ -509,6 +515,6 @@ function FormalRunPage({ state, setState, markExported }: Platform) {
 }
 function App() {
   const platform = usePlatform()
-  return <Routes><Route path="/" element={<Home {...platform} />} /><Route path="/formal/plan-b" element={<Navigate to="/#formal" replace />} /><Route path="/formal/attention-support-load/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/continuity-revisit/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/dual-anchor/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/run" element={<FormalRunPage {...platform} />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>
+  return <Routes><Route path="/" element={<Home {...platform} />} /><Route path="/pretest/dual-anchor" element={<DualAnchorPretestPage />} /><Route path="/formal/plan-b" element={<Navigate to="/#formal" replace />} /><Route path="/formal/attention-support-load/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/continuity-revisit/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/dual-anchor/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/run" element={<FormalRunPage {...platform} />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>)
