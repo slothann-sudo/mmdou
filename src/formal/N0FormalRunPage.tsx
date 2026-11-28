@@ -1,7 +1,13 @@
+import { createDualAnchorStabilityTrial, DUAL_ANCHOR_MARK_LOCK_TRACKING_SECONDS } from './dualAnchorRunConfig'
+import { nextDualAnchorBCondition } from './dualAnchorResults'
+import { DualAnchorResultRecord } from './DualAnchorResultRecord'
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { FormalRecord, FormalSession, Platform } from '../main'
 import { advanceMot, createMotEngine, scoreMotSelection, type MotEngine, type MotParams, type MotTargetState } from '../pretests/main/motEngine'
+import { classifyAndRemoveGuardBall, createGuardClassification, singleResponseMetrics, SINGLE_RESPONSE_RULE_VERSION, type GuardClassification } from './guardClassification'
+import { advanceFixedDualAnchorMot, dualAnchorConfigHash, dualAnchorClassificationConfig, dualAnchorRunConfigError } from './dualAnchorRunConfig'
+import { motLogicalPosition } from './dualAnchorViewport'
 import { SubTaskQuestionBank, type Answer, type SubTaskQuestion } from '../pretests/sub/SubTaskQuestionBank'
 import { N0Workspace, type N0Phase, type N0TaskStatus } from './N0Workspace'
 import { N0_TIMING, n0MotParams, n0RadarTriggerAt, type N0SubTaskResult } from './n0Trial'
@@ -32,7 +38,7 @@ type ScanRuntime = {
 }
 const N2_TRAIL_SAMPLE_SECONDS = 1 / 30
 
-export function N0FormalRunPage({ state, setState, session }: Platform & { session: FormalSession }) {
+export function N0FormalRunPage({ state, setState, markExported, session }: Platform & { session: FormalSession }) {
   const navigate = useNavigate()
   const isN1 = session.conditions.support === 'N1'
   const isN2 = session.conditions.support === 'N2'
@@ -44,6 +50,8 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
   const isContinuityRevisit = session.stage === 'continuity-revisit'
   const isDualAnchor = session.stage === 'dual-anchor'
   const dualAnchor = isDualAnchor ? dualAnchorCondition(session.conditions.conditionId) : null
+  const dualRunConfig = isDualAnchor ? dualAnchorClassificationConfig(dualAnchor?.id, session.dualAnchorScene) : null
+  const fixedMotFieldSize = dualRunConfig?.motFieldSize ?? null
   const hasDualTargetAnchor = dualAnchor?.targetAnchor === true
   const hasDualMotEventAnchor = dualAnchor?.eventAnchor === true && dualAnchor.eventAnchorScope === 'mot-running'
   const continuityRevisitProfile = isContinuityRevisit ? continuityRevisitRunProfile(session.conditions.conditionId) : null
@@ -150,6 +158,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
   const paramsRef = useRef<MotParams>(n0MotParams(0))
   const questionRef = useRef(taskQuestion)
   const stageElapsedRef = useRef(0)
+  const lastTrackingFrameAtRef = useRef<number | null>(null)
   const dualTrialStartedAtRef = useRef<string | null>(null)
   const targetAnchorActivatedAtRef = useRef<number | null>(null)
   const g02MarkedIdsRef = useRef<number[]>([])
@@ -158,7 +167,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
   const g02MarkEndRef = useRef<number | null>(null)
   const g02MarkEnabledAtRef = useRef<number | null>(null)
   const g02MarkDisabledAtRef = useRef<number | null>(null)
-  const g02LockRef = useRef<{ atMs: number; reason: 'manual_confirm' | 'uav_onset'; ids: number[] } | null>(null)
+  const g02LockRef = useRef<{ atMs: number; reason: 'marking_deadline'; ids: number[] } | null>(null)
   const accumulatorRef = useRef(0)
   const taskRemainingRef = useRef<number>(N0_TIMING.subTaskLimitSeconds)
   const taskStatusRef = useRef<N0TaskStatus>('standby')
@@ -208,6 +217,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
   const guardInsideRef = useRef(new Set<number>())
   const guardEnteredAtRef = useRef(new Map<number, { atMs: number; scanSeconds: number | null }>())
   const guardEntriesRef = useRef<{ objectId: number; atMs: number; motSeconds: number; disturbanceSeconds: number | null }[]>([])
+  const classificationRef = useRef<GuardClassification | null>(null)
   const continuityGuardTrackerRef = useRef(createGuardRecognitionTracker())
   const confirmedGuardIdsRef = useRef<number[]>([])
   const lowLoadSelectionAtRef = useRef<number | null>(null)
@@ -274,7 +284,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
   function requestReturnHome() {
     if (phase === 'idle' || phase === 'completed') {
       if (isAttentionLoad || isContinuityRevisit || isDualAnchor) setState(previous => ({ ...previous, activeFormal: null }))
-      navigate(isDualAnchor ? '/#dual-anchor' : isContinuityRevisit ? '/#continuity-revisit' : isAttentionLoad ? '/#attention-load' : isExperimentTwoPlanB ? '/#experiment-two-plan-b' : '/')
+      navigate(isDualAnchor ? (session.dualAnchorScene === 'B' ? '/#dual-anchor-scene-b' : '/#dual-anchor') : isContinuityRevisit ? '/#continuity-revisit' : isAttentionLoad ? '/#attention-load' : isExperimentTwoPlanB ? '/#experiment-two-plan-b' : '/')
       return
     }
     if (isRadar && !paused && scanRuntimeRef.current && !scanRuntimeRef.current.ended) {
@@ -300,11 +310,11 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
   }
   function confirmReturnHome() {
     setState(previous => ({ ...previous, activeFormal: null }))
-    navigate(isDualAnchor ? '/#dual-anchor' : isContinuityRevisit ? '/#continuity-revisit' : isAttentionLoad ? '/#attention-load' : isExperimentTwoPlanB ? '/#experiment-two-plan-b' : '/', { replace: true })
+    navigate(isDualAnchor ? (session.dualAnchorScene === 'B' ? '/#dual-anchor-scene-b' : '/#dual-anchor') : isContinuityRevisit ? '/#continuity-revisit' : isAttentionLoad ? '/#attention-load' : isExperimentTwoPlanB ? '/#experiment-two-plan-b' : '/', { replace: true })
   }
-  function lockG02Marks(reason: 'manual_confirm' | 'uav_onset', atMs = performance.now()) {
+  function lockG02Marks(atMs: number) {
     if (!hasDualTargetAnchor || g02LockRef.current) return
-    g02LockRef.current = { atMs, reason, ids: [...g02MarkedIdsRef.current] }
+    g02LockRef.current = { atMs, reason: 'marking_deadline', ids: [...g02MarkedIdsRef.current] }
     g02MarkEndRef.current = atMs
     if (g02MarkMode) g02MarkDisabledAtRef.current = atMs
     setG02MarkMode(false)
@@ -312,7 +322,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     setG02MarkHint('')
   }
   function toggleG02MarkMode() {
-    if (!hasDualTargetAnchor || phase !== 'tracking' || paused || confirmReturnOpen || taskTriggeredRef.current || g02LockRef.current) return
+    if (!hasDualTargetAnchor || phase !== 'tracking' || paused || confirmReturnOpen || stageElapsedRef.current >= DUAL_ANCHOR_MARK_LOCK_TRACKING_SECONDS || g02LockRef.current) return
     const next = !g02MarkMode
     setG02MarkMode(next)
     if (next) g02MarkEnabledAtRef.current ??= performance.now()
@@ -321,9 +331,10 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
   }
   function toggleG02Target(id: number) {
     const engine = engineRef.current
-    if (!hasDualTargetAnchor || phase !== 'tracking' || paused || confirmReturnOpen || taskTriggeredRef.current || g02LockRef.current || !g02MarkMode || !engine) return
+    if (!hasDualTargetAnchor || phase !== 'tracking' || paused || confirmReturnOpen || stageElapsedRef.current >= DUAL_ANCHOR_MARK_LOCK_TRACKING_SECONDS || g02LockRef.current || !g02MarkMode || !engine) return
     const target = engine.targets.find(item => item.id === id)
     if (!target) return
+    if (dualRunConfig && isGuardTargetClickable(target, dualRunConfig.motScene.fieldSize.width, dualRunConfig.motScene.fieldSize.height, 0, 0)) return
     const current = g02MarkedIdsRef.current
     const next = toggleG02Mark(current, id, engine.targets.map(item => item.id))
     if (next === current) { setG02MarkHint('已达到标记上限（4个）'); return }
@@ -332,6 +343,28 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     setG02MarkHint('')
     g02MarkEventsRef.current.push({ eventType: current.includes(id) ? 'unmark' : 'mark', atMs: performance.now(), ballId: id, x: target.x, y: target.y, markedBefore: current.includes(id), markedAfter: next.includes(id) })
   }
+  useEffect(() => {
+    if (!dualRunConfig || !['highlight', 'tracking', 'selection', 'confirmed'].includes(phase)) return
+    const recordInterruption = () => {
+      if (completedRef.current) return
+      try {
+        const key = 'dual-anchor-interruptions'
+        const records = JSON.parse(localStorage.getItem(key) ?? '[]')
+        records.push({
+          conditionId: dualRunConfig.conditionId, configVersion: dualRunConfig.version,
+          participantId: session.participantId, trialStartedAt: dualTrialStartedAtRef.current,
+          interruptedAt: new Date().toISOString(), phase, phaseSeconds: stageElapsedRef.current,
+          motFrame: engineRef.current?.step ?? 0, uavSeconds: flightRuntimeRef.current?.elapsedSeconds ?? 0,
+        })
+        localStorage.setItem(key, JSON.stringify(records))
+      } catch (error) {
+        console.warn('Could not save the interrupted dual-anchor trial', error)
+      }
+    }
+    window.addEventListener('pagehide', recordInterruption)
+    return () => window.removeEventListener('pagehide', recordInterruption)
+  }, [dualRunConfig, phase, session.participantId])
+
   function updateG03Warnings(atMs: number, width: number, height: number) {
     if (!hasDualMotEventAnchor || g03ActivatedAtRef.current === null || !engineRef.current) return
     const state = g03EventRef.current
@@ -343,37 +376,48 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     if (phase !== 'idle') return
     setStartError('')
     try {
-    const seed = Math.floor(Math.random() * 2_147_483_647)
+    if (isDualAnchor) {
+      const configError = dualAnchorRunConfigError(dualAnchor?.id, session.dualAnchorScene)
+      if (configError) throw new Error(configError)
+    }
+    const fixedConfig = isDualAnchor ? dualAnchorClassificationConfig(dualAnchor?.id, session.dualAnchorScene) : null
+    classificationRef.current = fixedConfig?.guardEvents
+      ? createGuardClassification(fixedConfig.guardEvents, fixedConfig.motHighlightSeconds ?? 3, fixedConfig.base.motFinalSelectionSeconds, fixedConfig.motFramesPerSecond, SINGLE_RESPONSE_RULE_VERSION)
+      : null
+    const seed = fixedConfig?.seed ?? Math.floor(Math.random() * 2_147_483_647)
     if (isDualAnchor) dualTrialStartedAtRef.current = new Date().toISOString()
     targetAnchorActivatedAtRef.current = null
     g02MarkedIdsRef.current = []; g02MarkEventsRef.current = []; g02MarkStartRef.current = null; g02MarkEndRef.current = null; g02MarkEnabledAtRef.current = null; g02MarkDisabledAtRef.current = null; g02LockRef.current = null
     setG02MarkedIds([]); setG02MarkMode(false); setG02Locked(false); setG02MarkHint('')
     const params = isExperimentTwoPlanB ? experimentTwoPlanBLowMotParams(seed) : n0MotParams(seed)
     if (usesAttentionLoadFlight) { params.speed *= ATTENTION_LOAD_LOW.motSpeedMultiplier; params.movement = '连续随机运动'; params.trackingSeconds = ATTENTION_LOAD_LOW.trackingSeconds }
-    const width = areaRef.current?.clientWidth || 660
-    const height = areaRef.current?.clientHeight || 470
+    const width = fixedConfig?.motFieldSize?.width ?? areaRef.current?.clientWidth ?? 660
+    const height = fixedConfig?.motFieldSize?.height ?? areaRef.current?.clientHeight ?? 470
     paramsRef.current = params
-    triggerAtRef.current = usesAttentionLoadFlight ? attentionLoadLowTriggerAt(seed) : experimentOneRadar ? n0RadarTriggerAt(seed, C1_SCAN_DEFAULTS.durationSeconds, N3_BRIDGE_SECONDS) : c1TriggerAt(seed)
+    triggerAtRef.current = fixedConfig?.uavStartSeconds ?? (usesAttentionLoadFlight ? attentionLoadLowTriggerAt(seed) : experimentOneRadar ? n0RadarTriggerAt(seed, C1_SCAN_DEFAULTS.durationSeconds, N3_BRIDGE_SECONDS) : c1TriggerAt(seed))
     guardOpportunityRef.current = usesAttentionLoadFlight ? { targetId: null, scheduledScanSeconds: 0, openedAtMs: null, openedScanSeconds: null, closedAtMs: null, closedScanSeconds: null, outcome: 'pending', responseSeconds: null, clicks: [] } : null
     guardInsideRef.current = new Set(); guardEnteredAtRef.current = new Map(); guardEntriesRef.current = []; confirmedGuardIdsRef.current = []; guardMotionOpportunityRef.current = null; guardRemovalDueAtRef.current = new Map(); lowLoadSelectionAtRef.current = null; setGuardRemainingCount(4); setGuardClickFeedback(null); setGuardRemovingIds([])
     completedRef.current = false
     selectionStartedAtRef.current = null; selectionSubmittedAtRef.current = null; selectionSecondsRef.current = null
     continuityGuardTrackerRef.current = createGuardRecognitionTracker()
-    engineRef.current = createMotEngine(params, width, height)
-    if (usesAttentionLoadFlight) placeOutsideGuardZones(engineRef.current, width, height, params.diameter, ATTENTION_LOAD_LOW.initialZoneMarginPx)
+    if (fixedConfig?.motBalls) {
+      engineRef.current = { targets: fixedConfig.motBalls.map(({ id, x, y, vx, vy, isTarget }) => ({ id, x, y, vx, vy, isTarget })), step: 0, random: () => { throw new Error('Fixed MOT playback cannot generate random motion') } }
+    } else {
+      engineRef.current = createMotEngine(params, width, height)
+      if (usesAttentionLoadFlight) placeOutsideGuardZones(engineRef.current, width, height, params.diameter, ATTENTION_LOAD_LOW.initialZoneMarginPx)
+    }
     initialMotTargetsRef.current = engineRef.current.targets.map(target => ({ ...target }))
     g02NumbersRef.current = {}
     setG02Numbers({}); setG02NumbersVisible(false); setG02FlashingZones([])
     g04NumbersRef.current = {}; setG04Numbers({})
     g02GuidanceRef.current = createG02GuidanceState(); g02EventsRef.current = []; g02ActivatedAtRef.current = null
-    g03EventRef.current = createG03EventAnchorState(); g03ActivatedAtRef.current = hasDualMotEventAnchor ? performance.now() : null; g03EndedAtRef.current = null; setG03WarningZones([])
-    if (hasDualMotEventAnchor) updateG03Warnings(g03ActivatedAtRef.current!, width, height)
+    g03EventRef.current = createG03EventAnchorState(); g03ActivatedAtRef.current = null; g03EndedAtRef.current = null; setG03WarningZones([])
     const questions = SubTaskQuestionBank.filter(question => ['UAV-01', 'UAV-02', 'UAV-03'].includes(question.uavId))
     const question = questions[Math.floor(Math.random() * questions.length)]
     questionRef.current = question
     setTaskQuestion(question)
     if (usesAttentionLoadFlight) {
-      flightRuntimeRef.current = createStabilityTrial(seed, stabilityLoad, dualHighUavEnhancement)
+      flightRuntimeRef.current = fixedConfig ? createDualAnchorStabilityTrial(fixedConfig) : createStabilityTrial(seed, stabilityLoad, dualHighUavEnhancement)
       setFlightTrial({ ...flightRuntimeRef.current })
       scanTrialRef.current = null; scanRuntimeRef.current = null; scanOutcomeRef.current = null; setScanTrial(null)
     }
@@ -404,8 +448,9 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     preTrailHideAtRef.current = null; preHistoryStartedAtRef.current = null; preHistoryPresentedAtRef.current = null; returnHistoryStartedAtRef.current = null; setPreTrailContext(null)
     setShortPreTrailContext(null); setShortPreTrailOpacity(0)
     spatialAnchorMapRef.current = new Map(); setSpatialAnchors([]); spatialRegionsRef.current = []; setSpatialRegions([]); planBMarkerActionsRef.current = []; attentionLoadMarkerActionsRef.current = []; attentionLoadMarkingModeEventsRef.current = []; planBAnchorClicksRef.current = []
-    taskRemainingRef.current = usesAttentionLoadFlight ? UAV_STABILITY_LOW.disturbanceDurationSeconds : isRadar ? scanTrialRef.current?.params.durationSeconds ?? C1_SCAN_DEFAULTS.durationSeconds : N0_TIMING.subTaskLimitSeconds
+    taskRemainingRef.current = usesAttentionLoadFlight ? fixedConfig?.base.uavDurationSeconds ?? UAV_STABILITY_LOW.disturbanceDurationSeconds : isRadar ? scanTrialRef.current?.params.durationSeconds ?? C1_SCAN_DEFAULTS.durationSeconds : N0_TIMING.subTaskLimitSeconds
     setTaskStatus('standby'); setTaskRemaining(taskRemainingRef.current)
+    lastTrackingFrameAtRef.current = null
     stageElapsedRef.current = 0; accumulatorRef.current = 0
     setPaused(false); setPhase('highlight')
     if (isExperimentTwoPlanB && session.experimentTwoPlanBTrial) {
@@ -427,6 +472,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     if (phase !== 'highlight' && phase !== 'tracking') return
     if (isRadar && scanRuntimeRef.current && !scanRuntimeRef.current.ended) scanRuntimeRef.current.pausedAtMs = performance.now()
     if (usesAttentionLoadFlight && flightRuntimeRef.current) pauseStabilityClock(flightRuntimeRef.current, performance.now())
+    lastTrackingFrameAtRef.current = null
     setPaused(true); updateSession('已暂停')
   }
   function resume() {
@@ -455,6 +501,8 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     setShortPreTrailContext(null); setShortPreTrailOpacity(0)
     spatialAnchorMapRef.current = new Map(); setSpatialAnchors([]); spatialRegionsRef.current = []; setSpatialRegions([]); planBMarkerActionsRef.current = []; attentionLoadMarkerActionsRef.current = []; attentionLoadMarkingModeEventsRef.current = []; planBAnchorClicksRef.current = []
     attentionLoadMarkingActiveRef.current = false
+    classificationRef.current = null
+    lastTrackingFrameAtRef.current = null
     setPhase('idle'); setPaused(false); setTargets([]); setSelected([]); setMarkedTargets([]); setPersistentMarkedTargetIds([]); setAttentionLoadMarkingActive(false); setReturnStateMarkingActive(false); setReturnStatePulseIds([])
     setMemoryCountdown(N0_TIMING.highlightSeconds); setSelectionWarning(false)
     setTaskStatus('standby'); setTaskAnswer(null); setSubTaskResult(null)
@@ -473,7 +521,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     guardOpportunityRef.current = null; guardInsideRef.current = new Set(); guardEnteredAtRef.current = new Map(); guardEntriesRef.current = []; confirmedGuardIdsRef.current = []; guardMotionOpportunityRef.current = null; guardRemovalDueAtRef.current = new Map(); lowLoadSelectionAtRef.current = null; setGuardRemainingCount(4); setGuardClickFeedback(null); setGuardRemovingIds([])
     g02NumbersRef.current = {}; setG02Numbers({}); setG02NumbersVisible(false); setG02FlashingZones([]); g02GuidanceRef.current = createG02GuidanceState(); g02EventsRef.current = []; g02ActivatedAtRef.current = null
     g04NumbersRef.current = {}; setG04Numbers({})
-    setTaskRemaining(usesAttentionLoadFlight ? UAV_STABILITY_LOW.disturbanceDurationSeconds : isRadar ? C1_SCAN_DEFAULTS.durationSeconds : N0_TIMING.subTaskLimitSeconds); updateSession('待开始')
+    setTaskRemaining(usesAttentionLoadFlight ? dualRunConfig?.base.uavDurationSeconds ?? UAV_STABILITY_LOW.disturbanceDurationSeconds : isRadar ? C1_SCAN_DEFAULTS.durationSeconds : N0_TIMING.subTaskLimitSeconds); updateSession('待开始')
   }
   function scanTime(runtime: ScanRuntime, atMs: number) {
     if (runtime.formalStartedAtMs === null) return 0
@@ -570,21 +618,23 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     }
     taskStatusRef.current = 'standby'; setTaskStatus('standby'); setTaskRemaining(0)
   }
-  function updateGuardOpportunity(atMs: number, width: number, height: number) {
+  function updateGuardOpportunity(atMs: number, width: number, height: number, motSeconds = stageElapsedRef.current) {
     const engine = engineRef.current
     const opportunity = guardOpportunityRef.current
     if (!usesAttentionLoadFlight || !engine || !opportunity) return
-    if (isContinuityRevisit || isDualAnchor) advanceGuardRecognitionTracker(continuityGuardTrackerRef.current, engine.targets.filter(target => !confirmedGuardIdsRef.current.includes(target.id)), LOW_LOAD_GUARD_ZONES, width, height, paramsRef.current.diameter / 2, ATTENTION_LOAD_LOW.zoneHitPaddingPx, atMs)
+    if (isContinuityRevisit || isDualAnchor) advanceGuardRecognitionTracker(continuityGuardTrackerRef.current, engine.targets.filter(target => !confirmedGuardIdsRef.current.includes(target.id)), LOW_LOAD_GUARD_ZONES, width, height, dualRunConfig ? 0 : paramsRef.current.diameter / 2, dualRunConfig ? 0 : ATTENTION_LOAD_LOW.zoneHitPaddingPx, atMs)
     const runtime = scanRuntimeRef.current
     const flight = flightRuntimeRef.current
-    const elapsed = flight && flight.startedAtMs !== null && taskTriggeredRef.current ? stageElapsedRef.current - triggerAtRef.current : runtime && runtime.formalStartedAtMs !== null && !runtime.ended ? scanTime(runtime, atMs) : null
-    const inside = new Set(engine.targets.filter(target => isGuardTargetClickable(target, width, height, paramsRef.current.diameter / 2, ATTENTION_LOAD_LOW.zoneHitPaddingPx)).map(target => target.id))
+    const elapsed = flight && flight.startedAtMs !== null && taskTriggeredRef.current ? motSeconds - triggerAtRef.current : runtime && runtime.formalStartedAtMs !== null && !runtime.ended ? scanTime(runtime, atMs) : null
+    const inside = new Set(engine.targets.filter(target => isGuardTargetClickable(target, width, height, dualRunConfig ? 0 : paramsRef.current.diameter / 2, dualRunConfig ? 0 : ATTENTION_LOAD_LOW.zoneHitPaddingPx)).map(target => target.id))
     for (const id of inside) if (!guardInsideRef.current.has(id)) {
       guardEnteredAtRef.current.set(id, { atMs, scanSeconds: elapsed })
-      guardEntriesRef.current.push({ objectId: id + 1, atMs, motSeconds: stageElapsedRef.current, disturbanceSeconds: flight?.phase === 'disturbance' ? flight.elapsedSeconds : null })
+      guardEntriesRef.current.push({ objectId: id + 1, atMs, motSeconds, disturbanceSeconds: dualRunConfig && dualRunConfig.uavStartSeconds !== null && dualRunConfig.uavEndSeconds !== null
+        ? motSeconds >= dualRunConfig.uavStartSeconds && motSeconds < dualRunConfig.uavEndSeconds ? elapsed ?? motSeconds - dualRunConfig.uavStartSeconds : null
+        : flight?.phase === 'disturbance' ? flight.elapsedSeconds : null })
     }
     if (opportunity.outcome === 'pending' && opportunity.targetId === null && elapsed !== null && (flight && elapsed < UAV_STABILITY_LOW.disturbanceDurationSeconds + UAV_STABILITY_LOW.automaticRecoverySeconds || runtime && !runtime.ended)) {
-      const targetId = enteringGuardTarget(engine.targets, guardInsideRef.current, width, height, paramsRef.current.diameter / 2 + ATTENTION_LOAD_LOW.zoneHitPaddingPx)
+      const targetId = enteringGuardTarget(engine.targets, guardInsideRef.current, width, height, dualRunConfig ? 0 : paramsRef.current.diameter / 2 + ATTENTION_LOAD_LOW.zoneHitPaddingPx)
       if (targetId !== null) guardOpportunityRef.current = { ...opportunity, targetId, openedAtMs: atMs, openedScanSeconds: elapsed }
     }
     guardInsideRef.current = inside
@@ -601,11 +651,11 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     const atMs = performance.now()
     const elapsed = flight && flight.startedAtMs !== null && taskTriggeredRef.current ? stageElapsedRef.current - triggerAtRef.current : runtime && runtime.formalStartedAtMs !== null && !runtime.ended ? scanTime(runtime, atMs) : null
     const guardPhase: GuardConfirmationClick['phase'] = flight ? flight.phase === 'automatic' ? 'pre_uav' : flight.phase === 'recovered' ? 'post_uav' : 'during_uav' : !runtime ? 'pre_uav' : runtime.ended ? 'post_uav' : 'during_uav'
-    const inside = isGuardTargetClickable(target, area.clientWidth, area.clientHeight, paramsRef.current.diameter / 2, ATTENTION_LOAD_LOW.zoneHitPaddingPx)
+    const inside = isGuardTargetClickable(target, fixedMotFieldSize?.width ?? area.clientWidth, fixedMotFieldSize?.height ?? area.clientHeight, dualRunConfig ? 0 : paramsRef.current.diameter / 2, dualRunConfig ? 0 : ATTENTION_LOAD_LOW.zoneHitPaddingPx)
     const result = classifyGuardConfirmation(inside, target.isTarget, confirmedGuardIdsRef.current.includes(id))
     const correct = result === 'correct'
     if ((isContinuityRevisit || isDualAnchor) && correct) {
-      advanceGuardRecognitionTracker(continuityGuardTrackerRef.current, engine.targets.filter(item => !confirmedGuardIdsRef.current.includes(item.id)), LOW_LOAD_GUARD_ZONES, area.clientWidth, area.clientHeight, paramsRef.current.diameter / 2, ATTENTION_LOAD_LOW.zoneHitPaddingPx, atMs)
+      advanceGuardRecognitionTracker(continuityGuardTrackerRef.current, engine.targets.filter(item => !confirmedGuardIdsRef.current.includes(item.id)), LOW_LOAD_GUARD_ZONES, fixedMotFieldSize?.width ?? area.clientWidth, fixedMotFieldSize?.height ?? area.clientHeight, dualRunConfig ? 0 : paramsRef.current.diameter / 2, dualRunConfig ? 0 : ATTENTION_LOAD_LOW.zoneHitPaddingPx, atMs)
       respondToGuardRecognitionEvent(continuityGuardTrackerRef.current, id, atMs)
     }
     const clicks = [...opportunity.clicks, { objectId: id + 1, atMs, motSeconds: stageElapsedRef.current, scanSeconds: elapsed, phase: guardPhase, result }]
@@ -619,11 +669,41 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     }
     if (inside) setGuardClickFeedback({ id, result: result === 'invalid' ? 'repeat' : result, sequence: ++guardFeedbackSequenceRef.current })
   }
+  function classifyFormalBall(id: number, button: 'left' | 'right', clickedAtMs: number) {
+    const engine = engineRef.current
+    const classification = classificationRef.current
+    if (phase !== 'tracking' || paused || confirmReturnOpen || !engine || !classification || !dualRunConfig) return
+    const target = engine.targets.find(target => target.id === id)
+    if (!target) return
+    const memory = dualRunConfig.motHighlightSeconds ?? 3
+    const lastFrameAt = lastTrackingFrameAtRef.current
+    if (lastFrameAt === null) return
+    const trackingTime = stageElapsedRef.current + Math.max(0, clickedAtMs - lastFrameAt) / 1000
+    if (trackingTime >= dualRunConfig.base.motFinalSelectionSeconds) return
+    const field = dualRunConfig.motScene.fieldSize
+    if (!isGuardTargetClickable(target, field.width, field.height, 0, 0)) {
+      if (button === 'left') toggleG02Target(id)
+      return
+    }
+    const taskPhase = trackingTime < (dualRunConfig.uavStartSeconds ?? Infinity) ? 'pre_uav'
+      : trackingTime < (dualRunConfig.uavEndSeconds ?? Infinity) ? 'during_uav' : 'post_uav'
+    const result = classifyAndRemoveGuardBall(engine, classification, id, button, (memory + trackingTime) * 1000, taskPhase)
+    if (result === null) return
+    const logged = continuityGuardTrackerRef.current.events.find(event => event.ballId === id)
+    if (logged) {
+      logged.responseTimeMs = clickedAtMs
+      logged.isCorrectlyResponded = result
+    }
+    setTargets(engine.targets.map(target => ({ ...target })))
+    if (hasDualMotEventAnchor) updateG03Warnings(clickedAtMs, field.width, field.height)
+  }
   function clickGuardField(x: number, y: number) {
     const engine = engineRef.current
     const area = areaRef.current
     if (!usesAttentionLoadFlight || !isGuardConfirmationActive(phase, paused) || !engine || !area) return
-    const id = nearestClickableGuardTarget(engine.targets, x, y, area.clientWidth, area.clientHeight, paramsRef.current.diameter / 2, ATTENTION_LOAD_LOW.ballHitPaddingPx, ATTENTION_LOAD_LOW.zoneHitPaddingPx)
+    const logical = fixedMotFieldSize ? motLogicalPosition(x, y, { width: area.clientWidth, height: area.clientHeight }, fixedMotFieldSize) : { x, y }
+    const logicalX = logical.x, logicalY = logical.y
+    const id = nearestClickableGuardTarget(engine.targets, logicalX, logicalY, fixedMotFieldSize?.width ?? area.clientWidth, fixedMotFieldSize?.height ?? area.clientHeight, paramsRef.current.diameter / 2, ATTENTION_LOAD_LOW.ballHitPaddingPx, ATTENTION_LOAD_LOW.zoneHitPaddingPx, LOW_LOAD_GUARD_ZONES, dualRunConfig ? 0 : undefined)
     if (id !== null) confirmGuardTarget(id)
   }
   function chooseSubTask(answer: Answer) {
@@ -741,8 +821,8 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     selectionSecondsRef.current = selectionStartedAtRef.current === null ? null : Math.round((selectionSubmittedAtRef.current - selectionStartedAtRef.current) / 100) / 10
     setPhase('confirmed')
   }
-  function finish() {
-    if (phase !== 'confirmed' || completedRef.current || !engineRef.current) return
+  function finish(automatic = false) {
+    if ((!automatic && phase !== 'confirmed') || completedRef.current || !engineRef.current) return
     completedRef.current = true
     if (isAttentionLoad && !usesAttentionLoadFlight) {
       setState(previous => ({ ...previous, activeFormal: previous.activeFormal ? { ...previous.activeFormal, status: '已完成' } : null }))
@@ -752,24 +832,29 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
       return
     }
     if (isContinuityRevisit || isDualAnchor) finalizeGuardRecognitionTracker(continuityGuardTrackerRef.current)
-    const main = usesAttentionLoadFlight ? scoreGuardMotSelection(initialMotTargetsRef.current, confirmedGuardIdsRef.current, selected) : scoreMotSelection(engineRef.current.targets, selected)
-    const continuityMot = isContinuityRevisit || isDualAnchor ? continuityRevisitMotResult(initialMotTargetsRef.current, confirmedGuardIdsRef.current, selected, selectionStartedAtRef.current, selectionSubmittedAtRef.current, continuityGuardTrackerRef.current, guardOpportunityRef.current?.clicks.filter(click => click.result === 'wrong').length ?? 0) : null
+    const main = isDualAnchor ? null : usesAttentionLoadFlight ? scoreGuardMotSelection(initialMotTargetsRef.current, confirmedGuardIdsRef.current, selected) : scoreMotSelection(engineRef.current.targets, selected)
+    const classification = isDualAnchor ? classificationRef.current : null
+    const classificationMetrics = classification ? singleResponseMetrics(classification.events) : null
+    const continuityMot = isContinuityRevisit ? continuityRevisitMotResult(initialMotTargetsRef.current, confirmedGuardIdsRef.current, selected, selectionStartedAtRef.current, selectionSubmittedAtRef.current, continuityGuardTrackerRef.current, guardOpportunityRef.current?.clicks.filter(click => click.result === 'wrong').length ?? 0) : null
     const sub = subTaskResult
     const scan = scanOutcomeRef.current
-    const metrics = { seed: paramsRef.current.seed, triggerAtSeconds: triggerAtRef.current, selectionSeconds: selectionSecondsRef.current ?? undefined, main, subTask: sub }
+    const metrics = main ? { seed: paramsRef.current.seed, triggerAtSeconds: triggerAtRef.current, selectionSeconds: selectionSecondsRef.current ?? undefined, main, subTask: sub } : undefined
     const supportName = isDualAnchor ? dualAnchor?.displayName ?? '' : isContinuityRevisit ? continuityRevisit?.displayName ?? '' : isAttentionLoad ? attentionLoad?.name ?? '' : isExperimentTwoPlanB ? '无额外主任务支持' : isPlanB ? planB?.name ?? '' : experimentOneRadar ? experimentOneFlags.name : '迁移前支持'
     const firstStateAnchorMark = attentionLoadMarkerActionsRef.current.find(action => action.action === 'add')
     const trialOrder = isExperimentTwoPlanB && session.experimentTwoPlanBTrial ? Number(session.experimentTwoPlanBTrial.trialId) : Math.max(0, ...state.formalRecords.map(item => item.trialOrder ?? (Number(item.trialId) || 0))) + 1
     const completedAt = new Date().toISOString()
+    const fixedConfig = isDualAnchor ? dualAnchorClassificationConfig(dualAnchor?.id, session.dualAnchorScene) : null
     const record: FormalRecord = {
-      participantId: session.participantId, trialId: String(trialOrder).padStart(3, '0'), trialOrder, ...(dualAnchor ? { experimentId: dualAnchor.experimentId } : {}),
+      participantId: session.participantId, trialId: session.dualAnchorTrialId ?? String(trialOrder).padStart(3, '0'), trialOrder, ...(dualAnchor ? { experimentId: dualAnchor.experimentId } : {}),
+      ...(fixedConfig ? { sceneVersion: session.dualAnchorScene ?? 'A' as const, sceneConfigVersion: fixedConfig.sceneVersion, sceneConfigHash: fixedConfig.sceneHash, configVersion: fixedConfig.version, configHash: dualAnchorConfigHash(fixedConfig), experimentStartedAt: dualTrialStartedAtRef.current ?? undefined } : {}),
       stage: session.stage, conditionId: isDualAnchor ? dualAnchor?.id : isContinuityRevisit ? continuityRevisit?.id : isAttentionLoad ? attentionLoad?.id : isPlanB ? planB?.id : experimentOneRadar ? session.conditions.support : session.conditions.conditionId, intervention: experimentOneRadar ? undefined : session.conditions.intervention, timeSensitivity: experimentOneRadar ? undefined : session.conditions.timeSensitivity, support: isDualAnchor || isContinuityRevisit || isAttentionLoad || isExperimentTwoPlanB || isPlanB ? '' : experimentOneRadar ? session.conditions.support : 'N1', supportName, completedAt, status: '已完成',
-      mainTaskResult: continuityMot ? `最终指认 ${continuityMot.finalIdentification.correctIdentificationCount}/${continuityMot.finalIdentification.remainingTargetCount}；警戒区正确 ${continuityMot.guardRecognition.correctClickCount}；漏检 ${continuityMot.guardRecognition.missedCount}；误点 ${continuityMot.guardRecognition.wrongClickCount}` : `${usesAttentionLoadFlight ? `警戒区确认 ${confirmedGuardIdsRef.current.length} 个；剩余` : ''}选择目标 ${selected.map(id => id + 1).join('、')}；正确 ${main.correct}/${main.total}；正确率 ${Math.round(main.correct / main.total * 100)}%；错选 ${main.wrong}；漏选 ${main.missed}`,
+      mainTaskResult: classificationMetrics ? `分类正确 ${classificationMetrics.classification_correct_count}/5；错误 ${classificationMetrics.classification_wrong_count}；未响应 ${classificationMetrics.unanswered_classification_count}` : continuityMot ? `最终指认 ${continuityMot.finalIdentification.correctIdentificationCount}/${continuityMot.finalIdentification.remainingTargetCount}；警戒区正确 ${continuityMot.guardRecognition.correctClickCount}${isDualAnchor ? '' : `；漏检 ${continuityMot.guardRecognition.missedCount}`}；误点 ${continuityMot.guardRecognition.wrongClickCount}` : main ? `${usesAttentionLoadFlight ? `警戒区确认 ${confirmedGuardIdsRef.current.length} 个；剩余` : ''}选择目标 ${selected.map(id => id + 1).join('、')}；正确 ${main.correct}/${main.total}；正确率 ${Math.round(main.correct / main.total * 100)}%；错选 ${main.wrong}；漏选 ${main.missed}` : '',
       subTaskResult: usesAttentionLoadFlight && flightRuntimeRef.current ? 'UAV 航线稳定控制已完成' : scan ? `车辆捕获 ${scan.capturedCount}/${scan.params.vehicleCount}；误选 ${scan.wrongCount}；错失 ${scan.missedCount}` : '未触发',
       attentionReturnResult: isDualAnchor ? (hasDualTargetAnchor ? '被试主动标记目标锚点' : dualAnchor?.targetAnchor ? '目标锚点视觉待配置' : '无目标锚点') + (dualAnchor?.eventAnchor ? '；事件锚点已启用' : '；无事件锚点') : isContinuityRevisit ? isG04 ? '过程锚点；纯视觉回访引导' : isG02 ? '身份锚点；纯视觉回访引导' : '无连续性支持；无注意回访引导' : isAttentionLoadProcessAnchor ? '次任务触发后持续显示真实运动虚线，最终指认时可点击历史位置追踪' : isAttentionLoad ? '无注意支持' : isExperimentTwoPlanB ? '无额外主任务支持' : hasPlanBN2S1ReturnState ? '次任务结束后由被试主动选择并持续标记对象身份' : hasPlanBLiveReturnTrail ? '次任务触发后实时记录并显示全部对象历史轨迹，回归期允许历史位置追踪' : hasPlanBReturnTrail ? '次任务期间后台记录全部对象真实路径，结束后显示并允许历史位置追踪' : hasPlanBReturnState ? '被试迁移前标记的对象身份持续呈现至注意回归期' : hasLiveTrail ? '次任务触发后实时记录并显示全部目标轨迹，持续至最终指认' : hasReturnBridge ? '次任务结束后呈现 6 秒历史位置与虚线运动轨迹' : '未采集',
-      motMetrics: metrics, c1Radar: scan ?? undefined,
+      ...(isDualAnchor ? {} : { motMetrics: metrics }), c1Radar: scan ?? undefined,
       ...(continuityRevisitProfile ? { continuityRevisitData: { experiment: 'continuity_revisit' as const, ...continuityRevisitProfile, ...(isG02 ? { identityAnchor: { activatedAtMs: g02ActivatedAtRef.current, numberByObjectId: Object.fromEntries(Object.entries(g02NumbersRef.current).map(([id, number]) => [Number(id) + 1, number])) } } : {}), ...(isG04 ? { processAnchor: { activatedAtMs: returnHistoryStartedAtRef.current, numberByObjectId: Object.fromEntries(Object.entries(g04NumbersRef.current).map(([id, number]) => [Number(id) + 1, number])), trajectories: (n3ContextRef.current?.targets ?? []).map(trace => ({ objectId: trace.id + 1, anchorNumber: g04NumbersRef.current[trace.id], start: { x: trace.x, y: trace.y }, points: [...trace.path], removed: !engineRef.current?.targets.some(target => target.id === trace.id) })), anchorClicks: [...processAnchorClicksRef.current] } } : {}), ...(hasVisualGuidance ? { visualGuidance: { activatedAtMs: g02ActivatedAtRef.current, events: g02EventsRef.current.map(event => ({ ...event, objectId: event.objectId + 1 })) } } : {}) } } : {}),
-      ...(continuityMot ? isDualAnchor ? { dualAnchorMot: continuityMot } : { continuityRevisitMot: continuityMot } : {}),
+      ...(classification ? { guardClassification: classification } : {}),
+      ...(continuityMot ? { continuityRevisitMot: continuityMot } : {}),
       ...(dualAnchor ? { dualAnchorData: {
         experimentId: dualAnchor.experimentId, conditionId: dualAnchor.id, supportStrategy: dualAnchor.supportStrategy,
         targetAnchorEnabled: dualAnchor.targetAnchor, targetAnchorVisualStatus: dualAnchor.targetAnchor ? hasDualTargetAnchor || targetAnchorConfig.renderer ? 'configured' as const : 'pending_configuration' as const : 'not_applicable' as const,
@@ -796,8 +881,8 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
           markEvents: g02MarkEventsRef.current.map(event => ({ ...event, ballId: event.ballId + 1 })),
           markedBallIds: (g02LockRef.current?.ids ?? g02MarkedIdsRef.current).map(id => id + 1),
           finalMarkedCount: g02LockRef.current?.ids.length ?? g02MarkedIdsRef.current.length,
-          manualLockTime: g02LockRef.current?.reason === 'manual_confirm' ? g02LockRef.current.atMs : null,
-          autoLockTime: g02LockRef.current?.reason === 'uav_onset' ? g02LockRef.current.atMs : null,
+          manualLockTime: null,
+          autoLockTime: g02LockRef.current?.atMs ?? null,
           lockReason: g02LockRef.current?.reason ?? null,
           ...scoreG02Marks(g02LockRef.current?.ids ?? g02MarkedIdsRef.current, initialMotTargetsRef.current.filter(target => target.isTarget).map(target => target.id)),
         } } : {}),
@@ -823,7 +908,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
         motTargetIds: initialMotTargetsRef.current.filter(target => target.isTarget).map(target => target.id + 1),
         selectedTargetIds: selected.map(id => id + 1),
         probe: null,
-        guardConfirmation: {
+        ...(!isDualAnchor ? { guardConfirmation: {
           initialTargetCount: paramsRef.current.targets,
           confirmedObjectIds: confirmedGuardIdsRef.current.map(id => id + 1),
           remainingTargetCount: paramsRef.current.targets - confirmedGuardIdsRef.current.length,
@@ -832,7 +917,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
           uavClicksBefore: 0,
           uavClicksDuring: 0,
           uavClicksAfter: 0,
-        },
+        } } : {}),
         uavTargetResponses: scan?.targetTimings.filter(timing => scan.targets.some(target => target.id === timing.targetId && target.kind === 'vehicle')).map(timing => ({
           targetId: timing.targetId, appearedAtMs: timing.enteredAtMs,
           scanEnteredAtMs: timing.enteredAtMs, clickedAtMs: timing.capturedAtMs,
@@ -880,19 +965,30 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
     let frame = 0, last = 0, transitioning = false
     const tick = (now: number) => {
       if (!last) last = now
-      const dt = Math.min((now - last) / 1000, .05); last = now
+      const dt = Math.min((now - last) / 1000, dualRunConfig ? Infinity : .05); last = now
       stageElapsedRef.current += dt
       if (phase === 'highlight') {
-        if (hasDualMotEventAnchor && areaRef.current) updateG03Warnings(now, areaRef.current.clientWidth, areaRef.current.clientHeight)
-        setMemoryCountdown(current => { const next = Math.max(1, Math.ceil(N0_TIMING.highlightSeconds - stageElapsedRef.current)); return current === next ? current : next })
-        if (stageElapsedRef.current >= N0_TIMING.highlightSeconds && !transitioning) {
-          transitioning = true; stageElapsedRef.current = 0; if (hasDualTargetAnchor) { g02MarkStartRef.current = now; g02MarkEnabledAtRef.current = now; setG02MarkMode(true) }; if (hasPreTrail || hasShortPreTrail) { preHistoryStartedAtRef.current = now; if (hasShortPreTrail) preHistoryPresentedAtRef.current = now }; setPhase('tracking'); return
+        const highlightSeconds = dualRunConfig?.motHighlightSeconds ?? N0_TIMING.highlightSeconds
+        setMemoryCountdown(current => { const next = Math.max(1, Math.ceil(highlightSeconds - stageElapsedRef.current)); return current === next ? current : next })
+        if (stageElapsedRef.current >= highlightSeconds && !transitioning) {
+          transitioning = true; stageElapsedRef.current = 0; if (hasDualTargetAnchor) { targetAnchorActivatedAtRef.current = now; g02MarkStartRef.current = now; g02MarkEnabledAtRef.current = now; setG02MarkMode(true) }; if (hasPreTrail || hasShortPreTrail) { preHistoryStartedAtRef.current = now; if (hasShortPreTrail) preHistoryPresentedAtRef.current = now }; setPhase('tracking'); return
         }
       } else if (engineRef.current && areaRef.current) {
+        lastTrackingFrameAtRef.current = now
+        if (hasDualMotEventAnchor) g03ActivatedAtRef.current ??= now
         accumulatorRef.current += dt
-        const width = areaRef.current.clientWidth, height = areaRef.current.clientHeight
-        while (accumulatorRef.current >= 1 / 60) {
-          if (usesAttentionLoadFlight) advanceGuardedMot(engineRef.current, paramsRef.current, width, height, 1 / 60, stageElapsedRef.current, guardMotionOpportunityRef.current, ATTENTION_LOAD_LOW.zoneHitPaddingPx)
+        const width = fixedMotFieldSize?.width ?? areaRef.current.clientWidth, height = fixedMotFieldSize?.height ?? areaRef.current.clientHeight
+        while (accumulatorRef.current + (dualRunConfig ? 1e-9 : 0) >= 1 / 60) {
+          if (dualRunConfig) {
+            if (engineRef.current.step >= dualRunConfig.motScene.frames) break
+            advanceFixedDualAnchorMot(engineRef.current, dualRunConfig)
+            const motSeconds = engineRef.current.step / dualRunConfig.motFramesPerSecond
+            const atMs = now - (stageElapsedRef.current - motSeconds) * 1000
+            if (hasDualTargetAnchor && motSeconds >= DUAL_ANCHOR_MARK_LOCK_TRACKING_SECONDS) lockG02Marks(atMs)
+            updateGuardOpportunity(atMs, width, height, motSeconds)
+            if (hasDualMotEventAnchor) updateG03Warnings(atMs, width, height)
+          }
+          else if (usesAttentionLoadFlight) advanceGuardedMot(engineRef.current, paramsRef.current, width, height, 1 / 60, stageElapsedRef.current, guardMotionOpportunityRef.current, ATTENTION_LOAD_LOW.zoneHitPaddingPx)
           else advanceMot(engineRef.current, paramsRef.current, width, height, 1 / 60)
           accumulatorRef.current -= 1 / 60
         }
@@ -912,7 +1008,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
           }
         }
         setTargets(engineRef.current.targets.map(target => ({ ...target })))
-        if (usesAttentionLoadFlight) updateGuardOpportunity(now, width, height)
+        if (usesAttentionLoadFlight && !dualRunConfig) updateGuardOpportunity(now, width, height)
         if (hasVisualGuidance && g02ActivatedAtRef.current !== null && flightRuntimeRef.current?.phase === 'disturbance') {
           const guidance = g02GuidanceRef.current
           const before = [...guidance.flashingUntil.keys()].join(',')
@@ -921,7 +1017,7 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
           const after = [...guidance.flashingUntil.keys()].join(',')
           if (before !== after) setG02FlashingZones([...guidance.flashingUntil.keys()])
         }
-        if (hasDualMotEventAnchor) updateG03Warnings(now, width, height)
+        if (hasDualMotEventAnchor && !dualRunConfig) updateG03Warnings(now, width, height)
         if (hasPreTrail && planBRollingRef.current && (planBLastRollingSampleRef.current === null || stageElapsedRef.current - planBLastRollingSampleRef.current >= PLAN_B_TRAIL_SAMPLE_SECONDS)) {
           appendRollingMotionHistory(planBRollingRef.current, engineRef.current.targets, stageElapsedRef.current)
           planBLastRollingSampleRef.current = stageElapsedRef.current
@@ -934,9 +1030,9 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
             planBLastRollingSampleRef.current = stageElapsedRef.current
           }
         }
-        if (!taskTriggeredRef.current && stageElapsedRef.current >= triggerAtRef.current) {
-          if (hasDualTargetAnchor) lockG02Marks('uav_onset', now)
-          if (usesAttentionLoadFlight) guardMotionOpportunityRef.current = scheduleGuardMotionOpportunity(engineRef.current.targets, paramsRef.current.seed, width, height, stageElapsedRef.current)
+        const triggerElapsed = dualRunConfig ? engineRef.current.step / dualRunConfig.motFramesPerSecond : stageElapsedRef.current
+        if (!taskTriggeredRef.current && triggerElapsed >= triggerAtRef.current) {
+          if (usesAttentionLoadFlight && !isDualAnchor) guardMotionOpportunityRef.current = scheduleGuardMotionOpportunity(engineRef.current.targets, paramsRef.current.seed, width, height, stageElapsedRef.current)
           if (hasShortPreTrail) { planBRollingRef.current = null; setShortPreTrailContext(null); setShortPreTrailOpacity(0) }
           if (hasPreTrail && planBRollingRef.current) {
             setPreTrailContext(snapshotPreTransferTrail(planBRollingRef.current, engineRef.current.targets, stageElapsedRef.current))
@@ -952,7 +1048,6 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
             if (hasLiveTrail || hasPlanBLiveReturnTrail || isAttentionLoadProcessAnchor || isG04) { setN3Context(n3ContextRef.current); bridgePresentedAtRef.current = now }
           }
           taskTriggeredRef.current = true; taskStatusRef.current = hasSpatialRegion ? 'marking' : 'active'; setTaskStatus(taskStatusRef.current)
-          if (dualAnchor?.targetAnchor) targetAnchorActivatedAtRef.current = now
           if (hasVisualGuidance) g02ActivatedAtRef.current = now
           if (isG02) {
             g02NumbersRef.current = g02IdentityNumbers(engineRef.current.targets, paramsRef.current.seed)
@@ -970,7 +1065,8 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
               attentionLoadMarkingModeEventsRef.current.push({ atMs: now, action: 'auto_activate' })
               setAttentionLoadMarkingActive(true)
             }
-            startStabilityDisturbance(flightRuntimeRef.current, now)
+            const flightStartedAt = dualRunConfig ? now - (stageElapsedRef.current - triggerAtRef.current) * 1000 : now
+            startStabilityDisturbance(flightRuntimeRef.current, flightStartedAt)
             setFlightTrial({ ...flightRuntimeRef.current })
           }
           if (hasSpatialRegion) { markerFirstEnabledAtRef.current = now; markingDeadlineRef.current = n1MarkingDeadlineSeconds(stageElapsedRef.current, N0_TIMING.trackingSeconds, 0) }
@@ -1010,7 +1106,9 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
         if (usesAttentionLoadFlight && flightRuntimeRef.current?.phase === 'disturbance') {
           const flight = flightRuntimeRef.current
           setStabilityCorridorWidth(flight, flightDroneRef.current?.parentElement?.clientWidth ?? 0, now)
-          advanceStabilityTo(flight, now)
+          const fixedTrackingTime = dualRunConfig ? engineRef.current.step / dualRunConfig.motFramesPerSecond : null
+          const fixedSampleAt = fixedTrackingTime === null ? now : now - (stageElapsedRef.current - fixedTrackingTime) * 1000
+          advanceStabilityTo(flight, fixedSampleAt, fixedTrackingTime === null ? undefined : fixedTrackingTime - triggerAtRef.current)
           if (flightDroneRef.current) flightDroneRef.current.style.left = `${stabilityCorridorPositionPercent(flight.deviation)}%`
           setFlightTrial({ ...flight })
           taskRemainingRef.current = stabilityTimeDisplay(flight).remainingSeconds
@@ -1042,8 +1140,8 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
           n3BridgeStartedAtRef.current = null
           setN3Context(null)
         }
-        const selectionAt = usesAttentionLoadFlight ? lowLoadSelectionAtRef.current === null ? null : Math.max(lowLoadSelectionAtRef.current, ...guardRemovalDueAtRef.current.values()) : trackingSeconds
-        if (!warningShownRef.current && selectionAt !== null && stageElapsedRef.current >= selectionAt - (usesAttentionLoadFlight ? 1 : N0_TIMING.selectionWarningSeconds)) {
+        const selectionAt = dualRunConfig?.base.motFinalSelectionSeconds ?? (usesAttentionLoadFlight ? lowLoadSelectionAtRef.current === null ? null : Math.max(lowLoadSelectionAtRef.current, ...guardRemovalDueAtRef.current.values()) : trackingSeconds)
+        if (!isDualAnchor && !warningShownRef.current && selectionAt !== null && stageElapsedRef.current >= selectionAt - (usesAttentionLoadFlight ? 1 : N0_TIMING.selectionWarningSeconds)) {
           warningShownRef.current = true
           warningDismissAtRef.current = stageElapsedRef.current + N0_TIMING.selectionWarningDurationSeconds
           setSelectionWarning(true)
@@ -1053,7 +1151,6 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
         }
         if (selectionAt !== null && stageElapsedRef.current >= selectionAt && !transitioning) {
           if (hasDualMotEventAnchor) { endG03EventAnchor(g03EventRef.current, now); g03EndedAtRef.current = now; setG03WarningZones([]) }
-          if (hasDualTargetAnchor) lockG02Marks('uav_onset', now)
           if (isContinuityRevisit || isDualAnchor) finalizeGuardRecognitionTracker(continuityGuardTrackerRef.current)
           if (usesAttentionLoadFlight && guardOpportunityRef.current?.outcome === 'pending') {
             const opportunity = guardOpportunityRef.current
@@ -1065,6 +1162,11 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
           if (!isRadar && !usesAttentionLoadFlight && hasMarker && (taskStatusRef.current === 'marking' || taskStatusRef.current === 'active')) {
             taskStatusRef.current = 'standby'; setTaskStatus('standby'); setTaskAnswer(null)
             setSubTaskResult({ taskId: questionRef.current.taskId, answer: null, correctAnswer: questionRef.current.correctAnswer, responseSeconds: null, timedOut: true })
+          }
+          if (isDualAnchor) {
+            transitioning = true
+            finish(true)
+            return
           }
           transitioning = true; selectionStartedAtRef.current = performance.now(); setSelectionWarning(false); setPhase('selection'); return
         }
@@ -1079,10 +1181,18 @@ export function N0FormalRunPage({ state, setState, session }: Platform & { sessi
   const supportLabel = isPlanB ? `${planB?.id} ${planB?.name}` : `${experimentOneFlags.id} ${experimentOneFlags.name}`
   const bridgeOpacity = hasLiveTrail || hasProcessHistoryTrail ? n3Context && (phase === 'tracking' || phase === 'selection' || phase === 'confirmed') ? 1 : 0 : hasReturnBridge && phase === 'tracking' && n3BridgeStartedAtRef.current !== null ? n3BridgeOpacity(stageElapsedRef.current - n3BridgeStartedAtRef.current) : 0
   const n2TraceEnabled = (hasLiveTrail || hasProcessHistoryTrail) && !paused && !confirmReturnOpen && (isG04 ? Boolean(n3Context) && (phase === 'tracking' || phase === 'selection' || phase === 'confirmed') : isAttentionLoadProcessAnchor ? phase === 'selection' || phase === 'confirmed' : Boolean(scanRuntimeRef.current?.ended) && (phase === 'tracking' || !(hasSpatialMarker || hasSpatialRegion) && (phase === 'selection' || phase === 'confirmed')))
-  return <main className={'n0-page' + (isExperimentTwoPlanB ? ' pb-a1b1c1-page' : '') + (usesAttentionLoadFlight ? ' attention-load-run' : '')}>
-    <header className="n0-page-header"><button type="button" className="n0-home-button" onClick={requestReturnHome}>← {isAttentionLoad || isContinuityRevisit || isDualAnchor || isExperimentTwoPlanB ? '返回条件选择' : '返回首页'}</button><div className="n0-frame-status"><div><span>被试编号</span><strong>{session.participantId}</strong></div><div><span>当前实验条件</span><strong>{isDualAnchor ? `${dualAnchor?.id}｜${dualAnchor?.displayName}` : isContinuityRevisit ? `${continuityRevisit?.id}｜${continuityRevisit?.displayName}` : isAttentionLoad ? `${attentionLoad?.id}｜${attentionLoad?.name}` : experimentOneRadar ? `${isPlanB ? '实验一 Plan B' : '实验一 Plan A'}｜${supportLabel}` : isExperimentTwoPlanB ? `实验二 Plan B｜${session.conditions.conditionId}｜主任务低注意需求 × 次任务低时间敏感性 × 跨模态注意引导｜试次 ${session.experimentTwoPlanBTrial?.trialId ?? ''}` : `实验二｜${session.conditions.conditionId} ${isGuided ? '跨模态注意引导' : '视觉直接介入'} × ${isLowSensitivity ? '低' : '高'}时间效益敏感性`}</strong></div>{usesAttentionLoadFlight && <div><span>试次</span><strong>{String(state.formalRecords.filter(record => record.stage === session.stage).length + 1).padStart(3, '0')}</strong></div>}<div><span>实验状态</span><strong>{displayStatus}</strong>{usesAttentionLoadFlight && taskStatus === 'active' && <small>UAV 剩余 {flightTrial ? stabilityTimeDisplay(flightTrial).remainingLabel : Math.max(0, taskRemaining).toFixed(1)}s</small>}</div></div></header>
-    <section className="n0-experiment-frame" aria-label={`${isDualAnchor ? `${dualAnchor?.id} ${dualAnchor?.displayName}` : isContinuityRevisit ? `${continuityRevisit?.id} ${continuityRevisit?.displayName}` : isAttentionLoad ? `${attentionLoad?.id} ${attentionLoad?.name}` : experimentOneRadar ? `${isPlanB ? '实验一 Plan B' : '实验一 Plan A'} ${supportLabel}` : `实验二 ${session.conditions.conditionId}`} 16比9实验画布`}><N0Workspace areaRef={areaRef} phase={phase} targets={targets} selected={selected} support={experimentOneRadar ? session.stage === 'one' ? session.conditions.support || 'N0' : 'N0' : isGuided ? isLowSensitivity ? 'C2' : 'C1' : isLowSensitivity ? 'C4' : 'C3'} experimentOneRadar={experimentOneRadar} reverseTaskSides={isDualAnchor || isContinuityRevisit && (continuityRevisitProfile?.conditionId === 'G01' || continuityRevisitProfile?.conditionId === 'G02' || continuityRevisitProfile?.conditionId === 'G06' || continuityRevisitProfile?.conditionId === 'G07' || isG04)} g02TargetMarking={hasDualTargetAnchor ? { available: phase === 'tracking' && !taskTriggeredRef.current && !g02Locked, marking: g02MarkMode, locked: g02Locked, ids: g02MarkedIds, hint: g02MarkHint, onToggleMode: toggleG02MarkMode, onToggleTarget: toggleG02Target } : undefined} targetAnchor={dualAnchor ? { enabled: dualAnchor.targetAnchor, active: targetAnchorActivatedAtRef.current !== null && phase !== 'idle' && phase !== 'completed', renderer: targetAnchorConfig.renderer } : undefined} planBMarkingMode={hasSpatialMarker ? 'spatial' : hasStateMarker || hasPlanBN2S1ReturnState || isAttentionLoadStateAnchor ? 'identity' : isPlanB || isExperimentTwoPlanB || isAttentionLoad || isContinuityRevisit || isDualAnchor ? 'none' : undefined} markerToolVisible={!isAttentionLoadStateAnchor || flightTrial?.phase === 'disturbance'} returnStateMarking={isAttentionLoadStateAnchor ? { ready: flightTrial?.phase === 'disturbance', active: attentionLoadMarkingActive } : hasPlanBN2S1ReturnState ? { ready: isPlanBN2S1ReturnMarkerReady(planB?.id, Boolean(scanRuntimeRef.current?.ended)), active: returnStateMarkingActive } : hasPlanBN3S1StateReview && scanRuntimeRef.current?.ended ? { ready: true, active: returnStateMarkingActive, reviewExisting: true } : undefined} returnStatePulseIds={hasPlanBN3S1StateReview ? returnStatePulseIds : undefined} spatialAnchors={spatialAnchors} spatialRegions={spatialRegions} spatialRegionDrawing={hasSpatialRegion && phase === 'tracking' && taskStatus === 'marking' && !paused} onSpatialRegionCreate={addSpatialRegion} onSpatialRegionDelete={deleteSpatialRegion} onSpatialRegionFinish={enterSubTask} preTransferTrail={preTrailContext} shortPreTransferTrail={shortPreTrailContext ? { context: shortPreTrailContext, opacity: shortPreTrailOpacity } : null} crossModalGuidance={isGuided} borderCueActive={(experimentOneRadar || isExperimentTwoPlanB) && borderCueActive} borderCueDurationMs={EXPERIMENT_ONE_BORDER_CUE_MS} n2LiveTrail={hasLiveTrail || hasProcessHistoryTrail} n2Trace={hasLiveTrail || hasProcessHistoryTrail ? { enabled: n2TraceEnabled, activeId: activeN2Trace?.id ?? null, sequence: activeN2Trace?.sequence ?? 0, durationMs: N2_TRACE_HIGHLIGHT_MS, onAnchorClick: traceN2Anchor } : undefined} markedTargets={hasPersistentMarks ? persistentMarkedTargetIds : markedTargets} markerUsed={markerUsedRef.current || (experimentOneRadar && Boolean(scanRuntimeRef.current?.clicks.length))} n3Bridge={n3Context && bridgeOpacity > 0 ? { context: n3Context, opacity: bridgeOpacity } : null} identityNumbers={isG02 && g02NumbersVisible ? g02Numbers : isG04 && n3Context ? g04Numbers : undefined} processAnchorNumbers={isG04 && n3Context ? g04Numbers : undefined} flashingGuardZoneIds={hasVisualGuidance ? g02FlashingZones : undefined} eventWarningZoneIds={hasDualMotEventAnchor ? g03WarningZones : undefined} eventAnchorPaused={hasDualMotEventAnchor && (paused || confirmReturnOpen)} guard={usesAttentionLoadFlight ? { zones: LOW_LOAD_GUARD_ZONES, remainingCount: guardRemainingCount, selectionCount: guardRemainingCount, active: phase === 'tracking', onTargetClick: confirmGuardTarget, onFieldClick: clickGuardField, removingIds: guardRemovingIds, feedback: guardClickFeedback } : undefined} memoryCountdown={memoryCountdown} selectionWarning={selectionWarning} paused={paused} taskStatus={taskStatus} taskQuestion={taskQuestion} taskAnswer={taskAnswer} taskRemaining={taskRemaining} c1Radar={isRadar ? { trial: scanTrial, intro: scanPreparing, introSuspended: confirmReturnOpen, elapsed: scanElapsed, capturedIds: scanCapturedIds, detectedIds: scanDetectedIds, wrongCount: scanRuntimeRef.current?.clicks.filter(click => click.result === 'wrong').length ?? 0, feedback: scanFeedback, cueActive } : undefined} flightTrial={usesAttentionLoadFlight ? flightTrial : undefined} flightDroneRef={usesAttentionLoadFlight ? flightDroneRef : undefined} onC1TargetClick={captureScanTarget} onC1IntroComplete={completeScanIntro} onToggle={toggleTarget} onMarkerTool={openMarker} onMarkerToggle={toggleMarker} onTaskSelect={chooseSubTask} /></section>
-    <footer className="n0-frame-controls"><button className="button button-primary" disabled={phase !== 'idle'} onClick={start}>开始</button><button className="button button-secondary" disabled={paused || (phase !== 'highlight' && phase !== 'tracking')} onClick={pause}>暂停</button><button className="button button-secondary" disabled={!paused} onClick={resume}>继续</button><button className="button button-secondary" disabled={isExperimentTwoPlanB && phase === 'completed'} onClick={reset}>重置</button>{phase === 'selection' && selected.length === (usesAttentionLoadFlight ? guardRemainingCount : paramsRef.current.targets) && <button className="button button-primary" onClick={confirmSelection}>确认选择</button>}{phase === 'confirmed' && <button className="button button-primary" onClick={finish}>结束实验</button>}</footer>
+  if (isDualAnchor && phase === 'completed') {
+    const result = [...state.formalRecords].reverse().find(record =>
+      record.stage === 'dual-anchor' && record.participantId === session.participantId &&
+      record.conditionId === dualAnchor?.id && (!session.dualAnchorTrialId || record.trialId === session.dualAnchorTrialId) &&
+      (record.sceneVersion ?? 'A') === (session.dualAnchorScene ?? 'A') && record.status === '已完成')
+    if (result) return <main className="n0-page"><DualAnchorResultRecord record={result} markExported={markExported} onBack={requestReturnHome} nextBCondition={session.dualAnchorScene === 'B' ? nextDualAnchorBCondition(state.formalRecords, session.participantId, result.conditionId) : undefined} /></main>
+  }
+  return <main className={'n0-page' + (isExperimentTwoPlanB ? ' pb-a1b1c1-page' : '') + (usesAttentionLoadFlight ? ' attention-load-run' : '') + (hasDualMotEventAnchor ? ' dual-formal-event-anchor' : '')}>
+    <header className="n0-page-header"><button type="button" className="n0-home-button" onClick={requestReturnHome}>← {isAttentionLoad || isContinuityRevisit || isDualAnchor || isExperimentTwoPlanB ? '返回条件选择' : '返回首页'}</button><div className="n0-frame-status"><div><span>被试编号</span><strong>{session.participantId}</strong></div><div><span>当前实验条件</span><strong>{isDualAnchor ? `${dualAnchor?.id}｜${dualAnchor?.displayName}` : isContinuityRevisit ? `${continuityRevisit?.id}｜${continuityRevisit?.displayName}` : isAttentionLoad ? `${attentionLoad?.id}｜${attentionLoad?.name}` : experimentOneRadar ? `${isPlanB ? '实验一 Plan B' : '实验一 Plan A'}｜${supportLabel}` : isExperimentTwoPlanB ? `实验二 Plan B｜${session.conditions.conditionId}｜主任务低注意需求 × 次任务低时间敏感性 × 跨模态注意引导｜试次 ${session.experimentTwoPlanBTrial?.trialId ?? ''}` : `实验二｜${session.conditions.conditionId} ${isGuided ? '跨模态注意引导' : '视觉直接介入'} × ${isLowSensitivity ? '低' : '高'}时间效益敏感性`}</strong></div>{usesAttentionLoadFlight && <div><span>试次</span><strong>{session.dualAnchorTrialId ? session.dualAnchorTrialId + ' · 场景 ' + session.dualAnchorScene : String(state.formalRecords.filter(record => record.stage === session.stage).length + 1).padStart(3, '0')}</strong></div>}<div><span>实验状态</span><strong>{displayStatus}</strong>{dualRunConfig && (phase === 'highlight' || phase === 'tracking') && <small>MOT 剩余 {Math.max(0, dualRunConfig.base.motFinalSelectionSeconds + (phase === 'highlight' ? dualRunConfig.motHighlightSeconds ?? 3 : 0) - stageElapsedRef.current).toFixed(1)}s</small>}{usesAttentionLoadFlight && taskStatus === 'active' && <small>UAV 剩余 {flightTrial ? stabilityTimeDisplay(flightTrial).remainingLabel : Math.max(0, taskRemaining).toFixed(1)}s</small>}</div></div></header>
+    {isDualAnchor && <p className="dual-classification-instructions">球进入警戒区后，右键判为关键目标，左键判为其他球。每个进圈小球只能分类一次，点击后立即移除。</p>}
+    <section className="n0-experiment-frame" aria-label={`${isDualAnchor ? `${dualAnchor?.id} ${dualAnchor?.displayName}` : isContinuityRevisit ? `${continuityRevisit?.id} ${continuityRevisit?.displayName}` : isAttentionLoad ? `${attentionLoad?.id} ${attentionLoad?.name}` : experimentOneRadar ? `${isPlanB ? '实验一 Plan B' : '实验一 Plan A'} ${supportLabel}` : `实验二 ${session.conditions.conditionId}`} 16比9实验画布`}><N0Workspace reducedUavRiskGlow={dualRunConfig?.reducedUavRiskGlow} uavDeviationGlow={dualRunConfig?.uavDeviationGlow} memoryTargetPosition={isDualAnchor ? dualAnchorClassificationConfig(dualAnchor?.id, session.dualAnchorScene)?.memoryTargetPosition : undefined} areaRef={areaRef} phase={phase} targets={targets} selected={selected} support={experimentOneRadar ? session.stage === 'one' ? session.conditions.support || 'N0' : 'N0' : isGuided ? isLowSensitivity ? 'C2' : 'C1' : isLowSensitivity ? 'C4' : 'C3'} experimentOneRadar={experimentOneRadar} fixedMotFieldSize={isDualAnchor ? dualAnchorClassificationConfig(dualAnchor?.id, session.dualAnchorScene)?.motFieldSize ?? undefined : undefined} reverseTaskSides={isDualAnchor || isContinuityRevisit && (continuityRevisitProfile?.conditionId === 'G01' || continuityRevisitProfile?.conditionId === 'G02' || continuityRevisitProfile?.conditionId === 'G06' || continuityRevisitProfile?.conditionId === 'G07' || isG04)} g02TargetMarking={hasDualTargetAnchor ? { available: phase === 'tracking' && !g02Locked, marking: g02MarkMode, locked: g02Locked, ids: g02MarkedIds, hint: g02MarkHint, onToggleMode: toggleG02MarkMode, onToggleTarget: toggleG02Target } : undefined} targetAnchor={dualAnchor ? { enabled: dualAnchor.targetAnchor, active: targetAnchorActivatedAtRef.current !== null && phase !== 'idle' && phase !== 'completed', renderer: targetAnchorConfig.renderer } : undefined} planBMarkingMode={hasSpatialMarker ? 'spatial' : hasStateMarker || hasPlanBN2S1ReturnState || isAttentionLoadStateAnchor ? 'identity' : isPlanB || isExperimentTwoPlanB || isAttentionLoad || isContinuityRevisit || isDualAnchor ? 'none' : undefined} markerToolVisible={!isAttentionLoadStateAnchor || flightTrial?.phase === 'disturbance'} returnStateMarking={isAttentionLoadStateAnchor ? { ready: flightTrial?.phase === 'disturbance', active: attentionLoadMarkingActive } : hasPlanBN2S1ReturnState ? { ready: isPlanBN2S1ReturnMarkerReady(planB?.id, Boolean(scanRuntimeRef.current?.ended)), active: returnStateMarkingActive } : hasPlanBN3S1StateReview && scanRuntimeRef.current?.ended ? { ready: true, active: returnStateMarkingActive, reviewExisting: true } : undefined} returnStatePulseIds={hasPlanBN3S1StateReview ? returnStatePulseIds : undefined} spatialAnchors={spatialAnchors} spatialRegions={spatialRegions} spatialRegionDrawing={hasSpatialRegion && phase === 'tracking' && taskStatus === 'marking' && !paused} onSpatialRegionCreate={addSpatialRegion} onSpatialRegionDelete={deleteSpatialRegion} onSpatialRegionFinish={enterSubTask} preTransferTrail={preTrailContext} shortPreTransferTrail={shortPreTrailContext ? { context: shortPreTrailContext, opacity: shortPreTrailOpacity } : null} crossModalGuidance={isGuided} borderCueActive={(experimentOneRadar || isExperimentTwoPlanB) && borderCueActive} borderCueDurationMs={EXPERIMENT_ONE_BORDER_CUE_MS} n2LiveTrail={hasLiveTrail || hasProcessHistoryTrail} n2Trace={hasLiveTrail || hasProcessHistoryTrail ? { enabled: n2TraceEnabled, activeId: activeN2Trace?.id ?? null, sequence: activeN2Trace?.sequence ?? 0, durationMs: N2_TRACE_HIGHLIGHT_MS, onAnchorClick: traceN2Anchor } : undefined} markedTargets={hasPersistentMarks ? persistentMarkedTargetIds : markedTargets} markerUsed={markerUsedRef.current || (experimentOneRadar && Boolean(scanRuntimeRef.current?.clicks.length))} n3Bridge={n3Context && bridgeOpacity > 0 ? { context: n3Context, opacity: bridgeOpacity } : null} identityNumbers={isG02 && g02NumbersVisible ? g02Numbers : isG04 && n3Context ? g04Numbers : undefined} processAnchorNumbers={isG04 && n3Context ? g04Numbers : undefined} flashingGuardZoneIds={hasVisualGuidance ? g02FlashingZones : undefined} eventWarningZoneIds={hasDualMotEventAnchor ? g03WarningZones : undefined} eventAnchorPaused={hasDualMotEventAnchor && (paused || confirmReturnOpen)} guardClassification={isDualAnchor ? classifyFormalBall : undefined} guard={usesAttentionLoadFlight ? { zones: LOW_LOAD_GUARD_ZONES, remainingCount: guardRemainingCount, selectionCount: guardRemainingCount, active: phase === 'tracking', onTargetClick: confirmGuardTarget, onFieldClick: clickGuardField, removingIds: guardRemovingIds, feedback: guardClickFeedback } : undefined} memoryCountdown={memoryCountdown} selectionWarning={selectionWarning} paused={paused} taskStatus={taskStatus} taskQuestion={taskQuestion} taskAnswer={taskAnswer} taskRemaining={taskRemaining} c1Radar={isRadar ? { trial: scanTrial, intro: scanPreparing, introSuspended: confirmReturnOpen, elapsed: scanElapsed, capturedIds: scanCapturedIds, detectedIds: scanDetectedIds, wrongCount: scanRuntimeRef.current?.clicks.filter(click => click.result === 'wrong').length ?? 0, feedback: scanFeedback, cueActive } : undefined} flightTrial={usesAttentionLoadFlight ? flightTrial : undefined} flightDroneRef={usesAttentionLoadFlight ? flightDroneRef : undefined} onC1TargetClick={captureScanTarget} onC1IntroComplete={completeScanIntro} onToggle={toggleTarget} onMarkerTool={openMarker} onMarkerToggle={toggleMarker} onTaskSelect={chooseSubTask} /></section>
+    <footer className="n0-frame-controls"><button className="button button-primary" disabled={phase !== 'idle'} onClick={start}>开始</button><button className="button button-secondary" disabled={paused || (phase !== 'highlight' && phase !== 'tracking')} onClick={pause}>暂停</button><button className="button button-secondary" disabled={!paused} onClick={resume}>继续</button><button className="button button-secondary" disabled={(isExperimentTwoPlanB || isDualAnchor) && phase === 'completed'} onClick={reset}>重置</button>{phase === 'selection' && selected.length === (usesAttentionLoadFlight ? guardRemainingCount : paramsRef.current.targets) && <button className="button button-primary" onClick={confirmSelection}>确认选择</button>}{phase === 'confirmed' && <button className="button button-primary" onClick={() => finish()}>结束实验</button>}</footer>
     {dualAnchor?.targetAnchor && !hasDualTargetAnchor && <p className="dual-anchor-pending" role="status">目标锚点视觉方案待配置；当前试次不会显示目标锚点支持。</p>}
     {usesAttentionLoadFlight && startError && <p className="attention-load-start-error" role="alert">启动失败：{startError}</p>}
     {confirmReturnOpen && <div className="n0-return-backdrop"><div className="n0-return-dialog" role="alertdialog" aria-modal="true" aria-labelledby="n0-return-title" onKeyDown={event => { if (event.key === 'Escape') cancelReturnHome() }}><p id="n0-return-title">当前实验尚未完成，返回{isAttentionLoad || isContinuityRevisit || isDualAnchor ? '条件选择' : '首页'}将终止本轮实验，是否继续？</p><div><button type="button" className="button button-secondary" autoFocus onClick={cancelReturnHome}>取消</button><button type="button" className="button button-primary" onClick={confirmReturnHome}>确认返回</button></div></div></div>}

@@ -1,0 +1,5311 @@
+[
+  {
+    "scene": "G01-A",
+    "strategy": "none",
+    "load": "low",
+    "hash": "fnv1a32:0e331faa",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 310.5405031145913,
+      "minDistance": 46.18620723713572,
+      "p05Nearest": 68.17787334451259,
+      "avgCoverage": 0.37878195583972907,
+      "nearestDistractor": 132.5861776044671,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.350297619047619,
+        0.19732142857142856,
+        0.2726190476190476,
+        0.17976190476190476
+      ],
+      "dominantHalf": 0.6229166666666666,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 2.7333333333333343,
+            "ratio": 0.0650793650793651,
+            "longest": 1.9000000000000021,
+            "intervals": [
+              [
+                2.2333333333333334,
+                3.066666666666667
+              ],
+              [
+                21.2,
+                23.1
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 1.7333333333333307,
+            "ratio": 0.041269841269841206,
+            "longest": 1.7333333333333307,
+            "intervals": [
+              [
+                31.2,
+                32.93333333333333
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 310.5405031145913,
+      "minDistance": 46.18620723713572,
+      "p05Nearest": 68.17787334451259,
+      "avgCoverage": 0.37878195583972907,
+      "nearestDistractor": 132.5861776044671,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.350297619047619,
+        0.19732142857142856,
+        0.2726190476190476,
+        0.17976190476190476
+      ],
+      "dominantHalf": 0.6229166666666666,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 2.7333333333333343,
+            "ratio": 0.0650793650793651,
+            "longest": 1.9000000000000021,
+            "intervals": [
+              [
+                2.2333333333333334,
+                3.066666666666667
+              ],
+              [
+                21.2,
+                23.1
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 1.7333333333333307,
+            "ratio": 0.041269841269841206,
+            "longest": 1.7333333333333307,
+            "intervals": [
+              [
+                31.2,
+                32.93333333333333
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.95,
+          "exitedAtSeconds": 19,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.45,
+          "exitedAtSeconds": 24.333333333333332,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.4499999999999993
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 27.583333333333332,
+          "exitedAtSeconds": 30.8,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.25
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.11666666666667,
+          "exitedAtSeconds": 36,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 38.55,
+          "exitedAtSeconds": 41.7,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1500000000000057,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.549999999999997
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "start": 15.942017332248154,
+          "end": 18.99131600535869
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "start": 21.435165503689106,
+          "end": 24.331501157964716
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 27.583266882072945,
+          "end": 30.78339950980469
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 33.10183213848211,
+          "end": 35.99816779275722
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 38.534024895899016,
+          "end": 41.69930814832112
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 30.104024655515605,
+      "meanSpeed": 26.15334339148775,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6007175990807365,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.318432628677421,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G01-B",
+    "strategy": "none",
+    "load": "low",
+    "hash": "fnv1a32:7832fbcd",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 304.2229806837277,
+      "minDistance": 41.462992980019855,
+      "p05Nearest": 63.918608236579175,
+      "avgCoverage": 0.3895934614467277,
+      "nearestDistractor": 116.60000666784114,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.473015873015873,
+        0.14652777777777778,
+        0.29375,
+        0.0867063492063492
+      ],
+      "dominantHalf": 0.7667658730158731,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0.06666666666666643,
+          "ratio": 0.0015873015873015817,
+          "longest": 0.06666666666666643,
+          "intervals": [
+            [
+              18.9,
+              18.966666666666665
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 3.033333333333335,
+            "ratio": 0.07222222222222226,
+            "longest": 3.033333333333335,
+            "intervals": [
+              [
+                22.65,
+                25.683333333333334
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 304.2229806837277,
+      "minDistance": 41.462992980019855,
+      "p05Nearest": 63.918608236579175,
+      "avgCoverage": 0.3895934614467277,
+      "nearestDistractor": 116.60000666784114,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.473015873015873,
+        0.14652777777777778,
+        0.29375,
+        0.0867063492063492
+      ],
+      "dominantHalf": 0.7667658730158731,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0.06666666666666643,
+          "ratio": 0.0015873015873015817,
+          "longest": 0.06666666666666643,
+          "intervals": [
+            [
+              18.9,
+              18.966666666666665
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 3.033333333333335,
+            "ratio": 0.07222222222222226,
+            "longest": 3.033333333333335,
+            "intervals": [
+              [
+                22.65,
+                25.683333333333334
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 16.166666666666664,
+          "exitedAtSeconds": 19.216666666666665,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 21.666666666666668,
+          "exitedAtSeconds": 24.55,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.450000000000003
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.35,
+          "exitedAtSeconds": 30.5,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.8000000000000007
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.35,
+          "exitedAtSeconds": 36.233333333333334,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.8500000000000014
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 38.766666666666666,
+          "exitedAtSeconds": 41.916666666666664,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.5333333333333314
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "start": 16.165219215257828,
+          "end": 19.201447465804154
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "start": 21.662682921168912,
+          "end": 24.53731709668085
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 27.334745714006562,
+          "end": 30.49858735632184
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 33.335165503689105,
+          "end": 36.231501157964715
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 38.750691850020004,
+          "end": 41.91597510244211
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.976714525458235,
+      "meanSpeed": 25.673802563515846,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6927688012826376,
+      "minimumGapSeconds": 2.450000000000003,
+      "minimumContinuousGapSeconds": 2.4612354553647577,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G02-A",
+    "strategy": "target",
+    "load": "low",
+    "hash": "fnv1a32:8c60dbc7",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 276.4941999494067,
+      "minDistance": 67.1716289453799,
+      "p05Nearest": 84.96309616821401,
+      "avgCoverage": 0.30712610753137953,
+      "nearestDistractor": 107.04842428106134,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.11736111111111111,
+        0.2833333333333333,
+        0.17242063492063492,
+        0.4268849206349206
+      ],
+      "dominantHalf": 0.710218253968254,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 2.433333333333337,
+            "ratio": 0.05793650793650803,
+            "longest": 1.9000000000000021,
+            "intervals": [
+              [
+                5.366666666666666,
+                5.9
+              ],
+              [
+                27.2,
+                29.1
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 276.4941999494067,
+      "minDistance": 67.1716289453799,
+      "p05Nearest": 84.96309616821401,
+      "avgCoverage": 0.30712610753137953,
+      "nearestDistractor": 107.04842428106134,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.11736111111111111,
+        0.2833333333333333,
+        0.17242063492063492,
+        0.4268849206349206
+      ],
+      "dominantHalf": 0.710218253968254,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 2.433333333333337,
+            "ratio": 0.05793650793650803,
+            "longest": 1.9000000000000021,
+            "intervals": [
+              [
+                5.366666666666666,
+                5.9
+              ],
+              [
+                27.2,
+                29.1
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 16,
+          "exitedAtSeconds": 19.216666666666665,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 21.533333333333335,
+          "exitedAtSeconds": 24.583333333333332,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999997,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.31666666666667
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.483333333333334,
+          "exitedAtSeconds": 30.366666666666667,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.900000000000002
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 32.9,
+          "exitedAtSeconds": 35.78333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.5333333333333314
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.916666666666664,
+          "exitedAtSeconds": 41.96666666666667,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000043,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 3.133333333333333
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 15.991863695570565,
+          "end": 19.20813615225833
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "start": 21.525350661307975,
+          "end": 24.57464933441851
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 27.468498805148776,
+          "end": 30.364834459423886
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 32.88516550368911,
+          "end": 35.78150115796471
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 38.91521921525783,
+          "end": 41.95144746580415
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.05085914011114,
+      "meanSpeed": 26.233841655103788,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 4.512613450006189,
+      "minimumGapSeconds": 2.31666666666667,
+      "minimumContinuousGapSeconds": 2.317214509049645,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G02-B",
+    "strategy": "target",
+    "load": "low",
+    "hash": "fnv1a32:b7af972e",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 314.5498647764457,
+      "minDistance": 2.3939829028654045,
+      "p05Nearest": 52.304914776145196,
+      "avgCoverage": 0.42035292180656664,
+      "nearestDistractor": 133.84726575542066,
+      "targetClosePairs": 0.021825396825396824,
+      "quadrantShares": [
+        0.2722222222222222,
+        0.2150793650793651,
+        0.2594246031746032,
+        0.2532738095238095
+      ],
+      "dominantHalf": 0.5316468253968254,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0.9000000000000021,
+            "ratio": 0.02142857142857148,
+            "longest": 0.9000000000000021,
+            "intervals": [
+              [
+                28.4,
+                29.3
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 314.5498647764457,
+      "minDistance": 2.3939829028654045,
+      "p05Nearest": 52.304914776145196,
+      "avgCoverage": 0.42035292180656664,
+      "nearestDistractor": 133.84726575542066,
+      "targetClosePairs": 0.021825396825396824,
+      "quadrantShares": [
+        0.2722222222222222,
+        0.2150793650793651,
+        0.2594246031746032,
+        0.2532738095238095
+      ],
+      "dominantHalf": 0.5316468253968254,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0.9000000000000021,
+            "ratio": 0.02142857142857148,
+            "longest": 0.9000000000000021,
+            "intervals": [
+              [
+                28.4,
+                29.3
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 15.733333333333333,
+          "exitedAtSeconds": 18.95,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666667,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 21.766666666666666,
+          "exitedAtSeconds": 24.816666666666666,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.8166666666666664
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.7,
+          "exitedAtSeconds": 30.583333333333332,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.883333333333333
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.11666666666667,
+          "exitedAtSeconds": 36,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.533333333333335
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.65,
+          "exitedAtSeconds": 41.7,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000043,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.6499999999999986
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 15.733266869414742,
+          "end": 18.93339949714605
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "start": 21.758683998914822,
+          "end": 24.807982672025357
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 27.699384810524652,
+          "end": 30.56728213342881
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.11268290331915,
+          "end": 35.98731707883109
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 38.64201732797464,
+          "end": 41.69131600108518
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 35.87095570327406,
+      "meanSpeed": 25.747359251731535,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.75073717307421,
+      "minimumGapSeconds": 2.533333333333335,
+      "minimumContinuousGapSeconds": 2.5454007698903354,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G03-A",
+    "strategy": "event",
+    "load": "low",
+    "hash": "fnv1a32:a37b96e3",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 307.3330491581143,
+      "minDistance": 46.86171781082126,
+      "p05Nearest": 68.83176385705866,
+      "avgCoverage": 0.3374906256254165,
+      "nearestDistractor": 119.77613027422471,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.1425595238095238,
+        0.27311507936507934,
+        0.30972222222222223,
+        0.2746031746031746
+      ],
+      "dominantHalf": 0.5843253968253969,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0.8333333333333357,
+            "ratio": 0.0198412698412699,
+            "longest": 0.8333333333333357,
+            "intervals": [
+              [
+                28.466666666666665,
+                29.3
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 307.3330491581143,
+      "minDistance": 46.86171781082126,
+      "p05Nearest": 68.83176385705866,
+      "avgCoverage": 0.3374906256254165,
+      "nearestDistractor": 119.77613027422471,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.1425595238095238,
+        0.27311507936507934,
+        0.30972222222222223,
+        0.2746031746031746
+      ],
+      "dominantHalf": 0.5843253968253969,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0.8333333333333357,
+            "ratio": 0.0198412698412699,
+            "longest": 0.8333333333333357,
+            "intervals": [
+              [
+                28.466666666666665,
+                29.3
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 16.233333333333334,
+          "exitedAtSeconds": 19.25,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 21.716666666666665,
+          "exitedAtSeconds": 24.766666666666666,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.466666666666665
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.7,
+          "exitedAtSeconds": 30.583333333333332,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.9333333333333336
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.16666666666667,
+          "exitedAtSeconds": 36.05,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8833333333333258,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.5833333333333393
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.733333333333334,
+          "exitedAtSeconds": 41.78333333333333,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999997,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.683333333333337
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "start": 16.226742074166037,
+          "end": 19.23992459250063
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 21.70868399891482,
+          "end": 24.75798267202536
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.691282824179147,
+          "end": 30.575384017577854
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 33.15794946692141,
+          "end": 36.0420506603197
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 38.72535066130798,
+          "end": 41.77464933441851
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.02904224351528,
+      "meanSpeed": 25.995017999457406,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.7390854621384033,
+      "minimumGapSeconds": 2.466666666666665,
+      "minimumContinuousGapSeconds": 2.4687594064141933,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G03-B",
+    "strategy": "event",
+    "load": "low",
+    "hash": "fnv1a32:409e3466",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 331.73132860246426,
+      "minDistance": 28.472400818878317,
+      "p05Nearest": 59.722581511990214,
+      "avgCoverage": 0.37006202840440683,
+      "nearestDistractor": 150.06168554018132,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.16160714285714287,
+        0.4240079365079365,
+        0.08224206349206349,
+        0.33214285714285713
+      ],
+      "dominantHalf": 0.7561507936507936,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0.7333333333333325,
+          "ratio": 0.01746031746031744,
+          "longest": 0.7333333333333325,
+          "intervals": [
+            [
+              12.866666666666667,
+              13.6
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 3.25,
+            "ratio": 0.07738095238095238,
+            "longest": 1.9499999999999993,
+            "intervals": [
+              [
+                12.883333333333333,
+                14.183333333333334
+              ],
+              [
+                23.983333333333334,
+                25.933333333333334
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 331.73132860246426,
+      "minDistance": 28.472400818878317,
+      "p05Nearest": 59.722581511990214,
+      "avgCoverage": 0.37006202840440683,
+      "nearestDistractor": 150.06168554018132,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.16160714285714287,
+        0.4240079365079365,
+        0.08224206349206349,
+        0.33214285714285713
+      ],
+      "dominantHalf": 0.7561507936507936,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0.7333333333333325,
+          "ratio": 0.01746031746031744,
+          "longest": 0.7333333333333325,
+          "intervals": [
+            [
+              12.866666666666667,
+              13.6
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 3.25,
+            "ratio": 0.07738095238095238,
+            "longest": 1.9499999999999993,
+            "intervals": [
+              [
+                12.883333333333333,
+                14.183333333333334
+              ],
+              [
+                23.983333333333334,
+                25.933333333333334
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.966666666666667,
+          "exitedAtSeconds": 18.983333333333334,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666675,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 21.45,
+          "exitedAtSeconds": 24.5,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.466666666666665
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.416666666666668,
+          "exitedAtSeconds": 30.333333333333332,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.9166666666666643,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.916666666666668
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 32.9,
+          "exitedAtSeconds": 35.78333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.5666666666666664
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.96666666666667,
+          "exitedAtSeconds": 42.016666666666666,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999997,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 3.183333333333337
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "start": 15.957206059243008,
+          "end": 18.976127274540158
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 21.442017332248156,
+          "end": 24.49131600535869
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.410974708633955,
+          "end": 30.322358760540865
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 32.89128280025474,
+          "end": 35.77538399365304
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 38.950643775704,
+          "end": 42.01602291494808
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.78794707403124,
+      "meanSpeed": 25.41550864703513,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.607217103036305,
+      "minimumGapSeconds": 2.466666666666665,
+      "minimumContinuousGapSeconds": 2.4658900577079983,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G04-A",
+    "strategy": "dual",
+    "load": "low",
+    "hash": "fnv1a32:f8ea44ce",
+    "changed": [
+      9
+    ],
+    "speedErrors": [
+      0.0031919347474751447
+    ],
+    "before": {
+      "averageDistance": 303.84420645756575,
+      "minDistance": 101.98028058749932,
+      "p05Nearest": 110.16940421469705,
+      "avgCoverage": 0.37322625687250616,
+      "nearestDistractor": 136.58530211532712,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.4211309523809524,
+        0.14375,
+        0.3576388888888889,
+        0.07748015873015873
+      ],
+      "dominantHalf": 0.7787698412698413,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 6.116666666666667,
+            "ratio": 0.14563492063492064,
+            "longest": 3.333333333333332,
+            "intervals": [
+              [
+                11.016666666666667,
+                13.05
+              ],
+              [
+                19.866666666666667,
+                23.2
+              ],
+              [
+                41.25,
+                42
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 304.5288734395794,
+      "minDistance": 110.66061156159806,
+      "p05Nearest": 118.26628324600506,
+      "avgCoverage": 0.37541488105891796,
+      "nearestDistractor": 136.78169568439768,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.4220238095238095,
+        0.14057539682539683,
+        0.3599206349206349,
+        0.07748015873015873
+      ],
+      "dominantHalf": 0.7819444444444444,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 3.799999999999997,
+            "ratio": 0.0904761904761904,
+            "longest": 3.0500000000000007,
+            "intervals": [
+              [
+                20.15,
+                23.2
+              ],
+              [
+                41.25,
+                42
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [
+      "G1 警戒区附近多目标聚集"
+    ],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 15.783333333333333,
+          "exitedAtSeconds": 18.96666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333353,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 21.35,
+          "exitedAtSeconds": 24.5,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.383333333333333
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 27.366666666666667,
+          "exitedAtSeconds": 30.383333333333333,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": 2.866666666666667
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 32.766666666666666,
+          "exitedAtSeconds": 35.983333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.383333333333333
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.65,
+          "exitedAtSeconds": 41.5,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.6666666666666643
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "start": 15.781860561011245,
+          "end": 18.951472514253762
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "start": 21.334025185012212,
+          "end": 24.499308437434323
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 27.360075407499373,
+          "end": 30.37325792583396
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 32.76660049019531,
+          "end": 35.966733117927056
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.63540466912654,
+          "end": 41.49792841255883
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.21600902349405,
+      "meanSpeed": 26.147075119234778,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.60158358590145,
+      "minimumGapSeconds": 2.383333333333333,
+      "minimumContinuousGapSeconds": 2.38255267075845,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G04-B",
+    "strategy": "dual",
+    "load": "low",
+    "hash": "fnv1a32:6b1f5d64",
+    "changed": [
+      4
+    ],
+    "speedErrors": [
+      0.0030799699761874244
+    ],
+    "before": {
+      "averageDistance": 274.0185960172055,
+      "minDistance": 36.62511245616049,
+      "p05Nearest": 55.521518980187494,
+      "avgCoverage": 0.3436783879173011,
+      "nearestDistractor": 121.76011133215665,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.39632936507936506,
+        0.055853174603174606,
+        0.4886904761904762,
+        0.059126984126984125
+      ],
+      "dominantHalf": 0.8850198412698412,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 2.116666666666667,
+            "ratio": 0.050396825396825405,
+            "longest": 2.116666666666667,
+            "intervals": [
+              [
+                11.916666666666666,
+                14.033333333333333
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 290.8421802406882,
+      "minDistance": 36.62511245616049,
+      "p05Nearest": 55.521518980187494,
+      "avgCoverage": 0.37658160054421425,
+      "nearestDistractor": 126.42226184098321,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.39632936507936506,
+        0.055853174603174606,
+        0.4213293650793651,
+        0.12648809523809523
+      ],
+      "dominantHalf": 0.8176587301587301,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 2.116666666666667,
+            "ratio": 0.050396825396825405,
+            "longest": 2.116666666666667,
+            "intervals": [
+              [
+                11.916666666666666,
+                14.033333333333333
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0.5,
+            "ratio": 0.011904761904761904,
+            "longest": 0.5,
+            "intervals": [
+              [
+                33.96666666666667,
+                34.46666666666667
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [
+      "目标活动过度偏向同一半场"
+    ],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 16,
+          "exitedAtSeconds": 19.216666666666665,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 21.566666666666666,
+          "exitedAtSeconds": 24.75,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.3500000000000014
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 27.583333333333332,
+          "exitedAtSeconds": 30.633333333333333,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.833333333333332
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 33,
+          "exitedAtSeconds": 36.21666666666667,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.366666666666667
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.85,
+          "exitedAtSeconds": 41.766666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.9166666666666643,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.633333333333333
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "start": 15.991863695570565,
+          "end": 19.20813615225833
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "start": 21.556497236494895,
+          "end": 24.743502770212572
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 27.56731041838525,
+          "end": 30.632689557629327
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 32.99186370577807,
+          "end": 36.20813616246566
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.8443079061258,
+          "end": 41.755691958032706
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.393199201960186,
+      "meanSpeed": 25.722494862221836,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6050015965950113,
+      "minimumGapSeconds": 2.3500000000000014,
+      "minimumContinuousGapSeconds": 2.348361084236565,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G05-A",
+    "strategy": "none",
+    "load": "high",
+    "hash": "fnv1a32:c939857c",
+    "changed": [
+      9
+    ],
+    "speedErrors": [
+      0.003469835624888562
+    ],
+    "before": {
+      "averageDistance": 278.7951203524047,
+      "minDistance": 2.7079762638147256,
+      "p05Nearest": 36.260895177607715,
+      "avgCoverage": 0.34369333560612403,
+      "nearestDistractor": 125.42475906651617,
+      "targetClosePairs": 0.021031746031746033,
+      "quadrantShares": [
+        0.44742063492063494,
+        0.1529761904761905,
+        0.35535714285714287,
+        0.04424603174603175
+      ],
+      "dominantHalf": 0.8027777777777778,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 1.7833333333333332,
+          "ratio": 0.042460317460317455,
+          "longest": 1.7833333333333332,
+          "intervals": [
+            [
+              15.85,
+              17.633333333333333
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 5.149999999999999,
+            "ratio": 0.12261904761904759,
+            "longest": 2.283333333333335,
+            "intervals": [
+              [
+                17.266666666666666,
+                19.55
+              ],
+              [
+                22.8,
+                23.4
+              ],
+              [
+                27.15,
+                29.416666666666668
+              ]
+            ]
+          },
+          "triple": {
+            "total": 1.4166666666666643,
+            "ratio": 0.03373015873015867,
+            "longest": 1.4166666666666643,
+            "intervals": [
+              [
+                17.3,
+                18.716666666666665
+              ]
+            ]
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 287.2978097709173,
+      "minDistance": 2.7079762638147256,
+      "p05Nearest": 36.260895177607715,
+      "avgCoverage": 0.3617281201779339,
+      "nearestDistractor": 127.5989503029973,
+      "targetClosePairs": 0.021031746031746033,
+      "quadrantShares": [
+        0.43432539682539684,
+        0.19553571428571428,
+        0.35535714285714287,
+        0.014781746031746031
+      ],
+      "dominantHalf": 0.7896825396825398,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 1.7833333333333332,
+          "ratio": 0.042460317460317455,
+          "longest": 1.7833333333333332,
+          "intervals": [
+            [
+              15.85,
+              17.633333333333333
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 4.283333333333331,
+            "ratio": 0.10198412698412694,
+            "longest": 2.2666666666666693,
+            "intervals": [
+              [
+                17.3,
+                18.716666666666665
+              ],
+              [
+                22.8,
+                23.4
+              ],
+              [
+                27.15,
+                29.416666666666668
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [
+      "G1 警戒区附近多目标聚集"
+    ],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.983333333333333,
+          "exitedAtSeconds": 19.033333333333335,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000025,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 21.5,
+          "exitedAtSeconds": 24.716666666666665,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.466666666666665
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.5,
+          "exitedAtSeconds": 30.716666666666665,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.783333333333335
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 33.03333333333333,
+          "exitedAtSeconds": 36.25,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 38.81666666666667,
+          "exitedAtSeconds": 41.96666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.56666666666667
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 15.98188586752918,
+          "end": 19.018114118075502
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 21.499933823528643,
+          "end": 24.70006645126039
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "start": 27.491863837534343,
+          "end": 30.708136294221926
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "start": 33.0251970289039,
+          "end": 36.24146948559166
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 38.80141264367816,
+          "end": 41.96525428599343
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.78690531998869,
+      "meanSpeed": 25.918155266392713,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.662782947362265,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.31706073468197,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G05-B",
+    "strategy": "none",
+    "load": "high",
+    "hash": "fnv1a32:aa3ca269",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 270.9947586197391,
+      "minDistance": 12.397192560810895,
+      "p05Nearest": 46.64948726482226,
+      "avgCoverage": 0.3172894982718731,
+      "nearestDistractor": 155.31397073530795,
+      "targetClosePairs": 0.01865079365079365,
+      "quadrantShares": [
+        0.46170634920634923,
+        0.17470238095238094,
+        0.3327380952380952,
+        0.030853174603174605
+      ],
+      "dominantHalf": 0.7944444444444445,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0.6500000000000004,
+          "ratio": 0.015476190476190485,
+          "longest": 0.4666666666666668,
+          "intervals": [
+            [
+              8.75,
+              8.933333333333334
+            ],
+            [
+              9.05,
+              9.516666666666667
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 3.400000000000002,
+            "ratio": 0.080952380952381,
+            "longest": 1.75,
+            "intervals": [
+              [
+                8.416666666666666,
+                9
+              ],
+              [
+                12.7,
+                14.45
+              ],
+              [
+                22.566666666666666,
+                23.633333333333333
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 1.2666666666666657,
+            "ratio": 0.030158730158730135,
+            "longest": 1.2666666666666657,
+            "intervals": [
+              [
+                21.05,
+                22.316666666666666
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 270.9947586197391,
+      "minDistance": 12.397192560810895,
+      "p05Nearest": 46.64948726482226,
+      "avgCoverage": 0.3172894982718731,
+      "nearestDistractor": 155.31397073530795,
+      "targetClosePairs": 0.01865079365079365,
+      "quadrantShares": [
+        0.46170634920634923,
+        0.17470238095238094,
+        0.3327380952380952,
+        0.030853174603174605
+      ],
+      "dominantHalf": 0.7944444444444445,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0.6500000000000004,
+          "ratio": 0.015476190476190485,
+          "longest": 0.4666666666666668,
+          "intervals": [
+            [
+              8.75,
+              8.933333333333334
+            ],
+            [
+              9.05,
+              9.516666666666667
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 3.400000000000002,
+            "ratio": 0.080952380952381,
+            "longest": 1.75,
+            "intervals": [
+              [
+                8.416666666666666,
+                9
+              ],
+              [
+                12.7,
+                14.45
+              ],
+              [
+                22.566666666666666,
+                23.633333333333333
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 1.2666666666666657,
+            "ratio": 0.030158730158730135,
+            "longest": 1.2666666666666657,
+            "intervals": [
+              [
+                21.05,
+                22.316666666666666
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 16.233333333333334,
+          "exitedAtSeconds": 19.25,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 21.75,
+          "exitedAtSeconds": 24.933333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.5
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.25,
+          "exitedAtSeconds": 30.433333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 32.766666666666666,
+          "exitedAtSeconds": 35.983333333333334,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.333333333333332
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 38.75,
+          "exitedAtSeconds": 41.9,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.7666666666666657
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 16.22602515791489,
+          "end": 19.24064151152517
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 21.74491106305941,
+          "end": 24.92175532039264
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "start": 27.248527485746237,
+          "end": 30.418139438988756
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "start": 32.75853037244474,
+          "end": 35.97480282913232
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 38.73402518335334,
+          "end": 41.899308435775446
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.263889900248394,
+      "meanSpeed": 25.559686331669905,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6043901868403427,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.3267721653535958,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G06-A",
+    "strategy": "target",
+    "load": "high",
+    "hash": "fnv1a32:30cf718c",
+    "changed": [
+      3
+    ],
+    "speedErrors": [
+      0.001771934340865089
+    ],
+    "before": {
+      "averageDistance": 322.8288142103511,
+      "minDistance": 2.2196613829592895,
+      "p05Nearest": 42.94813589667026,
+      "avgCoverage": 0.4384973535682607,
+      "nearestDistractor": 180.09717173143233,
+      "targetClosePairs": 0.021825396825396824,
+      "quadrantShares": [
+        0.09563492063492063,
+        0.3665674603174603,
+        0.3508928571428571,
+        0.1869047619047619
+      ],
+      "dominantHalf": 0.5534722222222221,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 5.8,
+          "ratio": 0.1380952380952381,
+          "longest": 5.8,
+          "intervals": [
+            [
+              1.45,
+              7.25
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0.8333333333333357,
+            "ratio": 0.0198412698412699,
+            "longest": 0.8333333333333357,
+            "intervals": [
+              [
+                17.016666666666666,
+                17.85
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 327.6109157652765,
+      "minDistance": 41.13360475971022,
+      "p05Nearest": 69.2470445711006,
+      "avgCoverage": 0.44840890918890797,
+      "nearestDistractor": 179.36049812036404,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.09563492063492063,
+        0.3665674603174603,
+        0.341468253968254,
+        0.19632936507936508
+      ],
+      "dominantHalf": 0.5628968253968254,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 2.9000000000000004,
+          "ratio": 0.06904761904761905,
+          "longest": 2.9000000000000004,
+          "intervals": [
+            [
+              4.483333333333333,
+              7.383333333333334
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 1.5166666666666693,
+            "ratio": 0.03611111111111117,
+            "longest": 0.8333333333333357,
+            "intervals": [
+              [
+                0.7833333333333333,
+                1.4666666666666666
+              ],
+              [
+                17.016666666666666,
+                17.85
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [
+      "角落内三球持续聚集"
+    ],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 16.133333333333333,
+          "exitedAtSeconds": 19.15,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 21.716666666666665,
+          "exitedAtSeconds": 24.866666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.150000000000002,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.5666666666666664
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 27.266666666666666,
+          "exitedAtSeconds": 30.416666666666668,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.150000000000002,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.3999999999999986
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 32.81666666666666,
+          "exitedAtSeconds": 36.03333333333333,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.399999999999995
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 38.766666666666666,
+          "exitedAtSeconds": 41.65,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.7333333333333343
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 16.12387272545984,
+          "end": 19.14279394075699
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 21.70069185167888,
+          "end": 24.86597510410099
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "start": 27.25141238067323,
+          "end": 30.415254022988506
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 32.808530372444736,
+          "end": 36.02480282913233
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 38.75183220724278,
+          "end": 41.64816786151789
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.62951788573918,
+      "meanSpeed": 26.353058328098907,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6023176055947257,
+      "minimumGapSeconds": 2.399999999999995,
+      "minimumContinuousGapSeconds": 2.3854372765722403,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G06-B",
+    "strategy": "target",
+    "load": "high",
+    "hash": "fnv1a32:fd5d99bd",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 337.01226027432483,
+      "minDistance": 27.56256646126977,
+      "p05Nearest": 61.71311514003314,
+      "avgCoverage": 0.3927518712662496,
+      "nearestDistractor": 104.57412670404958,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.28442460317460316,
+        0.10386904761904762,
+        0.4035714285714286,
+        0.20813492063492064
+      ],
+      "dominantHalf": 0.6879960317460317,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 2.6499999999999986,
+            "ratio": 0.06309523809523807,
+            "longest": 1.6333333333333329,
+            "intervals": [
+              [
+                28.35,
+                29.366666666666667
+              ],
+              [
+                38.46666666666667,
+                40.1
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 337.01226027432483,
+      "minDistance": 27.56256646126977,
+      "p05Nearest": 61.71311514003314,
+      "avgCoverage": 0.3927518712662496,
+      "nearestDistractor": 104.57412670404958,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.28442460317460316,
+        0.10386904761904762,
+        0.4035714285714286,
+        0.20813492063492064
+      ],
+      "dominantHalf": 0.6879960317460317,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 2.6499999999999986,
+            "ratio": 0.06309523809523807,
+            "longest": 1.6333333333333329,
+            "intervals": [
+              [
+                28.35,
+                29.366666666666667
+              ],
+              [
+                38.46666666666667,
+                40.1
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.866666666666667,
+          "exitedAtSeconds": 18.883333333333333,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 21.45,
+          "exitedAtSeconds": 24.6,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.150000000000002,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.5666666666666664
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.45,
+          "exitedAtSeconds": 30.666666666666668,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.849999999999998
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 33.03333333333333,
+          "exitedAtSeconds": 36.25,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.3666666666666636
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 39,
+          "exitedAtSeconds": 41.88333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.75
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 15.857206058793174,
+          "end": 18.876127274090326
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 21.434025183353338,
+          "end": 24.59930843577545
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "start": 27.441863837534342,
+          "end": 30.65813629422193
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 33.03326716952061,
+          "end": 36.23339979725193
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 38.99128264908881,
+          "end": 41.87538384248752
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 35.095219710639945,
+      "meanSpeed": 26.02855092540066,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6002288628631938,
+      "minimumGapSeconds": 2.3666666666666636,
+      "minimumContinuousGapSeconds": 2.3751308752986837,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G07-A",
+    "strategy": "event",
+    "load": "high",
+    "hash": "fnv1a32:981e3184",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 307.8470265303061,
+      "minDistance": 60.97702188797023,
+      "p05Nearest": 77.60646809796876,
+      "avgCoverage": 0.3416925745066688,
+      "nearestDistractor": 100.35884248532278,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.2890873015873016,
+        0.19543650793650794,
+        0.3038690476190476,
+        0.21160714285714285
+      ],
+      "dominantHalf": 0.5929563492063492,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0.7333333333333343,
+            "ratio": 0.01746031746031748,
+            "longest": 0.7333333333333343,
+            "intervals": [
+              [
+                40,
+                40.733333333333334
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0.216666666666665,
+            "ratio": 0.00515873015873012,
+            "longest": 0.216666666666665,
+            "intervals": [
+              [
+                22.933333333333334,
+                23.15
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0.5,
+            "ratio": 0.011904761904761904,
+            "longest": 0.5,
+            "intervals": [
+              [
+                4.133333333333334,
+                4.633333333333334
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 307.8470265303061,
+      "minDistance": 60.97702188797023,
+      "p05Nearest": 77.60646809796876,
+      "avgCoverage": 0.3416925745066688,
+      "nearestDistractor": 100.35884248532278,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.2890873015873016,
+        0.19543650793650794,
+        0.3038690476190476,
+        0.21160714285714285
+      ],
+      "dominantHalf": 0.5929563492063492,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0.7333333333333343,
+            "ratio": 0.01746031746031748,
+            "longest": 0.7333333333333343,
+            "intervals": [
+              [
+                40,
+                40.733333333333334
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0.216666666666665,
+            "ratio": 0.00515873015873012,
+            "longest": 0.216666666666665,
+            "intervals": [
+              [
+                22.933333333333334,
+                23.15
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0.5,
+            "ratio": 0.011904761904761904,
+            "longest": 0.5,
+            "intervals": [
+              [
+                4.133333333333334,
+                4.633333333333334
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 16.21666666666667,
+          "exitedAtSeconds": 19.366666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.533333333333335,
+          "exitedAtSeconds": 24.416666666666668,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.166666666666668
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.616666666666667,
+          "exitedAtSeconds": 30.5,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.1999999999999993
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.233333333333334,
+          "exitedAtSeconds": 36.15,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.9166666666666643,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.7333333333333343
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.516666666666666,
+          "exitedAtSeconds": 41.56666666666667,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000043,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.366666666666667
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 16.200691850020004,
+          "end": 19.36597510244211
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.52461613358808,
+          "end": 24.40871732698637
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.61605146642948,
+          "end": 30.48394878933448
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 33.227641338872914,
+          "end": 36.13902539077919
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 38.508683998914826,
+          "end": 41.557982672025354
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.27602686326661,
+      "meanSpeed": 25.88582466584501,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6213346855773523,
+      "minimumGapSeconds": 2.166666666666668,
+      "minimumContinuousGapSeconds": 2.1586410311459687,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G07-B",
+    "strategy": "event",
+    "load": "high",
+    "hash": "fnv1a32:638f5375",
+    "changed": [
+      9
+    ],
+    "speedErrors": [
+      0.003426668773115482
+    ],
+    "before": {
+      "averageDistance": 334.88096925302364,
+      "minDistance": 6.426050112702727,
+      "p05Nearest": 28.63272518654748,
+      "avgCoverage": 0.4167311668782863,
+      "nearestDistractor": 107.48495651197685,
+      "targetClosePairs": 0.040873015873015874,
+      "quadrantShares": [
+        0.2492063492063492,
+        0.3304563492063492,
+        0.20535714285714285,
+        0.21498015873015874
+      ],
+      "dominantHalf": 0.5796626984126985,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0.14999999999999858,
+            "ratio": 0.0035714285714285375,
+            "longest": 0.14999999999999858,
+            "intervals": [
+              [
+                29.5,
+                29.65
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 6.833333333333329,
+            "ratio": 0.1626984126984126,
+            "longest": 5.633333333333333,
+            "intervals": [
+              [
+                21.266666666666666,
+                26.9
+              ],
+              [
+                28.25,
+                29.45
+              ]
+            ]
+          },
+          "triple": {
+            "total": 1.3166666666666664,
+            "ratio": 0.03134920634920634,
+            "longest": 1.3166666666666664,
+            "intervals": [
+              [
+                23.15,
+                24.466666666666665
+              ]
+            ]
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 317.5489520613343,
+      "minDistance": 11.570708559769692,
+      "p05Nearest": 33.0308940754733,
+      "avgCoverage": 0.4097381275305672,
+      "nearestDistractor": 103.74658855563322,
+      "targetClosePairs": 0.019444444444444445,
+      "quadrantShares": [
+        0.36200396825396824,
+        0.26587301587301587,
+        0.20535714285714285,
+        0.166765873015873
+      ],
+      "dominantHalf": 0.6278769841269841,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0.14999999999999858,
+            "ratio": 0.0035714285714285375,
+            "longest": 0.14999999999999858,
+            "intervals": [
+              [
+                29.5,
+                29.65
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 3.8499999999999943,
+            "ratio": 0.09166666666666654,
+            "longest": 1.3333333333333333,
+            "intervals": [
+              [
+                0,
+                1.3333333333333333
+              ],
+              [
+                23.15,
+                24.466666666666665
+              ],
+              [
+                28.25,
+                29.45
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [
+      "G2 警戒区附近多目标聚集"
+    ],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 15.9,
+          "exitedAtSeconds": 19.116666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666667,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 21.766666666666666,
+          "exitedAtSeconds": 24.616666666666667,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.6499999999999986
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.85,
+          "exitedAtSeconds": 30.733333333333334,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.2333333333333343
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33,
+          "exitedAtSeconds": 35.85,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.2666666666666657
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.75,
+          "exitedAtSeconds": 41.766666666666666,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": 2.8999999999999986
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 15.899933823528645,
+          "end": 19.10006645126039
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.751400394636384,
+          "end": 24.615266264400944
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.841282824179146,
+          "end": 30.725384017577856
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 32.98473372796972,
+          "end": 35.84859959773428
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 38.73694136034055,
+          "end": 41.76305863128802
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.01702576311908,
+      "meanSpeed": 25.7066280112225,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 4.525573085278111,
+      "minimumGapSeconds": 2.2666666666666657,
+      "minimumContinuousGapSeconds": 2.259349710391863,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G08-A",
+    "strategy": "dual",
+    "load": "high",
+    "hash": "fnv1a32:4dd2ffc1",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 289.99433841317614,
+      "minDistance": 16.580921735617522,
+      "p05Nearest": 57.89057252670343,
+      "avgCoverage": 0.3515128297228559,
+      "nearestDistractor": 122.96197833507844,
+      "targetClosePairs": 0.015476190476190477,
+      "quadrantShares": [
+        0.2074404761904762,
+        0.4003968253968254,
+        0.0933531746031746,
+        0.2988095238095238
+      ],
+      "dominantHalf": 0.6992063492063492,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 2.0666666666666664,
+            "ratio": 0.0492063492063492,
+            "longest": 1.9333333333333336,
+            "intervals": [
+              [
+                2.9833333333333334,
+                4.916666666666667
+              ],
+              [
+                23.166666666666668,
+                23.3
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 289.99433841317614,
+      "minDistance": 16.580921735617522,
+      "p05Nearest": 57.89057252670343,
+      "avgCoverage": 0.3515128297228559,
+      "nearestDistractor": 122.96197833507844,
+      "targetClosePairs": 0.015476190476190477,
+      "quadrantShares": [
+        0.2074404761904762,
+        0.4003968253968254,
+        0.0933531746031746,
+        0.2988095238095238
+      ],
+      "dominantHalf": 0.6992063492063492,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 2.0666666666666664,
+            "ratio": 0.0492063492063492,
+            "longest": 1.9333333333333336,
+            "intervals": [
+              [
+                2.9833333333333334,
+                4.916666666666667
+              ],
+              [
+                23.166666666666668,
+                23.3
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 15.9,
+          "exitedAtSeconds": 18.95,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999999,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.716666666666665,
+          "exitedAtSeconds": 24.6,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8833333333333364,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.7666666666666657
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.866666666666667,
+          "exitedAtSeconds": 30.716666666666665,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.849999999999998,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.2666666666666657
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.03333333333333,
+          "exitedAtSeconds": 35.916666666666664,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.9,
+          "exitedAtSeconds": 41.78333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.9833333333333343
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "start": 15.898552548591164,
+          "end": 18.934780799137485
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.70183217035577,
+          "end": 24.598167824631382
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 27.851400394636382,
+          "end": 30.715266264400945
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.02461613358808,
+          "end": 35.90871732698637
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.896016236652486,
+          "end": 41.77065041216442
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.66517086559054,
+      "meanSpeed": 25.817518715264136,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.651348910434608,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.3093498691871375,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    }
+  },
+  {
+    "scene": "G08-B",
+    "strategy": "dual",
+    "load": "high",
+    "hash": "fnv1a32:167736b1",
+    "changed": [],
+    "speedErrors": [],
+    "before": {
+      "averageDistance": 303.8077588304384,
+      "minDistance": 13.794233792292925,
+      "p05Nearest": 57.66699748709366,
+      "avgCoverage": 0.32305223643525566,
+      "nearestDistractor": 109.42802306521041,
+      "targetClosePairs": 0.01746031746031746,
+      "quadrantShares": [
+        0.2314484126984127,
+        0.3923611111111111,
+        0.08452380952380953,
+        0.2916666666666667
+      ],
+      "dominantHalf": 0.6840277777777778,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 2.6333333333333258,
+            "ratio": 0.06269841269841252,
+            "longest": 2.0166666666666657,
+            "intervals": [
+              [
+                16.733333333333334,
+                17.2
+              ],
+              [
+                22.866666666666667,
+                23.016666666666666
+              ],
+              [
+                32,
+                34.016666666666666
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "after": {
+      "averageDistance": 303.8077588304384,
+      "minDistance": 13.794233792292925,
+      "p05Nearest": 57.66699748709366,
+      "avgCoverage": 0.32305223643525566,
+      "nearestDistractor": 109.42802306521041,
+      "targetClosePairs": 0.01746031746031746,
+      "quadrantShares": [
+        0.2314484126984127,
+        0.3923611111111111,
+        0.08452380952380953,
+        0.2916666666666667
+      ],
+      "dominantHalf": 0.6840277777777778,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 2.6333333333333258,
+            "ratio": 0.06269841269841252,
+            "longest": 2.0166666666666657,
+            "intervals": [
+              [
+                16.733333333333334,
+                17.2
+              ],
+              [
+                22.866666666666667,
+                23.016666666666666
+              ],
+              [
+                32,
+                34.016666666666666
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "beforeIssues": [],
+    "issues": [],
+    "errors": [],
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 16.116666666666667,
+          "exitedAtSeconds": 19.166666666666668,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.466666666666665,
+          "exitedAtSeconds": 24.316666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.299999999999997
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.566666666666666,
+          "exitedAtSeconds": 30.45,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.25
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.25,
+          "exitedAtSeconds": 36.13333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.8000000000000007
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.63333333333333,
+          "exitedAtSeconds": 41.516666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.5
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "start": 16.100643751718582,
+          "end": 19.16602289096266
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.45207158744118,
+          "end": 24.314595330873466
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 27.55183217536862,
+          "end": 30.448167829644227
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.24938479976281,
+          "end": 36.11728212266782
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.618498873909445,
+          "end": 41.51483452818456
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.08627125195651,
+      "meanSpeed": 25.433281699255865,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.7602019079796456,
+      "minimumGapSeconds": 2.299999999999997,
+      "minimumContinuousGapSeconds": 2.2860486964785167,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    }
+  }
+]

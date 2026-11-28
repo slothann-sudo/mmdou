@@ -47,6 +47,8 @@ export const dualAnchorConditions = definitions.map(([id, label, supportStrategy
 }))
 
 export type DualAnchorConditionId = typeof dualAnchorConditions[number]['id']
+export const dualAnchorBOrder = ['G03', 'G06', 'G08', 'G01', 'G07', 'G04', 'G02', 'G05'] as const satisfies readonly DualAnchorConditionId[]
+
 export function dualAnchorCondition(id: string | null | undefined) {
   return dualAnchorConditions.find(condition => condition.id === id) ?? null
 }

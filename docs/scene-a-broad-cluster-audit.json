@@ -1,0 +1,2323 @@
+{
+  "G04": {
+    "before": {
+      "episodes": [],
+      "allCoverage": 0.7486269304373512,
+      "outsideLongest": {
+        "kind": "outside",
+        "zone": "其他区域",
+        "balls": [
+          1,
+          2,
+          3
+        ],
+        "targets": [
+          3
+        ],
+        "first": 1597,
+        "start": 29.616666666666667,
+        "end": 30.216666666666665,
+        "duration": 0.6
+      },
+      "zoneDensity": [
+        {
+          "zone": "G1",
+          "mean": 1.1991273304244348,
+          "max": 4
+        },
+        {
+          "zone": "G2",
+          "mean": 0.3324077746925823,
+          "max": 3
+        },
+        {
+          "zone": "G3",
+          "mean": 0.5878619595398651,
+          "max": 3
+        }
+      ]
+    },
+    "after": {
+      "episodes": [],
+      "allCoverage": 0.7480915778600664,
+      "outsideLongest": null,
+      "zoneDensity": [
+        {
+          "zone": "G1",
+          "mean": 1.0737802459341532,
+          "max": 3
+        },
+        {
+          "zone": "G2",
+          "mean": 0.25228084093613645,
+          "max": 2
+        },
+        {
+          "zone": "G3",
+          "mean": 0.6013486711622372,
+          "max": 3
+        }
+      ]
+    },
+    "changed": [
+      {
+        "ball": 1,
+        "target": false,
+        "firstChange": 27.016666666666666,
+        "maxSpeedDelta": 0.0020100051173910227,
+        "maxTurn": 0.03212197214251655
+      },
+      {
+        "ball": 2,
+        "target": false,
+        "firstChange": 26.416666666666668,
+        "maxSpeedDelta": 0.001863100765424619,
+        "maxTurn": 0.032127486472494304
+      },
+      {
+        "ball": 6,
+        "target": true,
+        "firstChange": 38.21666666666667,
+        "maxSpeedDelta": 0.0012834420264762336,
+        "maxTurn": 0.032017251629861083
+      },
+      {
+        "ball": 9,
+        "target": true,
+        "firstChange": 36.71666666666667,
+        "maxSpeedDelta": 0.0035438801617337923,
+        "maxTurn": 0.016011050965764703
+      }
+    ],
+    "dispersionBefore": {
+      "averageDistance": 305.16927700445353,
+      "minDistance": 110.66061156159806,
+      "p05Nearest": 118.26628324600506,
+      "avgCoverage": 0.38122827477424986,
+      "nearestDistractor": 138.0707849548783,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.4220238095238095,
+        0.14057539682539683,
+        0.3599206349206349,
+        0.07748015873015873
+      ],
+      "dominantHalf": 0.7819444444444444,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 3.0500000000000007,
+            "ratio": 0.07261904761904764,
+            "longest": 3.0500000000000007,
+            "intervals": [
+              [
+                20.15,
+                23.2
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "dispersionAfter": {
+      "averageDistance": 306.20042886417883,
+      "minDistance": 110.66061156159806,
+      "p05Nearest": 118.26628324600506,
+      "avgCoverage": 0.3824006868635887,
+      "nearestDistractor": 137.7061125667784,
+      "targetClosePairs": 0,
+      "quadrantShares": [
+        0.4220238095238095,
+        0.14057539682539683,
+        0.3599206349206349,
+        0.07748015873015873
+      ],
+      "dominantHalf": 0.7819444444444444,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 3.0500000000000007,
+            "ratio": 0.07261904761904764,
+            "longest": 3.0500000000000007,
+            "intervals": [
+              [
+                20.15,
+                23.2
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 15.783333333333333,
+          "exitedAtSeconds": 18.96666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333353,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 21.35,
+          "exitedAtSeconds": 24.5,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.383333333333333
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 27.366666666666667,
+          "exitedAtSeconds": 30.383333333333333,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": 2.866666666666667
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 32.766666666666666,
+          "exitedAtSeconds": 35.983333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.383333333333333
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.65,
+          "exitedAtSeconds": 41.5,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.6666666666666643
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "start": 15.781860561011245,
+          "end": 18.951472514253762
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "start": 21.334025185012212,
+          "end": 24.499308437434323
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 27.360075407499373,
+          "end": 30.37325792583396
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 32.76660049019531,
+          "end": 35.966733117927056
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.63540466912654,
+          "end": 41.49792841255883
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.21651091633724,
+      "meanSpeed": 26.147075124337317,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.1781783041490357,
+      "minimumGapSeconds": 2.383333333333333,
+      "minimumContinuousGapSeconds": 2.38255267075845,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "errors": [],
+    "clustersBefore": [
+      {
+        "key": "场地宽范围/0/2/7",
+        "zone": "场地宽范围",
+        "ids": [
+          0,
+          2,
+          7
+        ],
+        "minimum": 3,
+        "start": 1468,
+        "end": 1654
+      },
+      {
+        "key": "G1 接续",
+        "zone": "G1 接续",
+        "ids": [
+          1,
+          6,
+          5,
+          7
+        ],
+        "minimum": 4,
+        "start": 2125,
+        "end": 2441
+      },
+      {
+        "key": "G2 外围/4/8",
+        "zone": "G2 外围",
+        "ids": [
+          4,
+          8
+        ],
+        "minimum": 3,
+        "start": 2141,
+        "end": 2358
+      },
+      {
+        "key": "G1 外围/5/7",
+        "zone": "G1 外围",
+        "ids": [
+          5,
+          7
+        ],
+        "minimum": 3,
+        "start": 2217,
+        "end": 2441
+      }
+    ],
+    "clustersAfter": [],
+    "viewports": [
+      {
+        "width": 560,
+        "height": 390,
+        "before": [
+          {
+            "key": "场地宽范围/0/1/6",
+            "zone": "场地宽范围",
+            "ids": [
+              0,
+              1,
+              6
+            ],
+            "minimum": 3,
+            "start": 1423,
+            "end": 1631
+          },
+          {
+            "key": "场地/0/1/6",
+            "zone": "场地",
+            "ids": [
+              0,
+              1,
+              6
+            ],
+            "minimum": 2.4,
+            "start": 1434,
+            "end": 1616
+          },
+          {
+            "key": "G1 接续",
+            "zone": "G1 接续",
+            "ids": [
+              1,
+              6,
+              5,
+              7
+            ],
+            "minimum": 4,
+            "start": 2129,
+            "end": 2404
+          }
+        ],
+        "after": []
+      },
+      {
+        "width": 1037,
+        "height": 762,
+        "before": [
+          {
+            "key": "场地宽范围/0/1/6",
+            "zone": "场地宽范围",
+            "ids": [
+              0,
+              1,
+              6
+            ],
+            "minimum": 3,
+            "start": 1419,
+            "end": 1635
+          },
+          {
+            "key": "场地/0/1/6",
+            "zone": "场地",
+            "ids": [
+              0,
+              1,
+              6
+            ],
+            "minimum": 2.4,
+            "start": 1430,
+            "end": 1620
+          }
+        ],
+        "after": []
+      }
+    ]
+  },
+  "G05": {
+    "before": {
+      "episodes": [],
+      "allCoverage": 0.6946965708240794,
+      "outsideLongest": {
+        "kind": "outside",
+        "zone": "其他区域",
+        "balls": [
+          1,
+          6,
+          10
+        ],
+        "targets": [
+          1
+        ],
+        "first": 1978,
+        "start": 35.96666666666667,
+        "end": 38.3,
+        "duration": 2.3333333333333335
+      },
+      "zoneDensity": [
+        {
+          "zone": "G1",
+          "mean": 1.0618802062673542,
+          "max": 3
+        },
+        {
+          "zone": "G2",
+          "mean": 0.9055930186433955,
+          "max": 3
+        },
+        {
+          "zone": "G3",
+          "mean": 0.5680285600952003,
+          "max": 2
+        }
+      ]
+    },
+    "after": {
+      "episodes": [],
+      "allCoverage": 0.70389428758394,
+      "outsideLongest": null,
+      "zoneDensity": [
+        {
+          "zone": "G1",
+          "mean": 1.025386751289171,
+          "max": 3
+        },
+        {
+          "zone": "G2",
+          "mean": 0.9440698135660452,
+          "max": 2
+        },
+        {
+          "zone": "G3",
+          "mean": 0.5386751289170963,
+          "max": 2
+        }
+      ]
+    },
+    "changed": [
+      {
+        "ball": 2,
+        "target": false,
+        "firstChange": 3.7666666666666666,
+        "maxSpeedDelta": 0.0019051459413121918,
+        "maxTurn": 0.03218660166526278
+      },
+      {
+        "ball": 3,
+        "target": false,
+        "firstChange": 24.616666666666667,
+        "maxSpeedDelta": 0.003527445472391033,
+        "maxTurn": 0.032143503377776494
+      },
+      {
+        "ball": 5,
+        "target": true,
+        "firstChange": 30.516666666666666,
+        "maxSpeedDelta": 0.0031832388378627563,
+        "maxTurn": 0.03202077389068215
+      },
+      {
+        "ball": 6,
+        "target": false,
+        "firstChange": 27.016666666666666,
+        "maxSpeedDelta": 0.0034387881273789667,
+        "maxTurn": 0.032171165752757254
+      },
+      {
+        "ball": 10,
+        "target": false,
+        "firstChange": 35.71666666666667,
+        "maxSpeedDelta": 0.003260615979223669,
+        "maxTurn": 0.03205968275233584
+      }
+    ],
+    "dispersionBefore": {
+      "averageDistance": 287.2978097709173,
+      "minDistance": 2.7079762638147256,
+      "p05Nearest": 36.260895177607715,
+      "avgCoverage": 0.3617281201779339,
+      "nearestDistractor": 127.5989503029973,
+      "targetClosePairs": 0.021031746031746033,
+      "quadrantShares": [
+        0.43432539682539684,
+        0.19553571428571428,
+        0.35535714285714287,
+        0.014781746031746031
+      ],
+      "dominantHalf": 0.7896825396825398,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 1.7833333333333332,
+          "ratio": 0.042460317460317455,
+          "longest": 1.7833333333333332,
+          "intervals": [
+            [
+              15.85,
+              17.633333333333333
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 4.283333333333331,
+            "ratio": 0.10198412698412694,
+            "longest": 2.2666666666666693,
+            "intervals": [
+              [
+                17.3,
+                18.716666666666665
+              ],
+              [
+                22.8,
+                23.4
+              ],
+              [
+                27.15,
+                29.416666666666668
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "dispersionAfter": {
+      "averageDistance": 289.14640950778676,
+      "minDistance": 2.7079762638147256,
+      "p05Nearest": 36.260895177607715,
+      "avgCoverage": 0.36759335272694155,
+      "nearestDistractor": 130.2517459906469,
+      "targetClosePairs": 0.021031746031746033,
+      "quadrantShares": [
+        0.43561507936507937,
+        0.19424603174603175,
+        0.35535714285714287,
+        0.014781746031746031
+      ],
+      "dominantHalf": 0.7909722222222222,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 1.7833333333333332,
+          "ratio": 0.042460317460317455,
+          "longest": 1.7833333333333332,
+          "intervals": [
+            [
+              15.85,
+              17.633333333333333
+            ]
+          ]
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 4.283333333333331,
+            "ratio": 0.10198412698412694,
+            "longest": 2.2666666666666693,
+            "intervals": [
+              [
+                17.3,
+                18.716666666666665
+              ],
+              [
+                22.8,
+                23.4
+              ],
+              [
+                27.15,
+                29.416666666666668
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.983333333333333,
+          "exitedAtSeconds": 19.033333333333335,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000025,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 21.5,
+          "exitedAtSeconds": 24.716666666666665,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.466666666666665
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.5,
+          "exitedAtSeconds": 30.716666666666665,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.783333333333335
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 33.03333333333333,
+          "exitedAtSeconds": 36.25,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 38.81666666666667,
+          "exitedAtSeconds": 41.96666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.56666666666667
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 15.98188586752918,
+          "end": 19.018114118075502
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 21.499933823528643,
+          "end": 24.70006645126039
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "start": 27.491863837534343,
+          "end": 30.708136294221926
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "start": 33.0251970289039,
+          "end": 36.24146948559166
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 38.80141264367816,
+          "end": 41.96525428599343
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.78690531998869,
+      "meanSpeed": 25.918155278032035,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.210996677204724,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.31706073468197,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "errors": [],
+    "clustersBefore": [
+      {
+        "key": "场地宽范围/1/3/4",
+        "zone": "场地宽范围",
+        "ids": [
+          1,
+          3,
+          4
+        ],
+        "minimum": 3,
+        "start": 270,
+        "end": 473
+      },
+      {
+        "key": "场地/1/3/4",
+        "zone": "场地",
+        "ids": [
+          1,
+          3,
+          4
+        ],
+        "minimum": 2.4,
+        "start": 283,
+        "end": 464
+      },
+      {
+        "key": "G2 外围/0/2",
+        "zone": "G2 外围",
+        "ids": [
+          0,
+          2
+        ],
+        "minimum": 3,
+        "start": 1414,
+        "end": 1620
+      },
+      {
+        "key": "场地宽范围/0/2/5",
+        "zone": "场地宽范围",
+        "ids": [
+          0,
+          2,
+          5
+        ],
+        "minimum": 3,
+        "start": 1469,
+        "end": 1685
+      },
+      {
+        "key": "场地/0/2/5",
+        "zone": "场地",
+        "ids": [
+          0,
+          2,
+          5
+        ],
+        "minimum": 2.4,
+        "start": 1500,
+        "end": 1675
+      },
+      {
+        "key": "G1 接续",
+        "zone": "G1 接续",
+        "ids": [
+          3,
+          8,
+          4
+        ],
+        "minimum": 4,
+        "start": 1678,
+        "end": 2002
+      },
+      {
+        "key": "G1/3/4",
+        "zone": "G1",
+        "ids": [
+          3,
+          4
+        ],
+        "minimum": 2.5,
+        "start": 1767,
+        "end": 1966
+      },
+      {
+        "key": "G1 外围/3/4",
+        "zone": "G1 外围",
+        "ids": [
+          3,
+          4
+        ],
+        "minimum": 3,
+        "start": 1767,
+        "end": 2002
+      },
+      {
+        "key": "场地宽范围/0/5/9",
+        "zone": "场地宽范围",
+        "ids": [
+          0,
+          5,
+          9
+        ],
+        "minimum": 3,
+        "start": 1917,
+        "end": 2169
+      },
+      {
+        "key": "场地/0/5/9",
+        "zone": "场地",
+        "ids": [
+          0,
+          5,
+          9
+        ],
+        "minimum": 2.4,
+        "start": 1930,
+        "end": 2157
+      }
+    ],
+    "clustersAfter": [],
+    "viewports": [
+      {
+        "width": 560,
+        "height": 390,
+        "before": [
+          {
+            "key": "场地宽范围/1/3/4",
+            "zone": "场地宽范围",
+            "ids": [
+              1,
+              3,
+              4
+            ],
+            "minimum": 3,
+            "start": 291,
+            "end": 493
+          },
+          {
+            "key": "场地/1/3/4",
+            "zone": "场地",
+            "ids": [
+              1,
+              3,
+              4
+            ],
+            "minimum": 2.4,
+            "start": 305,
+            "end": 482
+          },
+          {
+            "key": "场地宽范围/0/2/5",
+            "zone": "场地宽范围",
+            "ids": [
+              0,
+              2,
+              5
+            ],
+            "minimum": 3,
+            "start": 1420,
+            "end": 1706
+          },
+          {
+            "key": "G2 外围/0/2",
+            "zone": "G2 外围",
+            "ids": [
+              0,
+              2
+            ],
+            "minimum": 3,
+            "start": 1436,
+            "end": 1617
+          },
+          {
+            "key": "场地/0/2/5",
+            "zone": "场地",
+            "ids": [
+              0,
+              2,
+              5
+            ],
+            "minimum": 2.4,
+            "start": 1441,
+            "end": 1694
+          },
+          {
+            "key": "G1/3/4",
+            "zone": "G1",
+            "ids": [
+              3,
+              4
+            ],
+            "minimum": 2.5,
+            "start": 1808,
+            "end": 1965
+          },
+          {
+            "key": "G1 外围/3/4",
+            "zone": "G1 外围",
+            "ids": [
+              3,
+              4
+            ],
+            "minimum": 3,
+            "start": 1808,
+            "end": 2006
+          },
+          {
+            "key": "场地宽范围/0/5/9",
+            "zone": "场地宽范围",
+            "ids": [
+              0,
+              5,
+              9
+            ],
+            "minimum": 3,
+            "start": 1915,
+            "end": 2150
+          },
+          {
+            "key": "场地/0/5/9",
+            "zone": "场地",
+            "ids": [
+              0,
+              5,
+              9
+            ],
+            "minimum": 2.4,
+            "start": 1927,
+            "end": 2140
+          }
+        ],
+        "after": []
+      },
+      {
+        "width": 1037,
+        "height": 762,
+        "before": [
+          {
+            "key": "场地宽范围/1/3/4",
+            "zone": "场地宽范围",
+            "ids": [
+              1,
+              3,
+              4
+            ],
+            "minimum": 3,
+            "start": 296,
+            "end": 497
+          },
+          {
+            "key": "场地/1/3/4",
+            "zone": "场地",
+            "ids": [
+              1,
+              3,
+              4
+            ],
+            "minimum": 2.4,
+            "start": 310,
+            "end": 485
+          },
+          {
+            "key": "场地宽范围/0/2/5",
+            "zone": "场地宽范围",
+            "ids": [
+              0,
+              2,
+              5
+            ],
+            "minimum": 3,
+            "start": 1416,
+            "end": 1710
+          },
+          {
+            "key": "场地/0/2/5",
+            "zone": "场地",
+            "ids": [
+              0,
+              2,
+              5
+            ],
+            "minimum": 2.4,
+            "start": 1435,
+            "end": 1697
+          },
+          {
+            "key": "G1 外围/3/4",
+            "zone": "G1 外围",
+            "ids": [
+              3,
+              4
+            ],
+            "minimum": 3,
+            "start": 1815,
+            "end": 2006
+          },
+          {
+            "key": "场地宽范围/0/5/9",
+            "zone": "场地宽范围",
+            "ids": [
+              0,
+              5,
+              9
+            ],
+            "minimum": 3,
+            "start": 1915,
+            "end": 2146
+          },
+          {
+            "key": "场地/0/5/9",
+            "zone": "场地",
+            "ids": [
+              0,
+              5,
+              9
+            ],
+            "minimum": 2.4,
+            "start": 1927,
+            "end": 2136
+          }
+        ],
+        "after": []
+      }
+    ]
+  },
+  "G08": {
+    "before": {
+      "episodes": [],
+      "allCoverage": 0.6767043855629133,
+      "outsideLongest": {
+        "kind": "outside",
+        "zone": "其他区域",
+        "balls": [
+          3,
+          4,
+          9
+        ],
+        "targets": [
+          9
+        ],
+        "first": 1956,
+        "start": 35.6,
+        "end": 37.9,
+        "duration": 2.3
+      },
+      "zoneDensity": [
+        {
+          "zone": "G1",
+          "mean": 0.47758825862752874,
+          "max": 1
+        },
+        {
+          "zone": "G2",
+          "mean": 1.5767552558508529,
+          "max": 3
+        },
+        {
+          "zone": "G3",
+          "mean": 0.5914319714399048,
+          "max": 3
+        }
+      ]
+    },
+    "after": {
+      "episodes": [],
+      "allCoverage": 0.6793267588973193,
+      "outsideLongest": null,
+      "zoneDensity": [
+        {
+          "zone": "G1",
+          "mean": 0.47758825862752874,
+          "max": 1
+        },
+        {
+          "zone": "G2",
+          "mean": 1.1114637048790164,
+          "max": 2
+        },
+        {
+          "zone": "G3",
+          "mean": 0.5374851249504164,
+          "max": 2
+        }
+      ]
+    },
+    "changed": [
+      {
+        "ball": 2,
+        "target": false,
+        "firstChange": 4.716666666666667,
+        "maxSpeedDelta": 0.003168511275706276,
+        "maxTurn": 0.03225869029752568
+      },
+      {
+        "ball": 4,
+        "target": false,
+        "firstChange": 25.866666666666667,
+        "maxSpeedDelta": 0.00357915665776809,
+        "maxTurn": 0.03203664243293941
+      },
+      {
+        "ball": 5,
+        "target": false,
+        "firstChange": 3,
+        "maxSpeedDelta": 0.0031504505762103285,
+        "maxTurn": 0.03219532196737829
+      },
+      {
+        "ball": 6,
+        "target": false,
+        "firstChange": 14.616666666666667,
+        "maxSpeedDelta": 0.005662160053038212,
+        "maxTurn": 0.03218353883919978
+      },
+      {
+        "ball": 9,
+        "target": true,
+        "firstChange": 32.1,
+        "maxSpeedDelta": 0.0032186731980421435,
+        "maxTurn": 0.03219063216302721
+      },
+      {
+        "ball": 10,
+        "target": true,
+        "firstChange": 12.916666666666666,
+        "maxSpeedDelta": 0.0061051820228774645,
+        "maxTurn": 0.03228952558603159
+      }
+    ],
+    "dispersionBefore": {
+      "averageDistance": 289.99433841317614,
+      "minDistance": 16.580921735617522,
+      "p05Nearest": 57.89057252670343,
+      "avgCoverage": 0.3515128297228559,
+      "nearestDistractor": 122.94560687652898,
+      "targetClosePairs": 0.015476190476190477,
+      "quadrantShares": [
+        0.2074404761904762,
+        0.4003968253968254,
+        0.0933531746031746,
+        0.2988095238095238
+      ],
+      "dominantHalf": 0.6992063492063492,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 2.0666666666666664,
+            "ratio": 0.0492063492063492,
+            "longest": 1.9333333333333336,
+            "intervals": [
+              [
+                2.9833333333333334,
+                4.916666666666667
+              ],
+              [
+                23.166666666666668,
+                23.3
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "dispersionAfter": {
+      "averageDistance": 286.4993094729352,
+      "minDistance": 16.580921735617522,
+      "p05Nearest": 57.89057252670343,
+      "avgCoverage": 0.35092227429036793,
+      "nearestDistractor": 123.44112598525396,
+      "targetClosePairs": 0.015476190476190477,
+      "quadrantShares": [
+        0.2261904761904762,
+        0.38115079365079363,
+        0.0933531746031746,
+        0.29930555555555555
+      ],
+      "dominantHalf": 0.6804563492063491,
+      "packed": {
+        "total": 0,
+        "ratio": 0,
+        "longest": 0,
+        "intervals": []
+      },
+      "corners": [
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        },
+        {
+          "total": 0,
+          "ratio": 0,
+          "longest": 0,
+          "intervals": []
+        }
+      ],
+      "zones": [
+        {
+          "id": "G1",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G2",
+          "pair": {
+            "total": 2.0666666666666664,
+            "ratio": 0.0492063492063492,
+            "longest": 1.9333333333333336,
+            "intervals": [
+              [
+                2.9833333333333334,
+                4.916666666666667
+              ],
+              [
+                23.166666666666668,
+                23.3
+              ]
+            ]
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        },
+        {
+          "id": "G3",
+          "pair": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          },
+          "triple": {
+            "total": 0,
+            "ratio": 0,
+            "longest": 0,
+            "intervals": []
+          }
+        }
+      ]
+    },
+    "guard": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 15.9,
+          "exitedAtSeconds": 18.95,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999999,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.716666666666665,
+          "exitedAtSeconds": 24.6,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8833333333333364,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.7666666666666657
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.866666666666667,
+          "exitedAtSeconds": 30.716666666666665,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.849999999999998,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.2666666666666657
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.03333333333333,
+          "exitedAtSeconds": 35.916666666666664,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.9,
+          "exitedAtSeconds": 41.78333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.9833333333333343
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "start": 15.898552548591164,
+          "end": 18.934780799137485
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.70183217035577,
+          "end": 24.598167824631382
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 27.851400394636382,
+          "end": 30.715266264400945
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.02461613358808,
+          "end": 35.90871732698637
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.896016236652486,
+          "end": 41.77065041216442
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.66517086559054,
+      "meanSpeed": 25.817518796441927,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.2446699583920218,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.3093498691871375,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "errors": [],
+    "clustersBefore": [
+      {
+        "key": "G2 外围/1/9",
+        "zone": "G2 外围",
+        "ids": [
+          1,
+          9
+        ],
+        "minimum": 3,
+        "start": 132,
+        "end": 326
+      },
+      {
+        "key": "场地宽范围/1/5/9",
+        "zone": "场地宽范围",
+        "ids": [
+          1,
+          5,
+          9
+        ],
+        "minimum": 3,
+        "start": 217,
+        "end": 470
+      },
+      {
+        "key": "场地/1/5/9",
+        "zone": "场地",
+        "ids": [
+          1,
+          5,
+          9
+        ],
+        "minimum": 2.4,
+        "start": 271,
+        "end": 458
+      },
+      {
+        "key": "G2 外围/0/5",
+        "zone": "G2 外围",
+        "ids": [
+          0,
+          5
+        ],
+        "minimum": 3,
+        "start": 724,
+        "end": 1181
+      },
+      {
+        "key": "G2 接续",
+        "zone": "G2 接续",
+        "ids": [
+          0,
+          5,
+          9
+        ],
+        "minimum": 4,
+        "start": 724,
+        "end": 1181
+      },
+      {
+        "key": "场地宽范围/1/4/9",
+        "zone": "场地宽范围",
+        "ids": [
+          1,
+          4,
+          9
+        ],
+        "minimum": 3,
+        "start": 1392,
+        "end": 1621
+      },
+      {
+        "key": "场地/3/5/6",
+        "zone": "场地",
+        "ids": [
+          3,
+          5,
+          6
+        ],
+        "minimum": 2.4,
+        "start": 1401,
+        "end": 1547
+      },
+      {
+        "key": "G3 外围/0/5",
+        "zone": "G3 外围",
+        "ids": [
+          0,
+          5
+        ],
+        "minimum": 3,
+        "start": 1773,
+        "end": 1958
+      },
+      {
+        "key": "G2 外围/2/3/8",
+        "zone": "G2 外围",
+        "ids": [
+          2,
+          3,
+          8
+        ],
+        "minimum": 2.3,
+        "start": 1798,
+        "end": 2007
+      },
+      {
+        "key": "G2 外围/3/8",
+        "zone": "G2 外围",
+        "ids": [
+          3,
+          8
+        ],
+        "minimum": 3,
+        "start": 1798,
+        "end": 2007
+      },
+      {
+        "key": "G2 接续",
+        "zone": "G2 接续",
+        "ids": [
+          3,
+          8,
+          2,
+          4,
+          5
+        ],
+        "minimum": 4,
+        "start": 1798,
+        "end": 2364
+      },
+      {
+        "key": "G2 外围/2/3",
+        "zone": "G2 外围",
+        "ids": [
+          2,
+          3
+        ],
+        "minimum": 3,
+        "start": 1826,
+        "end": 2007
+      },
+      {
+        "key": "G2 外围/2/8",
+        "zone": "G2 外围",
+        "ids": [
+          2,
+          8
+        ],
+        "minimum": 3,
+        "start": 1830,
+        "end": 2143
+      },
+      {
+        "key": "场地宽范围/2/3/8",
+        "zone": "场地宽范围",
+        "ids": [
+          2,
+          3,
+          8
+        ],
+        "minimum": 3,
+        "start": 1841,
+        "end": 2143
+      },
+      {
+        "key": "G2/2/8",
+        "zone": "G2",
+        "ids": [
+          2,
+          8
+        ],
+        "minimum": 2.5,
+        "start": 1849,
+        "end": 2079
+      },
+      {
+        "key": "场地/2/3/8",
+        "zone": "场地",
+        "ids": [
+          2,
+          3,
+          8
+        ],
+        "minimum": 2.4,
+        "start": 1862,
+        "end": 2133
+      },
+      {
+        "key": "G2 外围/4/5",
+        "zone": "G2 外围",
+        "ids": [
+          4,
+          5
+        ],
+        "minimum": 3,
+        "start": 2085,
+        "end": 2364
+      },
+      {
+        "key": "G2/4/5",
+        "zone": "G2",
+        "ids": [
+          4,
+          5
+        ],
+        "minimum": 2.5,
+        "start": 2107,
+        "end": 2364
+      },
+      {
+        "key": "场地宽范围/5/7/9",
+        "zone": "场地宽范围",
+        "ids": [
+          5,
+          7,
+          9
+        ],
+        "minimum": 3,
+        "start": 2274,
+        "end": 2497
+      }
+    ],
+    "clustersAfter": [],
+    "viewports": [
+      {
+        "width": 560,
+        "height": 390,
+        "before": [
+          {
+            "key": "G2 外围/1/9",
+            "zone": "G2 外围",
+            "ids": [
+              1,
+              9
+            ],
+            "minimum": 3,
+            "start": 130,
+            "end": 350
+          },
+          {
+            "key": "G2/1/9",
+            "zone": "G2",
+            "ids": [
+              1,
+              9
+            ],
+            "minimum": 2.5,
+            "start": 159,
+            "end": 316
+          },
+          {
+            "key": "场地宽范围/1/5/9",
+            "zone": "场地宽范围",
+            "ids": [
+              1,
+              5,
+              9
+            ],
+            "minimum": 3,
+            "start": 225,
+            "end": 469
+          },
+          {
+            "key": "场地/1/5/9",
+            "zone": "场地",
+            "ids": [
+              1,
+              5,
+              9
+            ],
+            "minimum": 2.4,
+            "start": 273,
+            "end": 454
+          },
+          {
+            "key": "G2 接续",
+            "zone": "G2 接续",
+            "ids": [
+              0,
+              5,
+              4
+            ],
+            "minimum": 4,
+            "start": 1010,
+            "end": 1338
+          },
+          {
+            "key": "场地/3/5/6",
+            "zone": "场地",
+            "ids": [
+              3,
+              5,
+              6
+            ],
+            "minimum": 2.4,
+            "start": 1382,
+            "end": 1530
+          },
+          {
+            "key": "场地宽范围/1/4/9",
+            "zone": "场地宽范围",
+            "ids": [
+              1,
+              4,
+              9
+            ],
+            "minimum": 3,
+            "start": 1406,
+            "end": 1610
+          },
+          {
+            "key": "场地/1/4/9",
+            "zone": "场地",
+            "ids": [
+              1,
+              4,
+              9
+            ],
+            "minimum": 2.4,
+            "start": 1415,
+            "end": 1601
+          },
+          {
+            "key": "G2 接续",
+            "zone": "G2 接续",
+            "ids": [
+              2,
+              3,
+              8,
+              4,
+              5
+            ],
+            "minimum": 4,
+            "start": 1833,
+            "end": 2334
+          },
+          {
+            "key": "G2 外围/2/3/8",
+            "zone": "G2 外围",
+            "ids": [
+              2,
+              3,
+              8
+            ],
+            "minimum": 2.3,
+            "start": 1835,
+            "end": 1975
+          },
+          {
+            "key": "G2 外围/2/8",
+            "zone": "G2 外围",
+            "ids": [
+              2,
+              8
+            ],
+            "minimum": 3,
+            "start": 1849,
+            "end": 2088
+          },
+          {
+            "key": "场地宽范围/2/3/8",
+            "zone": "场地宽范围",
+            "ids": [
+              2,
+              3,
+              8
+            ],
+            "minimum": 3,
+            "start": 1856,
+            "end": 2158
+          },
+          {
+            "key": "G2/2/8",
+            "zone": "G2",
+            "ids": [
+              2,
+              8
+            ],
+            "minimum": 2.5,
+            "start": 1860,
+            "end": 2064
+          },
+          {
+            "key": "场地/2/3/8",
+            "zone": "场地",
+            "ids": [
+              2,
+              3,
+              8
+            ],
+            "minimum": 2.4,
+            "start": 1865,
+            "end": 2145
+          },
+          {
+            "key": "G2 外围/4/5",
+            "zone": "G2 外围",
+            "ids": [
+              4,
+              5
+            ],
+            "minimum": 3,
+            "start": 2075,
+            "end": 2334
+          },
+          {
+            "key": "G2/4/5",
+            "zone": "G2",
+            "ids": [
+              4,
+              5
+            ],
+            "minimum": 2.5,
+            "start": 2098,
+            "end": 2334
+          }
+        ],
+        "after": []
+      },
+      {
+        "width": 1037,
+        "height": 762,
+        "before": [
+          {
+            "key": "G2 外围/1/9",
+            "zone": "G2 外围",
+            "ids": [
+              1,
+              9
+            ],
+            "minimum": 3,
+            "start": 131,
+            "end": 355
+          },
+          {
+            "key": "G2/1/9",
+            "zone": "G2",
+            "ids": [
+              1,
+              9
+            ],
+            "minimum": 2.5,
+            "start": 159,
+            "end": 320
+          },
+          {
+            "key": "场地宽范围/1/5/9",
+            "zone": "场地宽范围",
+            "ids": [
+              1,
+              5,
+              9
+            ],
+            "minimum": 3,
+            "start": 231,
+            "end": 468
+          },
+          {
+            "key": "场地/1/5/9",
+            "zone": "场地",
+            "ids": [
+              1,
+              5,
+              9
+            ],
+            "minimum": 2.4,
+            "start": 275,
+            "end": 452
+          },
+          {
+            "key": "G2 接续",
+            "zone": "G2 接续",
+            "ids": [
+              0,
+              5,
+              4
+            ],
+            "minimum": 4,
+            "start": 1014,
+            "end": 1338
+          },
+          {
+            "key": "G2/0/4",
+            "zone": "G2",
+            "ids": [
+              0,
+              4
+            ],
+            "minimum": 2.5,
+            "start": 1156,
+            "end": 1315
+          },
+          {
+            "key": "G2 外围/0/4",
+            "zone": "G2 外围",
+            "ids": [
+              0,
+              4
+            ],
+            "minimum": 3,
+            "start": 1156,
+            "end": 1338
+          },
+          {
+            "key": "场地/3/5/6",
+            "zone": "场地",
+            "ids": [
+              3,
+              5,
+              6
+            ],
+            "minimum": 2.4,
+            "start": 1379,
+            "end": 1527
+          },
+          {
+            "key": "场地宽范围/1/4/9",
+            "zone": "场地宽范围",
+            "ids": [
+              1,
+              4,
+              9
+            ],
+            "minimum": 3,
+            "start": 1409,
+            "end": 1608
+          },
+          {
+            "key": "场地/1/4/9",
+            "zone": "场地",
+            "ids": [
+              1,
+              4,
+              9
+            ],
+            "minimum": 2.4,
+            "start": 1417,
+            "end": 1599
+          },
+          {
+            "key": "G2 接续",
+            "zone": "G2 接续",
+            "ids": [
+              2,
+              3,
+              8,
+              1,
+              4,
+              5
+            ],
+            "minimum": 4,
+            "start": 1835,
+            "end": 2328
+          },
+          {
+            "key": "G2 外围/2/8",
+            "zone": "G2 外围",
+            "ids": [
+              2,
+              8
+            ],
+            "minimum": 3,
+            "start": 1852,
+            "end": 2084
+          },
+          {
+            "key": "场地宽范围/2/3/8",
+            "zone": "场地宽范围",
+            "ids": [
+              2,
+              3,
+              8
+            ],
+            "minimum": 3,
+            "start": 1859,
+            "end": 2161
+          },
+          {
+            "key": "G2/2/8",
+            "zone": "G2",
+            "ids": [
+              2,
+              8
+            ],
+            "minimum": 2.5,
+            "start": 1862,
+            "end": 2062
+          },
+          {
+            "key": "场地/2/3/8",
+            "zone": "场地",
+            "ids": [
+              2,
+              3,
+              8
+            ],
+            "minimum": 2.4,
+            "start": 1867,
+            "end": 2148
+          },
+          {
+            "key": "G2 外围/4/5",
+            "zone": "G2 外围",
+            "ids": [
+              4,
+              5
+            ],
+            "minimum": 3,
+            "start": 2073,
+            "end": 2328
+          },
+          {
+            "key": "G2/4/5",
+            "zone": "G2",
+            "ids": [
+              4,
+              5
+            ],
+            "minimum": 2.5,
+            "start": 2097,
+            "end": 2328
+          }
+        ],
+        "after": []
+      }
+    ]
+  }
+}

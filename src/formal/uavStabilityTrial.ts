@@ -65,6 +65,10 @@ export type StabilityZoneTransition = { atMs: number; from: StabilityZone; to: S
 export type StabilityBoundaryEvent = { leftGreenAtMs: number; direction: 'left' | 'right'; correctKey: StabilityKey; returnedGreenAtMs: number | null; firstCorrectKeyAtMs: number | null; reactionTimeSeconds: number | null }
 export type StabilityTrial = {
   loadLevel: StabilityLoad
+  fixedDriftScript?: boolean
+  durationSeconds?: number
+  fixedCorridorLimit?: number
+  practiceDurationSeconds?: number
   phase: 'automatic' | 'disturbance' | 'recovered'
   startedAtMs: number | null
   endedAtMs: number | null
@@ -128,7 +132,7 @@ function recordStabilityPosition(trial: StabilityTrial, atMs: number) {
       const current = trial.boundaryEvents.at(-1)
       if (current && current.returnedGreenAtMs === null) {
         current.returnedGreenAtMs = atMs
-        if (trial.loadLevel !== 'high') {
+        if (trial.loadLevel !== 'high' && !trial.fixedDriftScript) {
           const active = trial.driftWindows[trial.activeDriftWindowIndex]
           if (active) active.endSeconds = Math.min(active.endSeconds, trial.elapsedSeconds)
           trial.activeDriftWindowIndex = -1
@@ -235,7 +239,7 @@ export function resumeStabilityClock(trial: StabilityTrial, atMs: number) {
 }
 
 export function stabilityTimeDisplay(trial: StabilityTrial) {
-  const duration = UAV_STABILITY_LOW.disturbanceDurationSeconds
+  const duration = stabilityDuration(trial)
   const elapsed = Math.max(0, Math.min(duration, trial.elapsedSeconds))
   const remaining = duration - elapsed
   return {
@@ -245,11 +249,15 @@ export function stabilityTimeDisplay(trial: StabilityTrial) {
   }
 }
 
+function stabilityDuration(trial: StabilityTrial) {
+  return trial.durationSeconds ?? trial.practiceDurationSeconds ?? UAV_STABILITY_LOW.disturbanceDurationSeconds
+}
+
 // The monotonic start timestamp determines time. Frames only advance physics and refresh the UI.
-export function advanceStabilityTo(trial: StabilityTrial, atMs: number) {
+export function advanceStabilityTo(trial: StabilityTrial, atMs: number, elapsedSeconds?: number) {
   if (trial.phase !== 'disturbance' || trial.startedAtMs === null || trial.pausedAtMs !== null) return
-  const duration = UAV_STABILITY_LOW.disturbanceDurationSeconds
-  const targetElapsed = Math.max(trial.elapsedSeconds, Math.min(duration, (atMs - trial.startedAtMs - trial.pausedDurationMs) / 1000))
+  const duration = stabilityDuration(trial)
+  const targetElapsed = Math.max(trial.elapsedSeconds, Math.min(duration, elapsedSeconds ?? (atMs - trial.startedAtMs - trial.pausedDurationMs) / 1000))
   while (trial.phase === 'disturbance' && targetElapsed - trial.elapsedSeconds > 1e-9) {
     const step = Math.min(1 / 60, targetElapsed - trial.elapsedSeconds)
     const sampleAtMs = atMs - (targetElapsed - trial.elapsedSeconds - step) * 1000
@@ -282,17 +290,18 @@ export function advanceStabilityTrial(trial: StabilityTrial, dt: number, atMs: n
     return
   }
   if (trial.phase !== 'disturbance') return
-  const step = Math.min(dt, UAV_STABILITY_LOW.disturbanceDurationSeconds - trial.elapsedSeconds)
+  const duration = stabilityDuration(trial)
+  const step = Math.min(dt, duration - trial.elapsedSeconds)
   if (step <= 0) return
   let driftWindow: StabilityDriftWindow | undefined
-  if (trial.loadLevel === 'high') {
+  if (trial.loadLevel === 'high' || trial.fixedDriftScript) {
     const driftWindowIndex = trial.driftWindows.findIndex(window => trial.elapsedSeconds >= window.startSeconds && trial.elapsedSeconds < window.endSeconds)
     driftWindow = trial.driftWindows[driftWindowIndex]
     if (driftWindowIndex !== trial.activeDriftWindowIndex) {
       const previousWindow = trial.driftWindows[trial.activeDriftWindowIndex]
       if (previousWindow?.eventId !== undefined && previousWindow.endedAtMs === undefined) previousWindow.endedAtMs = atMs
       // Keep the existing high-load guard against compounding an unresolved departure.
-      if (driftWindow && Math.abs(trial.deviation) > UAV_STABILITY_LOW.safeHalfWidth && Math.sign(trial.deviation) === driftWindow.direction) {
+      if (!trial.fixedDriftScript && driftWindow && Math.abs(trial.deviation) > UAV_STABILITY_LOW.safeHalfWidth && Math.sign(trial.deviation) === driftWindow.direction) {
         driftWindow.direction = driftWindow.direction === 1 ? -1 : 1
       }
       if (driftWindow?.eventId !== undefined) driftWindow.triggeredAtMs = atMs
@@ -322,9 +331,10 @@ export function advanceStabilityTrial(trial: StabilityTrial, dt: number, atMs: n
   trial.velocity = Math.max(-maximumSpeed, Math.min(maximumSpeed, trial.velocity))
   if (driftWindow?.eventId !== undefined) driftWindow.observedPeakSpeed = Math.max(driftWindow.observedPeakSpeed ?? 0, Math.abs(trial.velocity))
   const nextDeviation = trial.deviation + trial.velocity * step
-  if (trial.enhancedRecoveryActive && trial.deviationEnhancement) {
+  const corridorLimit = trial.fixedCorridorLimit ?? (trial.enhancedRecoveryActive ? trial.deviationEnhancement?.maximumCorridorFraction : undefined)
+  if (corridorLimit !== undefined) {
     const bodyHalfWidth = stabilityReading(trial).bodyHalfWidth
-    const maxDeviation = Math.max(0, Math.min(UAV_STABILITY_LOW.corridorHalfWidth * trial.deviationEnhancement.maximumCorridorFraction, UAV_STABILITY_LOW.corridorHalfWidth - bodyHalfWidth - .03))
+    const maxDeviation = Math.max(0, Math.min(UAV_STABILITY_LOW.corridorHalfWidth * corridorLimit, UAV_STABILITY_LOW.corridorHalfWidth - bodyHalfWidth - .03))
     trial.deviation = Math.max(-maxDeviation, Math.min(maxDeviation, nextDeviation))
     if (trial.deviation !== nextDeviation && Math.sign(trial.velocity) === Math.sign(nextDeviation)) trial.velocity = 0
   } else trial.deviation = nextDeviation
@@ -345,8 +355,8 @@ export function advanceStabilityTrial(trial: StabilityTrial, dt: number, atMs: n
   trial.normalizedDeviationSeconds += absolute / Math.max(.001, UAV_STABILITY_LOW.corridorHalfWidth - reading.bodyHalfWidth) * step
   trial.maximumDeviation = Math.max(trial.maximumDeviation, absolute)
   recordStabilityPosition(trial, atMs)
-  if (trial.elapsedSeconds >= UAV_STABILITY_LOW.disturbanceDurationSeconds - 1e-8) {
-    trial.elapsedSeconds = UAV_STABILITY_LOW.disturbanceDurationSeconds
+  if (trial.elapsedSeconds >= duration - 1e-8) {
+    trial.elapsedSeconds = duration
     trial.phase = 'recovered'; trial.endedAtMs = atMs; trial.velocity = 0
   }
 }

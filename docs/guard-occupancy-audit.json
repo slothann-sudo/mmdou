@@ -1,0 +1,3966 @@
+[
+  {
+    "scene": "G01-A",
+    "sceneHash": "fnv1a32:0e331faa",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.016666666666667,
+          "exitedAtSeconds": 18.066666666666666,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999999,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 20.9,
+          "exitedAtSeconds": 23.783333333333335,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8833333333333364,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.833333333333332
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 27.833333333333332,
+          "exitedAtSeconds": 30.983333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.150000000000002,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 4.049999999999997
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.733333333333334,
+          "exitedAtSeconds": 36.583333333333336,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.75
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 40.516666666666666,
+          "exitedAtSeconds": 43.7,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.183333333333337,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.93333333333333
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "start": 15.00868399891482,
+          "end": 18.05798267202536
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "start": 20.896016236652482,
+          "end": 23.77065041216442
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 27.818079047339896,
+          "end": 30.981920689655173
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 33.71873800245987,
+          "end": 36.58126174589216
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 40.511578012940696,
+          "end": 43.688422270273925
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.41159577212746,
+      "meanSpeed": 26.15334339991159,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 4.207820469306636,
+      "minimumGapSeconds": 2.75,
+      "minimumContinuousGapSeconds": 2.7368173128046998,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.95,
+          "exitedAtSeconds": 19,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.45,
+          "exitedAtSeconds": 24.333333333333332,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.4499999999999993
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 27.583333333333332,
+          "exitedAtSeconds": 30.8,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.25
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.11666666666667,
+          "exitedAtSeconds": 36,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 38.55,
+          "exitedAtSeconds": 41.7,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1500000000000057,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.549999999999997
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "start": 15.942017332248154,
+          "end": 18.99131600535869
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "start": 21.435165503689106,
+          "end": 24.331501157964716
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 27.583266882072945,
+          "end": 30.78339950980469
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 33.10183213848211,
+          "end": 35.99816779275722
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 38.534024895899016,
+          "end": 41.69930814832112
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 30.104024655515605,
+      "meanSpeed": 26.15334339148775,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6007175990807365,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.318432628677421,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 346.43583526446724,
+      "minimumPairDistance": 17.352517531017337,
+      "initialMinimumPairDistance": 57.86848353800985,
+      "meanCoveragePct": 44.8676276339495,
+      "meanNearestDistractor": 138.58355573146105,
+      "meanClosePairs": 0.46745562130177515,
+      "sharpTurns": 64,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "spatialAfter": {
+      "meanPairDistance": 310.00520063174184,
+      "minimumPairDistance": 46.205379749653204,
+      "initialMinimumPairDistance": 90.88389077678276,
+      "meanCoveragePct": 37.73247149639827,
+      "meanNearestDistractor": 132.25478298250943,
+      "meanClosePairs": 0.5621301775147929,
+      "sharpTurns": 51,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G01-B",
+    "sceneHash": "fnv1a32:7832fbcd",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 15.183333333333334,
+          "exitedAtSeconds": 18.233333333333334,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 21.066666666666666,
+          "exitedAtSeconds": 23.95,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.833333333333332
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.616666666666667,
+          "exitedAtSeconds": 30.8,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.666666666666668
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.9,
+          "exitedAtSeconds": 36.75,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.099999999999998
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 40.68333333333333,
+          "exitedAtSeconds": 43.86666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.183333333333337,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.93333333333333
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "start": 15.16731044237067,
+          "end": 18.23268958161475
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "start": 21.0579493396803,
+          "end": 23.94205053307859
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 27.606497229787426,
+          "end": 30.793502763505106
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 33.88540492077451,
+          "end": 36.747928664206796
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 40.681860556758366,
+          "end": 43.85147251000068
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.976714525458235,
+      "meanSpeed": 25.67380268201685,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6927688012826376,
+      "minimumGapSeconds": 2.833333333333332,
+      "minimumContinuousGapSeconds": 2.825259758065549,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 16.166666666666664,
+          "exitedAtSeconds": 19.216666666666665,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 21.666666666666668,
+          "exitedAtSeconds": 24.55,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.450000000000003
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.35,
+          "exitedAtSeconds": 30.5,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.8000000000000007
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.35,
+          "exitedAtSeconds": 36.233333333333334,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.8500000000000014
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 38.766666666666666,
+          "exitedAtSeconds": 41.916666666666664,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.5333333333333314
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 2,
+          "zoneId": "G3",
+          "start": 16.165219215257828,
+          "end": 19.201447465804154
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G2",
+          "start": 21.662682921168912,
+          "end": 24.53731709668085
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 27.334745714006562,
+          "end": 30.49858735632184
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 33.335165503689105,
+          "end": 36.231501157964715
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 38.750691850020004,
+          "end": 41.91597510244211
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.976714525458235,
+      "meanSpeed": 25.673802563515846,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6927688012826376,
+      "minimumGapSeconds": 2.450000000000003,
+      "minimumContinuousGapSeconds": 2.4612354553647577,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      2,
+      5,
+      7,
+      8
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 377.93422733856704,
+      "minimumPairDistance": 30.85696492553081,
+      "initialMinimumPairDistance": 30.85696492553081,
+      "meanCoveragePct": 45.797396751190014,
+      "meanNearestDistractor": 128.41309853157233,
+      "meanClosePairs": 0.34911242603550297,
+      "sharpTurns": 86,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "spatialAfter": {
+      "meanPairDistance": 304.4196628605954,
+      "minimumPairDistance": 41.63895726309449,
+      "initialMinimumPairDistance": 185.2192912534563,
+      "meanCoveragePct": 39.02217562560848,
+      "meanNearestDistractor": 116.59128353608685,
+      "meanClosePairs": 0.39644970414201186,
+      "sharpTurns": 76,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G02-A",
+    "sceneHash": "fnv1a32:8c60dbc7",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 15.05,
+          "exitedAtSeconds": 18.233333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 20.95,
+          "exitedAtSeconds": 24,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.716666666666665
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.766666666666666,
+          "exitedAtSeconds": 30.65,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.7666666666666657
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.53333333333333,
+          "exitedAtSeconds": 36.416666666666664,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.883333333333333
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 40.81666666666667,
+          "exitedAtSeconds": 43.86666666666667,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999997,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 4.400000000000006
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 15.039830563120763,
+          "end": 18.22683609683844
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "start": 20.948552548591163,
+          "end": 23.984780799137486
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 27.751832138482108,
+          "end": 30.648167792757217
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.518498837022435,
+          "end": 36.414834491298045
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 40.81521921525783,
+          "end": 43.851447465804156
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.05085914011114,
+      "meanSpeed": 26.233841723955017,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 4.512613450006189,
+      "minimumGapSeconds": 2.716666666666665,
+      "minimumContinuousGapSeconds": 2.721716451752723,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 16,
+          "exitedAtSeconds": 19.216666666666665,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 21.533333333333335,
+          "exitedAtSeconds": 24.583333333333332,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999997,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.31666666666667
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.483333333333334,
+          "exitedAtSeconds": 30.366666666666667,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.900000000000002
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 32.9,
+          "exitedAtSeconds": 35.78333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.5333333333333314
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.916666666666664,
+          "exitedAtSeconds": 41.96666666666667,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000043,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 3.133333333333333
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 15.991863695570565,
+          "end": 19.20813615225833
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "start": 21.525350661307975,
+          "end": 24.57464933441851
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 27.468498805148776,
+          "end": 30.364834459423886
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 32.88516550368911,
+          "end": 35.78150115796471
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 38.91521921525783,
+          "end": 41.95144746580415
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.05085914011114,
+      "meanSpeed": 26.233841655103788,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 4.512613450006189,
+      "minimumGapSeconds": 2.31666666666667,
+      "minimumContinuousGapSeconds": 2.317214509049645,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      3,
+      4,
+      5,
+      10
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 275.10602849883605,
+      "minimumPairDistance": 25.81316753709187,
+      "initialMinimumPairDistance": 60.363568606174354,
+      "meanCoveragePct": 25.59802752078505,
+      "meanNearestDistractor": 105.47919693170708,
+      "meanClosePairs": 0.5976331360946746,
+      "sharpTurns": 70,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "spatialAfter": {
+      "meanPairDistance": 276.8688663103852,
+      "minimumPairDistance": 67.4435110137754,
+      "initialMinimumPairDistance": 124.34639716530017,
+      "meanCoveragePct": 30.714347687804374,
+      "meanNearestDistractor": 107.10588086340313,
+      "meanClosePairs": 0.4260355029585799,
+      "sharpTurns": 67,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G02-B",
+    "sceneHash": "fnv1a32:b7af972e",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 14.833333333333334,
+          "exitedAtSeconds": 18.016666666666666,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.183333333333332,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 21.116666666666667,
+          "exitedAtSeconds": 24.166666666666668,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 3.1000000000000014
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.933333333333334,
+          "exitedAtSeconds": 30.816666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.7666666666666657
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.71666666666667,
+          "exitedAtSeconds": 36.6,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.900000000000002
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 40.61666666666667,
+          "exitedAtSeconds": 43.666666666666664,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999997,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 4.016666666666666
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 14.828244679607359,
+          "end": 18.00508893694059
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "start": 21.108683998914824,
+          "end": 24.15798267202536
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 27.918498805148776,
+          "end": 30.814834459423885
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.7079493396803,
+          "end": 36.59205053307859
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 40.600643751718586,
+          "end": 43.66602289096266
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 35.87095570327406,
+      "meanSpeed": 25.74735919524262,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 4.37346701719051,
+      "minimumGapSeconds": 2.900000000000002,
+      "minimumContinuousGapSeconds": 2.8931148802564124,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 15.733333333333333,
+          "exitedAtSeconds": 18.95,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666667,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 21.766666666666666,
+          "exitedAtSeconds": 24.816666666666666,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.8166666666666664
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.7,
+          "exitedAtSeconds": 30.583333333333332,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.883333333333333
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.11666666666667,
+          "exitedAtSeconds": 36,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.533333333333335
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.65,
+          "exitedAtSeconds": 41.7,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000043,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.6499999999999986
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 15.733266869414742,
+          "end": 18.93339949714605
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G3",
+          "start": 21.758683998914822,
+          "end": 24.807982672025357
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 27.699384810524652,
+          "end": 30.56728213342881
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.11268290331915,
+          "end": 35.98731707883109
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 38.64201732797464,
+          "end": 41.69131600108518
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 35.87095570327406,
+      "meanSpeed": 25.747359251731535,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.75073717307421,
+      "minimumGapSeconds": 2.533333333333335,
+      "minimumContinuousGapSeconds": 2.5454007698903354,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      3,
+      4,
+      5,
+      9,
+      10
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 272.3542778110494,
+      "minimumPairDistance": 24.381791682586808,
+      "initialMinimumPairDistance": 55.08941029375998,
+      "meanCoveragePct": 32.93547026308578,
+      "meanNearestDistractor": 127.0532873389143,
+      "meanClosePairs": 0.4970414201183432,
+      "sharpTurns": 99,
+      "packedPct": 15.976331360946746,
+      "longestPackedSeconds": 6.75
+    },
+    "spatialAfter": {
+      "meanPairDistance": 314.4267661001032,
+      "minimumPairDistance": 5.635037762391145,
+      "initialMinimumPairDistance": 192.17421861571202,
+      "meanCoveragePct": 41.995922751368575,
+      "meanNearestDistractor": 133.87593049223165,
+      "meanClosePairs": 0.5857988165680473,
+      "sharpTurns": 99,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G03-A",
+    "sceneHash": "fnv1a32:a37b96e3",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 15.233333333333333,
+          "exitedAtSeconds": 18.25,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666675,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 21.083333333333332,
+          "exitedAtSeconds": 24.133333333333333,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.833333333333332
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.933333333333334,
+          "exitedAtSeconds": 30.816666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.8000000000000007
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.75,
+          "exitedAtSeconds": 36.63333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.9333333333333336
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 40.68333333333333,
+          "exitedAtSeconds": 43.733333333333334,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000043,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 4.049999999999997
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "start": 15.220274693673883,
+          "end": 18.246391964621353
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 21.081885881924496,
+          "end": 24.11811413247082
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.92461615751248,
+          "end": 30.808717350911188
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 33.735165508701954,
+          "end": 36.631501162977564
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 40.67535066130798,
+          "end": 43.72464933441851
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.02904224351528,
+      "meanSpeed": 25.995017980981835,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.7390854621384033,
+      "minimumGapSeconds": 2.833333333333332,
+      "minimumContinuousGapSeconds": 2.8354939173031433,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 16.233333333333334,
+          "exitedAtSeconds": 19.25,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 21.716666666666665,
+          "exitedAtSeconds": 24.766666666666666,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.466666666666665
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.7,
+          "exitedAtSeconds": 30.583333333333332,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.9333333333333336
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.16666666666667,
+          "exitedAtSeconds": 36.05,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8833333333333258,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.5833333333333393
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.733333333333334,
+          "exitedAtSeconds": 41.78333333333333,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999997,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.683333333333337
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "start": 16.226742074166037,
+          "end": 19.23992459250063
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 21.70868399891482,
+          "end": 24.75798267202536
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.691282824179147,
+          "end": 30.575384017577854
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 33.15794946692141,
+          "end": 36.0420506603197
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 38.72535066130798,
+          "end": 41.77464933441851
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.02904224351528,
+      "meanSpeed": 25.995017999457406,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.7390854621384033,
+      "minimumGapSeconds": 2.466666666666665,
+      "minimumContinuousGapSeconds": 2.4687594064141933,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      2,
+      4,
+      6,
+      7,
+      8,
+      10
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 313.1919031112527,
+      "minimumPairDistance": 14.570772210441799,
+      "initialMinimumPairDistance": 97.77032233732585,
+      "meanCoveragePct": 30.70734516904971,
+      "meanNearestDistractor": 109.89333270929926,
+      "meanClosePairs": 0.7928994082840237,
+      "sharpTurns": 80,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "spatialAfter": {
+      "meanPairDistance": 307.37171791006,
+      "minimumPairDistance": 46.9398221198467,
+      "initialMinimumPairDistance": 260.08952936766656,
+      "meanCoveragePct": 33.77532660636354,
+      "meanNearestDistractor": 119.79425483338498,
+      "meanClosePairs": 0.5621301775147929,
+      "sharpTurns": 68,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G03-B",
+    "sceneHash": "fnv1a32:409e3466",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.016666666666667,
+          "exitedAtSeconds": 18.066666666666666,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999999,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 20.883333333333333,
+          "exitedAtSeconds": 23.933333333333334,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.8166666666666664
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.716666666666665,
+          "exitedAtSeconds": 30.633333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.916666666666668,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.7833333333333314
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.53333333333333,
+          "exitedAtSeconds": 36.416666666666664,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.8999999999999986
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 40.86666666666667,
+          "exitedAtSeconds": 43.916666666666664,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999997,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 4.450000000000003
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "start": 15.00868399891482,
+          "end": 18.05798267202536
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 20.881885881924497,
+          "end": 23.91811413247082
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.710974708633955,
+          "end": 30.622358760540866
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 33.518498842035285,
+          "end": 36.414834496310895
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 40.85868399891482,
+          "end": 43.907982672025355
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.78794707403124,
+      "meanSpeed": 25.415508561953402,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.607217103036305,
+      "minimumGapSeconds": 2.8166666666666664,
+      "minimumContinuousGapSeconds": 2.823903209899136,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.966666666666667,
+          "exitedAtSeconds": 18.983333333333334,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666675,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 21.45,
+          "exitedAtSeconds": 24.5,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.466666666666665
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.416666666666668,
+          "exitedAtSeconds": 30.333333333333332,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.9166666666666643,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.916666666666668
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 32.9,
+          "exitedAtSeconds": 35.78333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.5666666666666664
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.96666666666667,
+          "exitedAtSeconds": 42.016666666666666,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999997,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 3.183333333333337
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G3",
+          "start": 15.957206059243008,
+          "end": 18.976127274540158
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 21.442017332248156,
+          "end": 24.49131600535869
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.410974708633955,
+          "end": 30.322358760540865
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 32.89128280025474,
+          "end": 35.77538399365304
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 38.950643775704,
+          "end": 42.01602291494808
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.78794707403124,
+      "meanSpeed": 25.41550864703513,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.607217103036305,
+      "minimumGapSeconds": 2.466666666666665,
+      "minimumContinuousGapSeconds": 2.4658900577079983,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      2,
+      4,
+      6,
+      7,
+      10
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 328.9655828490259,
+      "minimumPairDistance": 31.6317007481143,
+      "initialMinimumPairDistance": 205.42589446625337,
+      "meanCoveragePct": 35.46176070081965,
+      "meanNearestDistractor": 147.5186362869644,
+      "meanClosePairs": 0.9349112426035503,
+      "sharpTurns": 139,
+      "packedPct": 1.183431952662722,
+      "longestPackedSeconds": 0.5
+    },
+    "spatialAfter": {
+      "meanPairDistance": 332.30842592208785,
+      "minimumPairDistance": 28.74556802715542,
+      "initialMinimumPairDistance": 202.77480534071364,
+      "meanCoveragePct": 37.12060723511817,
+      "meanNearestDistractor": 149.81579219627596,
+      "meanClosePairs": 0.893491124260355,
+      "sharpTurns": 123,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G04-A",
+    "sceneHash": "fnv1a32:db4aa9b6",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 14.883333333333333,
+          "exitedAtSeconds": 18.066666666666666,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 20.783333333333335,
+          "exitedAtSeconds": 23.966666666666665,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.18333333333333,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.7166666666666686
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 27.65,
+          "exitedAtSeconds": 30.7,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 3.6833333333333336
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 33.41666666666667,
+          "exitedAtSeconds": 36.63333333333333,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666615,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.716666666666672
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 40.63333333333333,
+          "exitedAtSeconds": 43.516666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 4
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "start": 14.881860561011244,
+          "end": 18.05147251425376
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "start": 20.773163896454093,
+          "end": 23.960169430171774
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 27.648552534195847,
+          "end": 30.68478078474217
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 33.40853037244474,
+          "end": 36.62480282913233
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 40.62461613358808,
+          "end": 43.50871732698637
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.21600902349405,
+      "meanSpeed": 26.147075109491688,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6036669006586948,
+      "minimumGapSeconds": 2.7166666666666686,
+      "minimumContinuousGapSeconds": 2.7216913822003335,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 15.783333333333333,
+          "exitedAtSeconds": 18.96666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333353,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 21.35,
+          "exitedAtSeconds": 24.5,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.383333333333333
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 27.366666666666667,
+          "exitedAtSeconds": 30.383333333333333,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": 2.866666666666667
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 32.766666666666666,
+          "exitedAtSeconds": 35.983333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.383333333333333
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.65,
+          "exitedAtSeconds": 41.5,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.6666666666666643
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "start": 15.781860561011245,
+          "end": 18.951472514253762
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "start": 21.334025185012212,
+          "end": 24.499308437434323
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 27.360075407499373,
+          "end": 30.37325792583396
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 32.76660049019531,
+          "end": 35.966733117927056
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.63540466912654,
+          "end": 41.49792841255883
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.21600902349405,
+      "meanSpeed": 26.1470751285212,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.60158358590145,
+      "minimumGapSeconds": 2.383333333333333,
+      "minimumContinuousGapSeconds": 2.38255267075845,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 219.86401800432665,
+      "minimumPairDistance": 22.95479632100948,
+      "initialMinimumPairDistance": 86.7111865176129,
+      "meanCoveragePct": 16.722695405615166,
+      "meanNearestDistractor": 150.1669493880467,
+      "meanClosePairs": 0.6863905325443787,
+      "sharpTurns": 91,
+      "packedPct": 23.076923076923077,
+      "longestPackedSeconds": 8.5
+    },
+    "spatialAfter": {
+      "meanPairDistance": 304.3592122715924,
+      "minimumPairDistance": 102.060420882459,
+      "initialMinimumPairDistance": 167.56468833405202,
+      "meanCoveragePct": 37.39437404231758,
+      "meanNearestDistractor": 136.1964828407845,
+      "meanClosePairs": 0.5384615384615384,
+      "sharpTurns": 66,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G04-B",
+    "sceneHash": "fnv1a32:9050c5d6",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 15.033333333333333,
+          "exitedAtSeconds": 18.25,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666667,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 20.966666666666665,
+          "exitedAtSeconds": 24.116666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.150000000000002,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.716666666666665
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 27.816666666666666,
+          "exitedAtSeconds": 30.866666666666667,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 3.6999999999999993
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 33.58333333333333,
+          "exitedAtSeconds": 36.8,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.7166666666666615
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 40.8,
+          "exitedAtSeconds": 43.68333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 4
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "start": 15.033266869414742,
+          "end": 18.23339949714605
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "start": 20.95069185167888,
+          "end": 24.11597510410099
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 27.800643775704007,
+          "end": 30.866022914948083
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 33.5751970391114,
+          "end": 36.79146949579899
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 40.785165540576116,
+          "end": 43.68150119485122
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.393199201960186,
+      "meanSpeed": 25.722494901004737,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.600532250201688,
+      "minimumGapSeconds": 2.7166666666666615,
+      "minimumContinuousGapSeconds": 2.7091741241633187,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 16,
+          "exitedAtSeconds": 19.216666666666665,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 21.566666666666666,
+          "exitedAtSeconds": 24.75,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.3500000000000014
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 27.583333333333332,
+          "exitedAtSeconds": 30.633333333333333,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.833333333333332
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 33,
+          "exitedAtSeconds": 36.21666666666667,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.366666666666667
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.85,
+          "exitedAtSeconds": 41.766666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.9166666666666643,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.633333333333333
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G1",
+          "start": 15.991863695570565,
+          "end": 19.20813615225833
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G1",
+          "start": 21.556497236494895,
+          "end": 24.743502770212572
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G3",
+          "start": 27.56731041838525,
+          "end": 30.632689557629327
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 32.99186370577807,
+          "end": 36.20813616246566
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.8443079061258,
+          "end": 41.755691958032706
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.393199201960186,
+      "meanSpeed": 25.722494857230796,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6050015965950113,
+      "minimumGapSeconds": 2.3500000000000014,
+      "minimumContinuousGapSeconds": 2.348361084236565,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 234.83637226185039,
+      "minimumPairDistance": 16.793741017715163,
+      "initialMinimumPairDistance": 83.22316192329765,
+      "meanCoveragePct": 24.292171290187568,
+      "meanNearestDistractor": 114.67758312059492,
+      "meanClosePairs": 0.6094674556213018,
+      "sharpTurns": 108,
+      "packedPct": 27.810650887573964,
+      "longestPackedSeconds": 11.75
+    },
+    "spatialAfter": {
+      "meanPairDistance": 273.9853759531066,
+      "minimumPairDistance": 36.631153981354565,
+      "initialMinimumPairDistance": 200.2647714950592,
+      "meanCoveragePct": 34.34594255258765,
+      "meanNearestDistractor": 121.96738170024179,
+      "meanClosePairs": 0.650887573964497,
+      "sharpTurns": 82,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G05-A",
+    "sceneHash": "fnv1a32:e2ae28e8",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.066666666666666,
+          "exitedAtSeconds": 18.083333333333336,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666693,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 20.916666666666668,
+          "exitedAtSeconds": 24.1,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.833333333333332
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.733333333333334,
+          "exitedAtSeconds": 30.95,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.633333333333333
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 33.61666666666667,
+          "exitedAtSeconds": 36.833333333333336,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.666666666666668
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 40.7,
+          "exitedAtSeconds": 43.916666666666664,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666615,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.866666666666667
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 15.053608035378646,
+          "end": 18.079725306326118
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 20.91157772472074,
+          "end": 24.088421982053976
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "start": 27.73326686941474,
+          "end": 30.933399497146052
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "start": 33.61660049019531,
+          "end": 36.81673311792706
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 40.69993353608141,
+          "end": 43.90006616381272
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.78690531998869,
+      "meanSpeed": 25.91815521613228,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6201786627989314,
+      "minimumGapSeconds": 2.666666666666668,
+      "minimumContinuousGapSeconds": 2.683200993049258,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.983333333333333,
+          "exitedAtSeconds": 19.033333333333335,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000025,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 21.5,
+          "exitedAtSeconds": 24.716666666666665,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.466666666666665
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.5,
+          "exitedAtSeconds": 30.716666666666665,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666665,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.783333333333335
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 33.03333333333333,
+          "exitedAtSeconds": 36.25,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 38.81666666666667,
+          "exitedAtSeconds": 41.96666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.56666666666667
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 15.98188586752918,
+          "end": 19.018114118075502
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 21.499933823528643,
+          "end": 24.70006645126039
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "start": 27.491863837534343,
+          "end": 30.708136294221926
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "start": 33.0251970289039,
+          "end": 36.24146948559166
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 38.80141264367816,
+          "end": 41.96525428599343
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.78690531998869,
+      "meanSpeed": 25.918155305477065,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.662782947362265,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.31706073468197,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 211.83105938616865,
+      "minimumPairDistance": 23.91848541854602,
+      "initialMinimumPairDistance": 114.9652736115403,
+      "meanCoveragePct": 19.76922941269826,
+      "meanNearestDistractor": 146.46769805231534,
+      "meanClosePairs": 0.5384615384615384,
+      "sharpTurns": 105,
+      "packedPct": 24.2603550295858,
+      "longestPackedSeconds": 8.5
+    },
+    "spatialAfter": {
+      "meanPairDistance": 279.015553528222,
+      "minimumPairDistance": 5.959946186607907,
+      "initialMinimumPairDistance": 83.87435782478953,
+      "meanCoveragePct": 34.39123714782385,
+      "meanNearestDistractor": 125.33725969455546,
+      "meanClosePairs": 0.5443786982248521,
+      "sharpTurns": 103,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G05-B",
+    "sceneHash": "fnv1a32:aa3ca269",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.233333333333333,
+          "exitedAtSeconds": 18.25,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666675,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 21.083333333333332,
+          "exitedAtSeconds": 24.3,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.833333333333332
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.566666666666666,
+          "exitedAtSeconds": 30.716666666666665,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.2666666666666657
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 33.43333333333334,
+          "exitedAtSeconds": 36.61666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.18333333333333,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.716666666666672
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 40.5,
+          "exitedAtSeconds": 43.71666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.883333333333333
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 15.226742074166037,
+          "end": 18.23992459250063
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 21.075197181075005,
+          "end": 24.29146963776277
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "start": 27.550691850020005,
+          "end": 30.715975102442112
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "start": 33.42316390316156,
+          "end": 36.61016943687924
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 40.49993353608141,
+          "end": 43.700066163812714
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.263889900248394,
+      "meanSpeed": 25.559686158718385,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.600846148833064,
+      "minimumGapSeconds": 2.716666666666672,
+      "minimumContinuousGapSeconds": 2.7071888007194467,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 16.233333333333334,
+          "exitedAtSeconds": 19.25,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 21.75,
+          "exitedAtSeconds": 24.933333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.5
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.25,
+          "exitedAtSeconds": 30.433333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 32.766666666666666,
+          "exitedAtSeconds": 35.983333333333334,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.333333333333332
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 38.75,
+          "exitedAtSeconds": 41.9,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.7666666666666657
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 6,
+          "zoneId": "G3",
+          "start": 16.22602515791489,
+          "end": 19.24064151152517
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G1",
+          "start": 21.74491106305941,
+          "end": 24.92175532039264
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G1",
+          "start": 27.248527485746237,
+          "end": 30.418139438988756
+        },
+        {
+          "ballId": 4,
+          "zoneId": "G1",
+          "start": 32.75853037244474,
+          "end": 35.97480282913232
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 38.73402518335334,
+          "end": 41.899308435775446
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.263889900248394,
+      "meanSpeed": 25.559686331669905,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6043901868403427,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.3267721653535958,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 204.96038953814747,
+      "minimumPairDistance": 26.193610424400692,
+      "initialMinimumPairDistance": 149.24723258632415,
+      "meanCoveragePct": 17.419605238337844,
+      "meanNearestDistractor": 181.36260145298334,
+      "meanClosePairs": 0.40236686390532544,
+      "sharpTurns": 153,
+      "packedPct": 31.952662721893493,
+      "longestPackedSeconds": 13.5
+    },
+    "spatialAfter": {
+      "meanPairDistance": 271.0228127399455,
+      "minimumPairDistance": 13.157870956764881,
+      "initialMinimumPairDistance": 151.17315537371013,
+      "meanCoveragePct": 31.73778911172288,
+      "meanNearestDistractor": 155.16326534147893,
+      "meanClosePairs": 0.38461538461538464,
+      "sharpTurns": 118,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G06-A",
+    "sceneHash": "fnv1a32:311de136",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 15.166666666666666,
+          "exitedAtSeconds": 18.183333333333334,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666675,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 21.05,
+          "exitedAtSeconds": 24.233333333333334,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.866666666666667
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 27.566666666666666,
+          "exitedAtSeconds": 30.716666666666665,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.333333333333332
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 33.46666666666667,
+          "exitedAtSeconds": 36.65,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.18333333333333,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.7500000000000036
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 40.733333333333334,
+          "exitedAtSeconds": 43.61666666666667,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 4.083333333333336
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 15.157206058793175,
+          "end": 18.176127274090327
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 21.048527227677912,
+          "end": 24.21813918092043
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "start": 27.550691850020005,
+          "end": 30.715975102442112
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 33.46157801294069,
+          "end": 36.63842227027393
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 40.718498873909446,
+          "end": 43.61483452818456
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.62951788573918,
+      "meanSpeed": 26.353058291659806,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6023176055947257,
+      "minimumGapSeconds": 2.7500000000000036,
+      "minimumContinuousGapSeconds": 2.7456029104985795,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 16.133333333333333,
+          "exitedAtSeconds": 19.15,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 21.716666666666665,
+          "exitedAtSeconds": 24.866666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.150000000000002,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.5666666666666664
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 27.266666666666666,
+          "exitedAtSeconds": 30.416666666666668,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.150000000000002,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.3999999999999986
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 32.81666666666666,
+          "exitedAtSeconds": 36.03333333333333,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.399999999999995
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 38.766666666666666,
+          "exitedAtSeconds": 41.65,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.7333333333333343
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 16.12387272545984,
+          "end": 19.14279394075699
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 21.70069185167888,
+          "end": 24.86597510410099
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "start": 27.25141238067323,
+          "end": 30.415254022988506
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 32.808530372444736,
+          "end": 36.02480282913233
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 38.75183220724278,
+          "end": 41.64816786151789
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 32.62951788573918,
+      "meanSpeed": 26.353058343847994,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6023176055947257,
+      "minimumGapSeconds": 2.399999999999995,
+      "minimumContinuousGapSeconds": 2.3854372765722403,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      2,
+      3,
+      6,
+      8
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 356.1930179015783,
+      "minimumPairDistance": 4.925793053430796,
+      "initialMinimumPairDistance": 92.05713737218406,
+      "meanCoveragePct": 49.019586313799365,
+      "meanNearestDistractor": 181.6290835855862,
+      "meanClosePairs": 0.6686390532544378,
+      "sharpTurns": 97,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "spatialAfter": {
+      "meanPairDistance": 322.8122401622696,
+      "minimumPairDistance": 5.600730763502606,
+      "initialMinimumPairDistance": 132.3421272147282,
+      "meanCoveragePct": 43.8601715562827,
+      "meanNearestDistractor": 180.24870852902046,
+      "meanClosePairs": 0.5325443786982249,
+      "sharpTurns": 64,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G06-B",
+    "sceneHash": "fnv1a32:fd5d99bd",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 14.966666666666667,
+          "exitedAtSeconds": 17.983333333333334,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666675,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 20.866666666666667,
+          "exitedAtSeconds": 24.016666666666666,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.883333333333333
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.716666666666665,
+          "exitedAtSeconds": 30.9,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 3.6999999999999993
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 33.61666666666667,
+          "exitedAtSeconds": 36.833333333333336,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.7166666666666686
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 40.9,
+          "exitedAtSeconds": 43.78333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 4.066666666666663
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 14.957206058793174,
+          "end": 17.976127274090324
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 20.850691850020002,
+          "end": 24.015975102442113
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "start": 27.706497229787427,
+          "end": 30.893502763505108
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 33.61660050285395,
+          "end": 36.81673313058526
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 40.88516554057612,
+          "end": 43.781501194851224
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 35.095219710639945,
+      "meanSpeed": 26.02855085674521,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6002288628631938,
+      "minimumGapSeconds": 2.7166666666666686,
+      "minimumContinuousGapSeconds": 2.723097739348841,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.866666666666667,
+          "exitedAtSeconds": 18.883333333333333,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 21.45,
+          "exitedAtSeconds": 24.6,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.150000000000002,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.5666666666666664
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 27.45,
+          "exitedAtSeconds": 30.666666666666668,
+          "fullFrames": 123,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.05,
+          "gapAfterPreviousSeconds": 2.849999999999998
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 33.03333333333333,
+          "exitedAtSeconds": 36.25,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.2166666666666686,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": 2.3666666666666636
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 39,
+          "exitedAtSeconds": 41.88333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.75
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 15.857206058793174,
+          "end": 18.876127274090326
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G1",
+          "start": 21.434025183353338,
+          "end": 24.59930843577545
+        },
+        {
+          "ballId": 6,
+          "zoneId": "G1",
+          "start": 27.441863837534342,
+          "end": 30.65813629422193
+        },
+        {
+          "ballId": 8,
+          "zoneId": "G1",
+          "start": 33.03326716952061,
+          "end": 36.23339979725193
+        },
+        {
+          "ballId": 2,
+          "zoneId": "G2",
+          "start": 38.99128264908881,
+          "end": 41.87538384248752
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 35.095219710639945,
+      "meanSpeed": 26.02855092540066,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6002288628631938,
+      "minimumGapSeconds": 2.3666666666666636,
+      "minimumContinuousGapSeconds": 2.3751308752986837,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 335.4087940599841,
+      "minimumPairDistance": 17.805550010992498,
+      "initialMinimumPairDistance": 55.30851685962012,
+      "meanCoveragePct": 35.945427066870536,
+      "meanNearestDistractor": 103.92502346288215,
+      "meanClosePairs": 0.7041420118343196,
+      "sharpTurns": 113,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "spatialAfter": {
+      "meanPairDistance": 336.7802034024534,
+      "minimumPairDistance": 27.971060453557705,
+      "initialMinimumPairDistance": 65.06474099256447,
+      "meanCoveragePct": 39.18797987987874,
+      "meanNearestDistractor": 104.64579592915136,
+      "meanClosePairs": 0.47337278106508873,
+      "sharpTurns": 102,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G07-A",
+    "sceneHash": "fnv1a32:981e3184",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 15.2,
+          "exitedAtSeconds": 18.383333333333333,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1833333333333336,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 20.966666666666665,
+          "exitedAtSeconds": 23.85,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8833333333333364,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.583333333333332
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.866666666666667,
+          "exitedAtSeconds": 30.75,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 4.016666666666666
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.81666666666666,
+          "exitedAtSeconds": 36.7,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.88333333333334,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.066666666666663
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 40.53333333333333,
+          "exitedAtSeconds": 43.55,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": 3.8333333333333286
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 15.194911351279359,
+          "end": 18.371755608612595
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 20.957949466921413,
+          "end": 23.842050660319703
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.85794946692141,
+          "end": 30.742050660319702
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 33.80794931575548,
+          "end": 36.692050509154186
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 40.52602515791489,
+          "end": 43.54064151152517
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.27602686326661,
+      "meanSpeed": 25.88582450592863,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6213346855773523,
+      "minimumGapSeconds": 2.583333333333332,
+      "minimumContinuousGapSeconds": 2.5861938583088175,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": true,
+          "enteredAtSeconds": 16.21666666666667,
+          "exitedAtSeconds": 19.366666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.1499999999999986,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.533333333333335,
+          "exitedAtSeconds": 24.416666666666668,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.166666666666668
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.616666666666667,
+          "exitedAtSeconds": 30.5,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.1999999999999993
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.233333333333334,
+          "exitedAtSeconds": 36.15,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.9166666666666643,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.7333333333333343
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.516666666666666,
+          "exitedAtSeconds": 41.56666666666667,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000043,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 2.366666666666667
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 16.200691850020004,
+          "end": 19.36597510244211
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.52461613358808,
+          "end": 24.40871732698637
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.61605146642948,
+          "end": 30.48394878933448
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 33.227641338872914,
+          "end": 36.13902539077919
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 38.508683998914826,
+          "end": 41.557982672025354
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.27602686326661,
+      "meanSpeed": 25.88582466584501,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.6213346855773523,
+      "minimumGapSeconds": 2.166666666666668,
+      "minimumContinuousGapSeconds": 2.1586410311459687,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      3,
+      7,
+      9,
+      10
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 301.53938154052497,
+      "minimumPairDistance": 18.024792631034796,
+      "initialMinimumPairDistance": 62.12990360867241,
+      "meanCoveragePct": 26.499155257308736,
+      "meanNearestDistractor": 128.06259162215892,
+      "meanClosePairs": 0.5680473372781065,
+      "sharpTurns": 74,
+      "packedPct": 4.733727810650888,
+      "longestPackedSeconds": 2
+    },
+    "spatialAfter": {
+      "meanPairDistance": 307.394408709506,
+      "minimumPairDistance": 61.066278126745836,
+      "initialMinimumPairDistance": 91.93498742708782,
+      "meanCoveragePct": 34.08701587188348,
+      "meanNearestDistractor": 100.77860277416387,
+      "meanClosePairs": 0.7692307692307693,
+      "sharpTurns": 90,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G07-B",
+    "sceneHash": "fnv1a32:3910afd0",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 14.983333333333333,
+          "exitedAtSeconds": 18.166666666666664,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.183333333333332,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 21.15,
+          "exitedAtSeconds": 24,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.9833333333333343
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 28.05,
+          "exitedAtSeconds": 30.933333333333334,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 4.050000000000001
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33.63333333333333,
+          "exitedAtSeconds": 36.483333333333334,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.6999999999999993
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 40.68333333333333,
+          "exitedAtSeconds": 43.733333333333334,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000043,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": 4.199999999999996
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 14.981860819079571,
+          "end": 18.151472772322087
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.134733727969717,
+          "end": 23.998599597734277
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 28.035165471815443,
+          "end": 30.931501126090552
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 33.61873825410784,
+          "end": 36.48126199754013
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 40.66731044237067,
+          "end": 43.73268958161475
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.01702576311908,
+      "meanSpeed": 25.706628014122387,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 4.525573085278111,
+      "minimumGapSeconds": 2.6999999999999993,
+      "minimumContinuousGapSeconds": 2.687237128017287,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "isTarget": false,
+          "enteredAtSeconds": 15.9,
+          "exitedAtSeconds": 19.116666666666667,
+          "fullFrames": 121,
+          "maxInteriorClearance": 40.94999862972059,
+          "durationSeconds": 3.216666666666667,
+          "fullInsideSeconds": 2.0166666666666666,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 21.766666666666666,
+          "exitedAtSeconds": 24.616666666666667,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.6499999999999986
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.85,
+          "exitedAtSeconds": 30.733333333333334,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.2333333333333343
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 33,
+          "exitedAtSeconds": 35.85,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.2666666666666657
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 38.75,
+          "exitedAtSeconds": 41.766666666666666,
+          "fullFrames": 111,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0166666666666657,
+          "fullInsideSeconds": 1.85,
+          "gapAfterPreviousSeconds": 2.8999999999999986
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 10,
+          "zoneId": "G1",
+          "start": 15.899933823528645,
+          "end": 19.10006645126039
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.751400394636384,
+          "end": 24.615266264400944
+        },
+        {
+          "ballId": 7,
+          "zoneId": "G2",
+          "start": 27.841282824179146,
+          "end": 30.725384017577856
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 32.98473372796972,
+          "end": 35.84859959773428
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G3",
+          "start": 38.73694136034055,
+          "end": 41.76305863128802
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.01702576311908,
+      "meanSpeed": 25.706628026659608,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 4.525573085278111,
+      "minimumGapSeconds": 2.2666666666666657,
+      "minimumContinuousGapSeconds": 2.259349710391863,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      3,
+      7,
+      9,
+      10
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 346.6857327177823,
+      "minimumPairDistance": 12.075375817078614,
+      "initialMinimumPairDistance": 196.6874778628725,
+      "meanCoveragePct": 44.512575500152515,
+      "meanNearestDistractor": 104.45420577770815,
+      "meanClosePairs": 0.7041420118343196,
+      "sharpTurns": 92,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "spatialAfter": {
+      "meanPairDistance": 335.2753501109503,
+      "minimumPairDistance": 7.6976238579718474,
+      "initialMinimumPairDistance": 208.31102726178057,
+      "meanCoveragePct": 41.80876733094882,
+      "meanNearestDistractor": 107.8406152756019,
+      "meanClosePairs": 0.727810650887574,
+      "sharpTurns": 90,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G08-A",
+    "sceneHash": "fnv1a32:4dd2ffc1",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 14.983333333333333,
+          "exitedAtSeconds": 18.03333333333333,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999999,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.1,
+          "exitedAtSeconds": 23.983333333333334,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.06666666666667
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 28.05,
+          "exitedAtSeconds": 30.933333333333334,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 4.066666666666666
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.65,
+          "exitedAtSeconds": 36.53333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.716666666666665
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 40.85,
+          "exitedAtSeconds": 43.7,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 4.31666666666667
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "start": 14.975350665581487,
+          "end": 18.024649338692026
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.085165503689105,
+          "end": 23.981501157964715
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 28.04601623665248,
+          "end": 30.920650412164424
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.64128280025474,
+          "end": 36.52538399365304
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 40.83473373559905,
+          "end": 43.69859960536362
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.66517086559054,
+      "meanSpeed": 25.81751871996903,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.651348910434608,
+      "minimumGapSeconds": 2.716666666666665,
+      "minimumContinuousGapSeconds": 2.720632388090319,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "isTarget": true,
+          "enteredAtSeconds": 15.9,
+          "exitedAtSeconds": 18.95,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999999,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.716666666666665,
+          "exitedAtSeconds": 24.6,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8833333333333364,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.7666666666666657
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.866666666666667,
+          "exitedAtSeconds": 30.716666666666665,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.849999999999998,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.2666666666666657
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.03333333333333,
+          "exitedAtSeconds": 35.916666666666664,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.3166666666666664
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.9,
+          "exitedAtSeconds": 41.78333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.9833333333333343
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "start": 15.898552548591164,
+          "end": 18.934780799137485
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.70183217035577,
+          "end": 24.598167824631382
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 27.851400394636382,
+          "end": 30.715266264400945
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.02461613358808,
+          "end": 35.90871732698637
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.896016236652486,
+          "end": 41.77065041216442
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 34.66517086559054,
+      "meanSpeed": 25.817518715264136,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.651348910434608,
+      "minimumGapSeconds": 2.3166666666666664,
+      "minimumContinuousGapSeconds": 2.3093498691871375,
+      "targetCount": 3,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      3,
+      5,
+      7,
+      9
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 254.26315689130018,
+      "minimumPairDistance": 9.84012952552,
+      "initialMinimumPairDistance": 99.88336374786698,
+      "meanCoveragePct": 26.454011489051794,
+      "meanNearestDistractor": 111.8962563641742,
+      "meanClosePairs": 0.834319526627219,
+      "sharpTurns": 87,
+      "packedPct": 8.875739644970414,
+      "longestPackedSeconds": 2
+    },
+    "spatialAfter": {
+      "meanPairDistance": 290.0828566124876,
+      "minimumPairDistance": 16.674141581637706,
+      "initialMinimumPairDistance": 132.63818397469439,
+      "meanCoveragePct": 35.14052960274115,
+      "meanNearestDistractor": 123.23693108730245,
+      "meanClosePairs": 0.6627218934911243,
+      "sharpTurns": 89,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  },
+  {
+    "scene": "G08-B",
+    "sceneHash": "fnv1a32:167736b1",
+    "before": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 15.15,
+          "exitedAtSeconds": 18.2,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.049999999999999,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 20.916666666666668,
+          "exitedAtSeconds": 23.766666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.849999999999998,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.7166666666666686
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.833333333333332,
+          "exitedAtSeconds": 30.716666666666665,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 4.066666666666666
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.83333333333333,
+          "exitedAtSeconds": 36.68333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.1166666666666636
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 40.63333333333333,
+          "exitedAtSeconds": 43.516666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.950000000000003
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "start": 15.142017332248153,
+          "end": 18.191316005358694
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 20.901400394636383,
+          "end": 23.765266264400946
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 27.824616006346965,
+          "end": 30.708717199745255
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.81806706893239,
+          "end": 36.68193293869695
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 40.62934958783558,
+          "end": 43.50398376334751
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.69637193574265,
+      "meanSpeed": 25.43328159571266,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.8105222485232737,
+      "minimumGapSeconds": 2.7166666666666686,
+      "minimumContinuousGapSeconds": 2.7100843892776894,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "after": {
+      "actualEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "isTarget": false,
+          "enteredAtSeconds": 16.116666666666667,
+          "exitedAtSeconds": 19.166666666666668,
+          "fullFrames": 113,
+          "maxInteriorClearance": 38.9999974943462,
+          "durationSeconds": 3.0500000000000007,
+          "fullInsideSeconds": 1.8833333333333333,
+          "gapAfterPreviousSeconds": null
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 21.466666666666665,
+          "exitedAtSeconds": 24.316666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.8500000000000014,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.299999999999997
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "isTarget": true,
+          "enteredAtSeconds": 27.566666666666666,
+          "exitedAtSeconds": 30.45,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 3.25
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 33.25,
+          "exitedAtSeconds": 36.13333333333333,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.8000000000000007
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "isTarget": false,
+          "enteredAtSeconds": 38.63333333333333,
+          "exitedAtSeconds": 41.516666666666666,
+          "fullFrames": 103,
+          "maxInteriorClearance": 37.0499948252802,
+          "durationSeconds": 2.883333333333333,
+          "fullInsideSeconds": 1.7166666666666666,
+          "gapAfterPreviousSeconds": 2.5
+        }
+      ],
+      "continuousEvents": [
+        {
+          "ballId": 7,
+          "zoneId": "G3",
+          "start": 16.100643751718582,
+          "end": 19.16602289096266
+        },
+        {
+          "ballId": 1,
+          "zoneId": "G2",
+          "start": 21.45207158744118,
+          "end": 24.314595330873466
+        },
+        {
+          "ballId": 9,
+          "zoneId": "G2",
+          "start": 27.55183217536862,
+          "end": 30.448167829644227
+        },
+        {
+          "ballId": 3,
+          "zoneId": "G2",
+          "start": 33.24938479976281,
+          "end": 36.11728212266782
+        },
+        {
+          "ballId": 5,
+          "zoneId": "G2",
+          "start": 38.618498873909445,
+          "end": 41.51483452818456
+        }
+      ],
+      "maxOccupants": 1,
+      "overlaps": [],
+      "maxSpeed": 33.08627125195651,
+      "meanSpeed": 25.433281699255865,
+      "earlyWarningFrames": 0,
+      "nonEventClearance": 3.7602019079796456,
+      "minimumGapSeconds": 2.299999999999997,
+      "minimumContinuousGapSeconds": 2.2860486964785167,
+      "targetCount": 2,
+      "extraOrRepeated": false
+    },
+    "changedBallIds": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      9,
+      10
+    ],
+    "spatialBefore": {
+      "meanPairDistance": 289.9419080882129,
+      "minimumPairDistance": 0.8030905832391643,
+      "initialMinimumPairDistance": 100.29293300524485,
+      "meanCoveragePct": 23.660190993411558,
+      "meanNearestDistractor": 104.16135410315155,
+      "meanClosePairs": 0.9289940828402367,
+      "sharpTurns": 104,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "spatialAfter": {
+      "meanPairDistance": 304.054645861021,
+      "minimumPairDistance": 14.128416951233683,
+      "initialMinimumPairDistance": 170.81189605695752,
+      "meanCoveragePct": 32.41671281800133,
+      "meanNearestDistractor": 109.60992503886139,
+      "meanClosePairs": 0.7218934911242604,
+      "sharpTurns": 60,
+      "packedPct": 0,
+      "longestPackedSeconds": 0
+    },
+    "errors": [],
+    "passed": true
+  }
+]

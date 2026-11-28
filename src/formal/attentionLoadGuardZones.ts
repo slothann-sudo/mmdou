@@ -40,11 +40,11 @@ export function isGuardTargetClickable(target: Pick<MotTargetState, 'x' | 'y'>, 
   return isInGuardZone(target, width, height, zones, ballRadius + zoneHitPaddingPx)
 }
 
-export function nearestClickableGuardTarget(targets: readonly MotTargetState[], x: number, y: number, width: number, height: number, ballRadius: number, ballHitPaddingPx: number, zoneHitPaddingPx: number, zones: readonly GuardZone[] = LOW_LOAD_GUARD_ZONES) {
+export function nearestClickableGuardTarget(targets: readonly MotTargetState[], x: number, y: number, width: number, height: number, ballRadius: number, ballHitPaddingPx: number, zoneHitPaddingPx: number, zones: readonly GuardZone[] = LOW_LOAD_GUARD_ZONES, zoneMargin = ballRadius + zoneHitPaddingPx) {
   let nearestId: number | null = null
   let nearestDistance = ballRadius + ballHitPaddingPx
   for (const target of targets) {
-    if (!isGuardTargetClickable(target, width, height, ballRadius, zoneHitPaddingPx, zones)) continue
+    if (!isInGuardZone(target, width, height, zones, zoneMargin)) continue
     const distance = Math.hypot(target.x - x, target.y - y)
     if (distance <= nearestDistance) { nearestId = target.id; nearestDistance = distance }
   }

@@ -13,9 +13,14 @@ import { attentionLoadCondition, attentionLoadConditions, type AttentionLoadCond
 import { ContinuityRevisitOverview } from './formal/ContinuityRevisitOverview'
 import { continuityRevisitCondition, continuityRevisitRunProfile, type ContinuityRevisitConditionId } from './formal/continuityRevisitExperiment'
 import { DualAnchorOverview } from './formal/DualAnchorOverview'
+import { PracticeMotPage } from './pretest/PracticeMotPage'
+import { PracticeStrategyPage } from './pretest/PracticeStrategyPage'
+import { PracticeUavPage } from './pretest/PracticeUavPage'
 import { DualAnchorPretestPage } from './pretest/DualAnchorPretestPage'
 import { dualAnchorCondition, DUAL_ANCHOR_EXPERIMENT_ID, type DualAnchorConditionId } from './formal/dualAnchorExperiment'
-import { dualAnchorExportData, dualAnchorTrialResult } from './formal/dualAnchorResults'
+import { dualAnchorRunConfigError, type DualAnchorSceneVersion } from './formal/dualAnchorRunConfig'
+import { completedDualAnchorRecords, dualAnchorExportData, availableDualAnchorTrialId } from './formal/dualAnchorResults'
+import { DualAnchorArchiveButton, DualAnchorResultRecord } from './formal/DualAnchorResultRecord'
 import { createDualAnchorCsvZip, createDualAnchorXlsx } from './formal/dualAnchorWorkbook'
 import type { GuardOpportunity } from './formal/attentionLoadGuardZones'
 import type { ContinuityRevisitMotResult } from './formal/continuityRevisitMotResults'
@@ -28,7 +33,9 @@ type RunStatus = '待开始' | '进行中' | '已暂停' | '已完成'
 type Support = 'N0' | 'N1' | 'N2' | 'N3' | 'N4' | 'N5'
 type ExperimentStage = 'one' | 'plan-b' | 'two' | 'two-plan-b' | 'attention-load' | 'continuity-revisit' | 'dual-anchor'
 type Conditions = { intervention: string; timeSensitivity?: string; conditionId?: string; supportSource?: string; support: Support | '' }
-export type FormalSession = { participantId: string; stage: ExperimentStage; conditions: Conditions; status: RunStatus; experimentTwoPlanBTrial?: ExperimentTwoPlanBTrial }
+import type { GuardClassification } from './formal/guardClassification'
+
+export type FormalSession = { participantId: string; stage: ExperimentStage; conditions: Conditions; status: RunStatus; dualAnchorScene?: DualAnchorSceneVersion; dualAnchorTrialId?: string; experimentTwoPlanBTrial?: ExperimentTwoPlanBTrial }
 export type MotFormalMetrics = {
   seed: number
   triggerAtSeconds: number
@@ -38,6 +45,8 @@ export type MotFormalMetrics = {
 }
 export type FormalRecord = {
   participantId: string; trialId: string; trialOrder?: number; stage?: ExperimentStage
+  sceneVersion?: DualAnchorSceneVersion; sceneConfigVersion?: string; sceneConfigHash?: string
+  configVersion?: string; configHash?: string; experimentStartedAt?: string
   experimentId?: typeof DUAL_ANCHOR_EXPERIMENT_ID
   intervention?: string; modality?: string; support?: Support | ''; supportName?: string
   conditionId?: string; timeSensitivity?: string
@@ -53,8 +62,9 @@ export type FormalRecord = {
   attentionLoadData?: { loadLevel: 'low' | 'medium' | 'high'; supportStrategy: 'none' | 'state' | 'process'; stateAnchor?: { activatedAtMs: number | null; endedAtMs: number | null; actions: { atMs: number; action: 'add' | 'remove' | 'target_removed'; objectId: number }[]; modeEvents: { atMs: number; action: 'auto_activate' | 'manual_activate' | 'manual_deactivate' | 'uav_ended' }[]; markedObjectIds: number[]; firstMarkLatencyMs: number | null }; processAnchor?: { startedAtMs: number | null; endedAtMs: number; sourceObjectIds: number[]; anchorClicks: { atMs: number; objectId: number }[] }; motSpeed: number; motTargetIds: number[]; selectedTargetIds: number[]; probe: AttentionLoadProbe | null; uavStability?: StabilityResult | null; guardEntries?: { objectId: number; atMs: number; motSeconds: number; disturbanceSeconds: number | null }[]; guardConfirmation?: { initialTargetCount: number; confirmedObjectIds: number[]; remainingTargetCount: number; wrongConfirmationCount: number; opportunity: GuardOpportunity | null; uavClicksBefore: number; uavClicksDuring: number; uavClicksAfter: number }; uavTargetResponses: { targetId: string; appearedAtMs: number | null; scanEnteredAtMs: number | null; clickedAtMs: number | null; responseSeconds: number | null }[]; mainTaskCompletedAtMs: number }
   continuityRevisitData?: { experiment: 'continuity_revisit'; conditionId: 'G01' | 'G02' | 'G04' | 'G06' | 'G07' | 'G09'; continuitySupport: 'none' | 'identity' | 'process'; revisitGuidance: 'none' | 'visual'; secondaryLoad: 'low' | 'high'; reusedTaskCondition: 'B-L' | 'B-H'; identityAnchor?: { activatedAtMs: number | null; colorByObjectId?: Record<number, string>; numberByObjectId?: Record<number, number> }; processAnchor?: { activatedAtMs: number | null; numberByObjectId: Record<number, number>; trajectories: { objectId: number; anchorNumber: number; start: { x: number; y: number }; points: { x: number; y: number }[]; removed: boolean }[]; anchorClicks: { atMs: number; objectId: number }[] }; visualGuidance?: { activatedAtMs: number | null; events: { zoneId: string; objectId: number; atMs: number }[] } }
   continuityRevisitMot?: ContinuityRevisitMotResult
+  guardClassification?: GuardClassification
   dualAnchorMot?: ContinuityRevisitMotResult
-  dualAnchorData?: { experimentId: typeof DUAL_ANCHOR_EXPERIMENT_ID; conditionId: DualAnchorConditionId; supportStrategy: 'none' | 'target' | 'event' | 'dual'; targetAnchorEnabled: boolean; targetAnchorVisualStatus: 'pending_configuration' | 'configured' | 'not_applicable'; targetAnchorActivatedAtMs: number | null; eventAnchorEnabled: boolean; eventAnchorScope: 'uav-active' | 'mot-running'; eventAnchorActivatedAtMs: number | null; eventAnchorEvents: { zoneId: string; objectId: number; atMs: number }[]; eventAnchorDetails?: { warningVisits: { zoneId: string; ballId: number; isTarget: boolean; entryTimeMs: number; exitTimeMs: number | null }[]; visualWarnings: { zoneId: string; startTimeMs: number; endTimeMs: number | null }[]; formalZoneEntries: { eventId: string; ballId: number; zoneId: string; isTarget: boolean; entryTimeMs: number; responseTimeMs: number | null; isCorrectlyResponded: boolean; isMissed: boolean }[]; responses: { objectId: number; atMs: number; motSeconds: number; scanSeconds: number | null; phase: 'pre_uav' | 'during_uav' | 'post_uav'; result: 'correct' | 'wrong' | 'invalid' }[]; warningEndedAtMs: number | null }; uavLoad: 'low' | 'high'; reusedTaskCondition: 'B-L' | 'B-H'; trialStartTimestamp: string; trialEndTimestamp: string; motTargetIds: number[]; selectedTargetIds: number[]; targetMarking?: { markingPhaseStartTime: number | null; markingPhaseEndTime: number | null; markingEnabledTime: number | null; markingDisabledTime: number | null; markEvents: { eventType: 'mark' | 'unmark'; atMs: number; ballId: number; x: number; y: number; markedBefore: boolean; markedAfter: boolean }[]; markedBallIds: number[]; finalMarkedCount: number; manualLockTime: number | null; autoLockTime: number | null; lockReason: 'manual_confirm' | 'uav_onset' | null; correctMarkedCount: number; incorrectMarkedCount: number; markingAccuracy: number | null } }
+  dualAnchorData?: { experimentId: typeof DUAL_ANCHOR_EXPERIMENT_ID; conditionId: DualAnchorConditionId; supportStrategy: 'none' | 'target' | 'event' | 'dual'; targetAnchorEnabled: boolean; targetAnchorVisualStatus: 'pending_configuration' | 'configured' | 'not_applicable'; targetAnchorActivatedAtMs: number | null; eventAnchorEnabled: boolean; eventAnchorScope: 'uav-active' | 'mot-running'; eventAnchorActivatedAtMs: number | null; eventAnchorEvents: { zoneId: string; objectId: number; atMs: number }[]; eventAnchorDetails?: { warningVisits: { zoneId: string; ballId: number; isTarget: boolean; entryTimeMs: number; exitTimeMs: number | null }[]; visualWarnings: { zoneId: string; startTimeMs: number; endTimeMs: number | null }[]; formalZoneEntries: { eventId: string; ballId: number; zoneId: string; isTarget: boolean; entryTimeMs: number; responseTimeMs: number | null; isCorrectlyResponded: boolean; isMissed: boolean }[]; responses: { objectId: number; atMs: number; motSeconds: number; scanSeconds: number | null; phase: 'pre_uav' | 'during_uav' | 'post_uav'; result: 'correct' | 'wrong' | 'invalid' }[]; warningEndedAtMs: number | null }; uavLoad: 'low' | 'high'; reusedTaskCondition: 'B-L' | 'B-H'; trialStartTimestamp: string; trialEndTimestamp: string; motTargetIds: number[]; selectedTargetIds: number[]; targetMarking?: { markingPhaseStartTime: number | null; markingPhaseEndTime: number | null; markingEnabledTime: number | null; markingDisabledTime: number | null; markEvents: { eventType: 'mark' | 'unmark'; atMs: number; ballId: number; x: number; y: number; markedBefore: boolean; markedAfter: boolean }[]; markedBallIds: number[]; finalMarkedCount: number; manualLockTime: number | null; autoLockTime: number | null; lockReason: 'manual_confirm' | 'uav_onset' | 'marking_deadline' | null; correctMarkedCount: number; incorrectMarkedCount: number; markingAccuracy: number | null } }
   experimentOneData?: { motTargetIds: number[]; selectedTargetIds: number[]; mainTaskCompletedAtMs: number; markerFirstEnabledAtMs: number | null; markingCompletedAtMs: number | null; bridgePresentedAtMs: number | null; activeSupportTypes: ('marking' | 'trajectory')[] }
   planBData?: { selectedStage: string; selectedAnchorType: string; referenceType: string; configurationId: string; supportStage: string; anchorStrategy: string; baselineType: string; preTransferSupport: string; returnSupport: string; secondaryTaskMode: 'T1'; guidanceMode: 'S1_cross_modal'; motTargetIds: number[]; selectedTargetIds: number[]; mainTaskCompletedAtMs: number; markerFirstEnabledAtMs: number | null; markingCompletedAtMs: number | null; markerActions: PlanBAction[]; markedObjectIds: number[]; fixedSpatialAnchors: (FixedSpatialAnchor | SpatialRegionAnchor)[]; preHistoryStartedAtMs: number | null; preHistoryPresentedAtMs: number | null; preHistoryDurationSeconds: number; returnHistoryStartedAtMs: number | null; returnHistoryPresentedAtMs: number | null; historyAnchorClicks: PlanBAnchorClick[]; temporaryTraceTriggerCount: number }
   experimentTwoPlanBData?: ExperimentTwoPlanBConfig & { trialStartTimestamp: string; motSpeed: number; motTargetIds: number[]; selectedTargetIds: number[] }
@@ -345,18 +355,6 @@ function ResultRecord({ record, markExported }: { record: FormalRecord; markExpo
   </article>
 }
 
-function DualAnchorResultRecord({ record, markExported }: { record: FormalRecord; markExported: Platform['markExported'] }) {
-  const row = dualAnchorTrialResult(record)
-  const number = (key: string) => typeof row[key] === 'number' ? row[key] as number : null
-  const count = (key: string, unit = '次') => number(key) === null ? '—' : `${number(key)} ${unit}`
-  const decimal = (key: string, digits: number, unit = '') => number(key) === null ? '—' : `${number(key)!.toFixed(digits)}${unit}`
-  const mark = record.dualAnchorData?.targetMarking
-  return <article className="result-record"><div className="result-record-head"><div className="result-record-identity"><strong>被试 {record.participantId}</strong><span>{stageLabel(record)}</span><span>{resultCondition(record)}</span><small>{supportType(record)}</small></div><button type="button" className="button button-secondary" onClick={() => { const data = dualAnchorExportData([record]); downloadBytes(`${record.participantId}_${record.conditionId}_${record.trialId}_双锚点数据.zip`, createDualAnchorCsvZip(data), 'application/zip'); markExported([record]) }}>导出 CSV 数据包</button></div>
-    {mark && <section className="dual-g02-mark-result"><h3>目标标记表现</h3><span>最终标记 {count('target_mark_count', '/4')}</span><span>正确 {number('target_mark_correct_count')}</span><span>错误 {number('target_mark_incorrect_count')}</span><span>标记正确率 {decimal('target_mark_accuracy_pct', 1, '%')}</span></section>}
-    <div className="result-record-stats"><section className="continuity-main-results"><h3>主任务表现</h3><div className="continuity-main-module"><h4>最终目标指认绩效</h4><dl><ResultMetric label="剩余目标数" value={count('remaining_target_count', '个')} /><ResultMetric label="目标指认正确率" value={decimal('final_identification_accuracy_pct', 1, '%')} /><ResultMetric label="正确指认数" value={count('final_correct_identification_count', '个')} /><ResultMetric label="错误指认数" value={count('final_incorrect_identification_count', '个')} /><ResultMetric label="指认用时" value={decimal('final_identification_duration_s', 2, ' s')} /></dl></div><div className="continuity-main-module"><h4>警戒区目标识别绩效</h4><dl><ResultMetric label="警戒目标识别正确率" value={decimal('warning_target_accuracy_pct', 1, '%')} /><ResultMetric label="正确点击次数" value={count('warning_correct_click_count')} /><ResultMetric label="漏检次数" value={count('warning_miss_count')} /><ResultMetric label="误点次数" value={count('warning_false_click_count')} /><ResultMetric label="平均正确响应时间" value={decimal('warning_mean_correct_response_time_s', 2, ' s')} /></dl></div></section><section><h3>UAV 航线稳定控制表现</h3><dl><ResultMetric label="安全航道保持率" value={decimal('uav_safe_corridor_rate_pct', 1, '%')} /><ResultMetric label="平均横向偏移量" value={decimal('uav_mean_lateral_deviation', 2)} /><ResultMetric label="偏航时间占比" value={decimal('uav_deviation_time_ratio_pct', 1, '%')} /><ResultMetric label="平均修正反应时" value={decimal('uav_mean_correction_reaction_time_s', 1, ' s')} /><ResultMetric label="安全区偏离事件次数" value={number('uav_safe_zone_exit_count') ?? '—'} /><ResultMetric label="A / D 按键总次数" value={number('uav_ad_keypress_count') ?? '—'} /></dl></section></div>
-  </article>
-}
-
 function Home({ state, setState, markExported }: Platform) {
   const navigate = useNavigate()
   const location = useLocation()
@@ -364,13 +362,14 @@ function Home({ state, setState, markExported }: Platform) {
   const [attentionLoadValidation, setAttentionLoadValidation] = useState('')
   const [continuityRevisitValidation, setContinuityRevisitValidation] = useState('')
   const [dualAnchorValidation, setDualAnchorValidation] = useState('')
+  const [dualAnchorBValidation, setDualAnchorBValidation] = useState('')
   const [dualExportError, setDualExportError] = useState('')
   const [validationStage, setValidationStage] = useState<ExperimentStage>('one')
   const [selectedStage, setSelectedStage] = useState<ExperimentStage>('one')
   const participantId = state.participantId.trim()
   const planBCurrent = planBCombination(state.planBSelectedStage, state.planBSelectedAnchor)
   const records = latestUniqueRecords(currentSessionRecords(state.formalRecords, participantId))
-  const dualRecords = state.formalRecords.filter(record => record.stage === 'dual-anchor' && record.experimentId === DUAL_ANCHOR_EXPERIMENT_ID)
+  const dualRecords = completedDualAnchorRecords(state.formalRecords, participantId)
   function exportDualAnchor(format: 'xlsx' | 'csv') {
     try {
       const data = dualAnchorExportData(dualRecords)
@@ -381,7 +380,11 @@ function Home({ state, setState, markExported }: Platform) {
     } catch (error) { setDualExportError(error instanceof Error ? error.message : '导出失败，请检查试次数据。') }
   }
   const participantLocked = state.formalRecords.length > 0 || state.activeFormal !== null
-  useEffect(() => { if (location.hash === '#formal' || location.hash === '#results' || location.hash === '#attention-load' || location.hash === '#continuity-revisit' || location.hash === '#dual-anchor') document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' }) }, [location.hash])
+  useEffect(() => { if (location.hash === '#formal' || location.hash === '#results' || location.hash === '#attention-load' || location.hash === '#continuity-revisit' || location.hash === '#dual-anchor' || location.hash === '#dual-anchor-scene-b' || /^#dual-anchor-scene-b-G0[1-8]$/.test(location.hash)) {
+    const target = document.getElementById(location.hash.slice(1))
+    target?.scrollIntoView({ block: 'start' })
+    if (target instanceof HTMLButtonElement) target.focus({ preventScroll: true })
+  } }, [location.hash])
   function startAttentionLoad() {
     const condition = attentionLoadCondition(state.attentionLoadConditionId)
     if (!condition) return
@@ -399,12 +402,17 @@ function Home({ state, setState, markExported }: Platform) {
     setState(previous => ({ ...previous, activeFormal: { participantId, stage: 'continuity-revisit', conditions: { support: 'N0', intervention: '', conditionId: condition.id }, status: '待开始' } }))
     navigate('/formal/continuity-revisit/run')
   }
-  function startDualAnchor() {
-    const condition = dualAnchorCondition(state.dualAnchorConditionId)
+  function startDualAnchor(requestedScene: DualAnchorSceneVersion = 'A', conditionId = state.dualAnchorConditionId) {
+    const setEntryError = requestedScene === 'B' ? setDualAnchorBValidation : setDualAnchorValidation
+    const condition = dualAnchorCondition(conditionId)
     if (!condition) return
-    if (!participantId) { setDualAnchorValidation('请先填写被试编号。'); return }
-    setDualAnchorValidation('')
-    setState(previous => ({ ...previous, activeFormal: { participantId, stage: 'dual-anchor', conditions: { support: 'N0', intervention: '', conditionId: condition.id }, status: '待开始' } }))
+    if (!participantId) { setEntryError('请先填写被试编号。'); return }
+    const trialId = availableDualAnchorTrialId(state.formalRecords, participantId, condition.id, requestedScene)
+    if (!trialId) { setEntryError(`该条件的 ${requestedScene} 场景已完成。`); return }
+    const configError = dualAnchorRunConfigError(condition.id, requestedScene)
+    if (configError) { setEntryError(configError); return }
+    setEntryError('')
+    setState(previous => ({ ...previous, activeFormal: { participantId, stage: 'dual-anchor', dualAnchorScene: requestedScene, dualAnchorTrialId: trialId, conditions: { support: 'N0', intervention: '', conditionId: condition.id }, status: '待开始' } }))
     navigate('/formal/dual-anchor/run')
   }
   function selectSupport(value: Support) {
@@ -496,9 +504,9 @@ function Home({ state, setState, markExported }: Platform) {
     </section>
 
     <ContinuityRevisitOverview selectedId={state.continuityRevisitConditionId} onSelect={id => { setState(previous => ({ ...previous, continuityRevisitConditionId: id })); setContinuityRevisitValidation('') }} onEnter={startContinuityRevisit} entryError={continuityRevisitValidation} />
-    <DualAnchorOverview selectedId={state.dualAnchorConditionId} onSelect={id => { setState(previous => ({ ...previous, dualAnchorConditionId: id })); setDualAnchorValidation('') }} onEnter={startDualAnchor} entryError={dualAnchorValidation} />
+    <DualAnchorOverview selectedId={state.dualAnchorConditionId} onSelect={id => { setState(previous => ({ ...previous, dualAnchorConditionId: id })); setDualAnchorValidation('') }} onEnter={() => startDualAnchor()} onEnterB={id => startDualAnchor('B', id)} canEnterScene={(id, scene) => availableDualAnchorTrialId(dualRecords, participantId, id, scene) !== null} entryError={dualAnchorValidation} secondEntryError={dualAnchorBValidation} />
 
-    <section id="results" className="block results-block" aria-labelledby="results-heading"><div className="block-heading result-list-heading"><div><span className="section-number">03 / FORMAL RESULTS</span><h2 id="results-heading">正式实验结果</h2></div><button type="button" className="button button-secondary" disabled={!records.length} onClick={() => { exportRecords(records, `participant_${participantId.replace(/[^\p{L}\p{N}_-]/gu, '_')}_results.csv`); markExported(records) }}>导出全部记录</button></div><p className="result-session-note">当前被试：{participantId || '未填写'} · Plan A 已完成 {records.filter(record => record.stage === 'one').length} 项 · Plan B 已完成 {records.filter(record => record.stage === 'plan-b').length} 项<br />当前结果仅在本次页面会话中保留，请在刷新或关闭页面前导出数据。</p>{dualRecords.length > 0 && <div className="dual-anchor-export-actions"><button type="button" className="button button-secondary" onClick={() => exportDualAnchor('xlsx')}>导出双锚点 Excel</button><button type="button" className="button button-secondary" onClick={() => exportDualAnchor('csv')}>导出双锚点 CSV</button></div>}{dualExportError && <p role="alert">{dualExportError}</p>}{records.length ? <div className="result-record-list">{records.map(record => <ResultRecord key={resultKey(record)} record={record} markExported={markExported} />)}</div> : <div className="no-data">当前被试暂无实验记录</div>}</section>
+    <section id="results" className="block results-block" aria-labelledby="results-heading"><div className="block-heading result-list-heading"><div><span className="section-number">03 / FORMAL RESULTS</span><h2 id="results-heading">正式实验结果</h2></div><button type="button" className="button button-secondary" disabled={!records.length} onClick={() => { exportRecords(records, `participant_${participantId.replace(/[^\p{L}\p{N}_-]/gu, '_')}_results.csv`); markExported(records) }}>导出全部记录</button></div><p className="result-session-note">当前被试：{participantId || '未填写'} · Plan A 已完成 {records.filter(record => record.stage === 'one').length} 项 · Plan B 已完成 {records.filter(record => record.stage === 'plan-b').length} 项<br />当前结果仅在本次页面会话中保留，请在刷新或关闭页面前导出数据。</p>{dualRecords.length > 0 && <div className="dual-anchor-export-actions"><button type="button" className="button button-secondary" onClick={() => exportDualAnchor('xlsx')}>导出双锚点 Excel</button><DualAnchorArchiveButton records={dualRecords} participantId={participantId} markExported={markExported} /><button type="button" className="button button-secondary" onClick={() => exportDualAnchor('csv')}>导出双锚点 CSV</button></div>}{dualExportError && <p role="alert">{dualExportError}</p>}{records.length ? <div className="result-record-list">{records.map(record => <ResultRecord key={resultKey(record)} record={record} markExported={markExported} />)}</div> : <div className="no-data">当前被试暂无实验记录</div>}</section>
   </main>
 }
 
@@ -515,6 +523,6 @@ function FormalRunPage({ state, setState, markExported }: Platform) {
 }
 function App() {
   const platform = usePlatform()
-  return <Routes><Route path="/" element={<Home {...platform} />} /><Route path="/pretest/dual-anchor" element={<DualAnchorPretestPage />} /><Route path="/formal/plan-b" element={<Navigate to="/#formal" replace />} /><Route path="/formal/attention-support-load/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/continuity-revisit/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/dual-anchor/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/run" element={<FormalRunPage {...platform} />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>
+  return <Routes><Route path="/" element={<Home {...platform} />} /><Route path="/pretest/dual-anchor" element={<DualAnchorPretestPage />} /><Route path="/pretest/dual-anchor/mot" element={<PracticeMotPage />} /><Route path="/pretest/dual-anchor/uav" element={<PracticeUavPage />} /><Route path="/pretest/dual-anchor/dual" element={<PracticeMotPage key="dual-practice" dual />} /><Route path="/pretest/dual-anchor/strategy" element={<PracticeStrategyPage />} /><Route path="/formal/plan-b" element={<Navigate to="/#formal" replace />} /><Route path="/formal/attention-support-load/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/continuity-revisit/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/dual-anchor/run" element={<FormalRunPage {...platform} />} /><Route path="/formal/run" element={<FormalRunPage {...platform} />} /><Route path="*" element={<Navigate to="/" replace />} /></Routes>
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>)
